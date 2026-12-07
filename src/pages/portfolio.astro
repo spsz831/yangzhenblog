@@ -45,6 +45,17 @@ const wechatArticles = [
   ] },
 ];
 
+const externalVideos = [
+  { platform: "抖音", account: "上海北斗", title: "北斗进入全球卫星导航行列", url: "https://v.douyin.com/g0dO8t8tHG8/" },
+  { platform: "抖音", account: "上海北斗", title: "美国疾控中心主任谈疫情", url: "https://v.douyin.com/EnBaAru7tcI/" },
+  { platform: "抖音", account: "上海北斗", title: "北斗导航与导弹精准突袭", url: "https://v.douyin.com/acyRnv_v55Q/" },
+  { platform: "小红书", account: "Cyrus Young", title: "中国员工最多的十九大工厂，你在其中吗？", url: "https://www.xiaohongshu.com/discovery/item/66a9b399000000002701d554" },
+  { platform: "小红书", account: "四知先生", title: "【公考加分】毛泽东诗词背后的历史风云", url: "https://www.xiaohongshu.com/discovery/item/66881099000000001c02483f" },
+  { platform: "小红书", account: "四知先生", title: "【公考加分】深海探测科技成就！", url: "https://www.xiaohongshu.com/discovery/item/6647167b0000000014019131" },
+  { platform: "小红书", account: "四知先生", title: "23-24中国空间站大事迹", url: "https://www.xiaohongshu.com/discovery/item/66253097000000000401a728" },
+  { platform: "夸克网盘", account: "智慧小招", title: "智慧小招", url: "https://pan.quark.cn/s/407ff5e98e39" },
+];
+
 const videos = [
   {
     title: "iPhone Duo 概念短片",
@@ -160,6 +171,18 @@ const videos = [
               </a>
             </div>
           </article>
+        ))}
+      </div>
+    </section>
+    <section class="mt-16 border-t border-border pt-10" aria-labelledby="external-videos-title">
+      <h3 id="external-videos-title" class="text-2xl font-semibold tracking-tight">其他平台作品</h3>
+      <p class="mt-3 text-base leading-7 text-muted-foreground">在抖音、小红书和网盘查看作品。</p>
+      <div class="mt-5 divide-y divide-border border-y border-border">
+        {externalVideos.map((video) => (
+          <a href={video.url} target="_blank" rel="noopener noreferrer" class="group flex items-start justify-between gap-4 py-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+            <span class="min-w-0"><span class="block text-sm text-muted-foreground">{video.platform} · {video.account}</span><span class="mt-1 block text-base font-medium leading-7 group-hover:underline group-hover:underline-offset-4">{video.title}</span></span>
+            <span class="shrink-0 pt-1 text-sm text-muted-foreground">查看 ↗</span>
+          </a>
         ))}
       </div>
     </section>
