@@ -1,0 +1,158 @@
+---
+import PublicLayout from "@/layouts/PublicLayout.astro";
+import { getDb } from "@/db";
+import { posts } from "@/db/schema";
+import { createPublicPostVisibilityFilter } from "@/lib/publishing";
+import { desc } from "drizzle-orm";
+
+const categories = [
+  { slug: "all", name: "全部" },
+  { slug: "video", name: "视频" },
+  { slug: "image", name: "图片" },
+  { slug: "article", name: "文章" },
+  { slug: "project", name: "项目" },
+] as const;
+const requestedCategory = Astro.url.searchParams.get("category") ?? "all";
+const activeCategory = categories.some((category) => category.slug === requestedCategory) ? requestedCategory : "all";
+const show = (category: string) => activeCategory === "all" || activeCategory === category;
+const recentPosts = show("article") ? await getDb(Astro.locals.runtime.env.DB)
+  .select({ slug: posts.slug, title: posts.title, excerpt: posts.excerpt })
+  .from(posts).where(createPublicPostVisibilityFilter()).orderBy(desc(posts.publishedAt)).limit(3).all() : [];
+
+const videos = [
+  {
+    title: "iPhone Duo 概念短片",
+    kind: "AI 概念短片",
+    description: "围绕 iPhone Duo 概念创作的产品短片。",
+    duration: "0:15",
+    poster: "/videos/iphone-duo-poster.jpg",
+    src: "/media/videos/iphone-duo-film.mp4",
+  },
+  {
+    title: "瑞幸咖啡｜早晨，先有一杯",
+    kind: "AI 品牌短片",
+    description: "以清晨与咖啡为灵感的瑞幸创意短片。",
+    duration: "0:15",
+    poster: "/videos/luckin-morning-poster.jpg",
+    src: "/media/videos/luckin-morning-v10.mp4",
+  },
+  {
+    title: "NBA 揭幕战｜雷霆 vs 马刺",
+    kind: "AI 体育短片",
+    description: "记录雷霆对阵马刺的 NBA 揭幕战创作实验。",
+    duration: "1:00",
+    poster: "/videos/nba-thunder-spurs-poster.jpg",
+    src: "/media/videos/nba-thunder-spurs-60s-v2.mp4",
+  },
+];
+---
+
+<PublicLayout title="作品集" description="杨振的 AI 短片、文章与项目实践，记录从想法到作品的过程。">
+  <section class="container max-w-5xl py-10 lg:py-16">
+    <header class="max-w-2xl">
+      <h1 class="text-4xl font-semibold tracking-tight sm:text-5xl">作品集</h1>
+      <p class="mt-4 text-base leading-7 text-muted-foreground sm:text-lg">
+        视频、图片、文章和项目，记录我借助 AI 把想法做出来的过程。
+      </p>
+    </header>
+
+    <nav aria-label="作品分类" class="mt-8 flex flex-wrap gap-2">
+      {categories.map((category) => (
+        <a href={category.slug === "all" ? "/portfolio" : `/portfolio?category=${category.slug}`} aria-current={activeCategory === category.slug ? "page" : undefined}
+          class:list={["inline-flex min-h-11 items-center rounded-full border px-4 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring", activeCategory === category.slug ? "border-primary bg-primary text-primary-foreground" : "border-border text-muted-foreground hover:bg-accent hover:text-foreground"]}>{category.name}</a>
+      ))}
+    </nav>
+    {show("video") && <section aria-labelledby="videos-title">
+    <h2 id="videos-title" class="mt-12 text-2xl font-semibold tracking-tight">视频作品</h2>
+    <article class="mt-10 grid gap-8 md:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] md:items-center md:gap-12">
+      <div class="mx-auto w-full max-w-sm overflow-hidden rounded-2xl border border-border bg-black shadow-sm">
+        <video
+          class="block max-h-[78svh] w-full object-contain"
+          controls
+          playsinline
+          preload="none"
+          poster="/videos/hengwen-an-poster.jpg"
+          aria-label="鉴画师收下新徒"
+        >
+          <source src="/media/videos/hengwen-an.mp4" type="video/mp4">
+        </video>
+      </div>
+
+      <div class="py-2">
+        <p class="mb-3 text-sm font-medium text-muted-foreground">AI 漫剧 <span aria-hidden="true">·</span> 清河镇 · 旧事</p>
+        <h3 class="text-3xl font-semibold tracking-tight sm:text-4xl">鉴画师收下新徒</h3>
+        <p class="mt-4 max-w-xl text-base leading-7 text-muted-foreground">
+          我的第一部 AI 漫剧短片，记录一次从创意到成片的创作实践。
+        </p>
+        <div class="mt-7 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-muted-foreground">
+          <span>时长 3:14</span>
+          <a class="font-medium text-foreground underline-offset-4 hover:underline" href="/media/videos/hengwen-an.mp4" target="_blank" rel="noreferrer">
+            单独打开视频 ↗
+          </a>
+        </div>
+      </div>
+    </article>
+
+    <section class="mt-16" aria-labelledby="more-videos-title">
+      <div class="mb-6 flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <p class="mb-2 text-sm font-medium text-muted-foreground">更多作品</p>
+          <h3 id="more-videos-title" class="text-2xl font-semibold tracking-tight sm:text-3xl">短片与创作实验</h3>
+        </div>
+        <p class="text-sm text-muted-foreground">3 部作品</p>
+      </div>
+
+      <div class="grid gap-6 md:grid-cols-2">
+        {videos.map((video) => (
+          <article class="overflow-hidden rounded-2xl border border-border bg-card shadow-sm">
+            <div class="flex h-64 items-center justify-center bg-black sm:h-80">
+              <video
+                class="h-full max-h-full max-w-full object-contain"
+                controls
+                playsinline
+                preload="none"
+                poster={video.poster}
+                aria-label={`播放 ${video.title}`}
+              >
+                <source src={video.src} type="video/mp4">
+              </video>
+            </div>
+            <div class="p-5 sm:p-6">
+              <div class="mb-3 flex flex-wrap items-center gap-2 text-xs font-medium text-muted-foreground">
+                <span class="rounded-full bg-muted px-2.5 py-1">{video.kind}</span>
+                <span>{video.duration}</span>
+              </div>
+              <h4 class="text-xl font-semibold tracking-tight">{video.title}</h4>
+              <p class="mt-2 text-sm leading-6 text-muted-foreground">{video.description}</p>
+              <a
+                class="mt-4 inline-flex text-sm font-medium text-foreground underline-offset-4 hover:underline"
+                href={video.src}
+                target="_blank"
+                rel="noreferrer"
+              >
+                单独打开视频 ↗
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+    </section>}
+
+    {show("image") && <section class="mt-16 border-t border-border pt-10" aria-labelledby="images-title">
+      <h2 id="images-title" class="text-2xl font-semibold tracking-tight">图片作品</h2>
+      <p class="mt-4 text-base leading-7 text-muted-foreground">图片作品正在整理中。</p>
+    </section>}
+
+    {show("article") && <section class="mt-16 border-t border-border pt-10" aria-labelledby="articles-title">
+      <div class="flex flex-wrap items-baseline justify-between gap-4"><h2 id="articles-title" class="text-2xl font-semibold tracking-tight">最近文章</h2><a href="/posts" class="text-sm font-medium underline-offset-4 hover:underline">查看全部文章 →</a></div>
+      {recentPosts.length > 0 ? <div class="mt-5 divide-y divide-border border-y border-border">{recentPosts.map((post) => <a href={`/posts/${post.slug}`} class="group block py-5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"><h3 class="text-lg font-medium group-hover:text-primary">{post.title}</h3>{post.excerpt && <p class="mt-2 line-clamp-2 text-base leading-7 text-muted-foreground">{post.excerpt}</p>}</a>)}</div> : <p class="mt-4 text-muted-foreground">暂无文章。</p>}
+    </section>}
+
+    {show("project") && <section class="mt-16 border-t border-border pt-10" aria-labelledby="projects-title">
+      <h2 id="projects-title" class="text-2xl font-semibold tracking-tight">项目与工具</h2>
+      <p class="mt-4 max-w-2xl text-base leading-7 text-muted-foreground">从个人博客到 AI Skill，记录正在尝试和已经完成的项目。</p>
+      <div class="mt-5 flex flex-wrap gap-5 text-sm font-medium"><a href="/projects" class="underline-offset-4 hover:underline">浏览项目 →</a><a href="/skills?source=mine" class="underline-offset-4 hover:underline">查看我创建的 Skill →</a></div>
+    </section>}
+  </section>
+</PublicLayout>
