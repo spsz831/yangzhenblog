@@ -46,6 +46,9 @@ const wechatArticles = [
 ];
 
 const externalVideos = [
+  { platform: "微信视频号", account: "杨振", title: "视频号作品 01", url: "https://weixin.qq.com/sph/AJjxIqtdn1" },
+  { platform: "微信视频号", account: "杨振", title: "视频号作品 02", url: "https://weixin.qq.com/sph/AN0tnA9FxS" },
+  { platform: "微信视频号", account: "杨振", title: "视频号作品 03", url: "https://weixin.qq.com/sph/ApG2RPHFoO" },
   { platform: "抖音", account: "上海北斗", title: "北斗进入全球卫星导航行列", url: "https://v.douyin.com/g0dO8t8tHG8/" },
   { platform: "抖音", account: "上海北斗", title: "美国疾控中心主任谈疫情", url: "https://v.douyin.com/EnBaAru7tcI/" },
   { platform: "抖音", account: "上海北斗", title: "北斗导航与导弹精准突袭", url: "https://v.douyin.com/acyRnv_v55Q/" },
@@ -176,7 +179,7 @@ const videos = [
     </section>
     <section class="mt-16 border-t border-border pt-10" aria-labelledby="external-videos-title">
       <h3 id="external-videos-title" class="text-2xl font-semibold tracking-tight">其他平台作品</h3>
-      <p class="mt-3 text-base leading-7 text-muted-foreground">在抖音、小红书和网盘查看作品。</p>
+      <p class="mt-3 text-base leading-7 text-muted-foreground">在视频号、抖音、小红书和网盘查看作品。</p>
       <div class="mt-5 divide-y divide-border border-y border-border">
         {externalVideos.map((video) => (
           <a href={video.url} target="_blank" rel="noopener noreferrer" class="group flex items-start justify-between gap-4 py-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
