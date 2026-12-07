@@ -19,6 +19,32 @@ const recentPosts = show("article") ? await getDb(Astro.locals.runtime.env.DB)
   .select({ slug: posts.slug, title: posts.title, excerpt: posts.excerpt })
   .from(posts).where(createPublicPostVisibilityFilter()).orderBy(desc(posts.publishedAt)).limit(3).all() : [];
 
+const wechatArticles = [
+  { account: "工友慧服务", articles: [
+    { title: "蓝领找活攻略丨工友慧教您判断招工信息真实与否", url: "https://mp.weixin.qq.com/s/gjbhlPoa5CcUVEJYR0H2Vw" },
+    { title: "农民工消费潜力释放之道：就业市场与消费需求的有机结合", url: "https://mp.weixin.qq.com/s/ojT5vh7it_09jL3MaD1B7A" },
+  ] },
+  { account: "ARK元宇宙办公平台", articles: [
+    { title: "ARK元宇宙平台 × ChatGPT ，将会打造什么样的智能工作体验？", url: "https://mp.weixin.qq.com/s/LG5Xbw35keRAfAmSfX-MOg" },
+    { title: "ARK元宇宙商业世界上线：中国版元宇宙正在深耕客户真实需求", url: "https://mp.weixin.qq.com/s/Hj4Ckkn0JT31lN-VbH6pjg" },
+  ] },
+  { account: "上海北斗", articles: [
+    { title: "宝山区人大常委会主任李萍莅临上海北斗", url: "https://mp.weixin.qq.com/s/AmJg5sMjPbz79UCEj8cHMg" },
+    { title: "重磅！服务崇明国际生态岛，上海北斗迈入“横向到边，纵向到底”的科创集团平台新征程", url: "https://mp.weixin.qq.com/s/q--zluUxBJX4fcGtH7gpDw" },
+    { title: "上海北斗卫星导航平台有限公司新能源事业部成立仪式", url: "https://mp.weixin.qq.com/s?__biz=MzAwMjE0NTYxOQ==&mid=2650512746&idx=1&sn=908ae85fcf56e2c0816f8e780e789a39" },
+    { title: "上海碳中和技术创新联盟发起人会议在新能源中心成功召开", url: "https://mp.weixin.qq.com/s/O1V5-WSJKKF9YwjOVe21Eg" },
+  ] },
+  { account: "小镇中国栏目", articles: [
+    { title: "《小镇中国》第三季收官之作：世茂盛世雅颂！", url: "https://mp.weixin.qq.com/s/fwXrjEk3jolqF_8sVA9jTA" },
+    { title: "言归镇传丨打造洋河经典好酒，酿就浓香品质传奇！", url: "https://mp.weixin.qq.com/s/2LrPd2xz4hRPUq07JuuX8w" },
+    { title: "花田锦地丨《田园中国》探访曲阜圣城，一场文化与生态的璀璨品茗！", url: "https://mp.weixin.qq.com/s/DVBZf3G-ciRY4fMugJChxg" },
+  ] },
+  { account: "四知先生", articles: [
+    { title: "从东南亚到中原大地：富士康为何选择重返河南？", url: "https://mp.weixin.qq.com/s/QXfgdWy2UT27wm7JVsXPyg" },
+    { title: "西部大迁徙启动，川渝板块的泼天富贵到底有多大？", url: "https://mp.weixin.qq.com/s/hms9_mm4fK0ZWf2m1-jOjQ" },
+  ] },
+];
+
 const videos = [
   {
     title: "iPhone Duo 概念短片",
@@ -145,8 +171,24 @@ const videos = [
     </section>}
 
     {show("article") && <section class="mt-16 border-t border-border pt-10" aria-labelledby="articles-title">
-      <div class="flex flex-wrap items-baseline justify-between gap-4"><h2 id="articles-title" class="text-2xl font-semibold tracking-tight">最近文章</h2><a href="/posts" class="text-sm font-medium underline-offset-4 hover:underline">查看全部文章 →</a></div>
-      {recentPosts.length > 0 ? <div class="mt-5 divide-y divide-border border-y border-border">{recentPosts.map((post) => <a href={`/posts/${post.slug}`} class="group block py-5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"><h3 class="text-lg font-medium group-hover:text-primary">{post.title}</h3>{post.excerpt && <p class="mt-2 line-clamp-2 text-base leading-7 text-muted-foreground">{post.excerpt}</p>}</a>)}</div> : <p class="mt-4 text-muted-foreground">暂无文章。</p>}
+      <h2 id="articles-title" class="text-2xl font-semibold tracking-tight">文章作品</h2>
+      <div class="mt-8 space-y-8">
+        {wechatArticles.map((group) => (
+          <section aria-label={group.account}>
+            <h3 class="text-sm font-medium text-muted-foreground">{group.account}</h3>
+            <div class="mt-3 divide-y divide-border border-y border-border">
+              {group.articles.map((article) => (
+                <a href={article.url} target="_blank" rel="noopener noreferrer" class="group flex items-start justify-between gap-4 py-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+                  <span class="text-base font-medium leading-7 group-hover:underline group-hover:underline-offset-4">{article.title}</span>
+                  <span class="shrink-0 pt-1 text-sm text-muted-foreground">阅读原文 ↗</span>
+                </a>
+              ))}
+            </div>
+          </section>
+        ))}
+      </div>
+      <div class="mt-12 flex flex-wrap items-baseline justify-between gap-4"><h3 class="text-xl font-semibold tracking-tight">最近博客文章</h3><a href="/posts" class="text-sm font-medium underline-offset-4 hover:underline">查看全部文章 →</a></div>
+      {recentPosts.length > 0 ? <div class="mt-5 divide-y divide-border border-y border-border">{recentPosts.map((post) => <a href={`/posts/${post.slug}`} class="group block py-5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"><h4 class="text-lg font-medium group-hover:text-primary">{post.title}</h4>{post.excerpt && <p class="mt-2 line-clamp-2 text-base leading-7 text-muted-foreground">{post.excerpt}</p>}</a>)}</div> : <p class="mt-4 text-muted-foreground">暂无文章。</p>}
     </section>}
 
     {show("project") && <section class="mt-16 border-t border-border pt-10" aria-labelledby="projects-title">
