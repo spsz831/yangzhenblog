@@ -184,8 +184,7 @@ const visibleSkills = sourceFilteredSkills.filter((skill) => activeSource === "a
 <PublicLayout title="Skill 工具箱" description="杨振常用、创建和精选的 AI Skills。">
   <section class="container max-w-5xl py-10 lg:py-16">
     <div class="max-w-2xl">
-      <p class="mb-3 text-xs font-medium uppercase tracking-[0.24em] text-muted-foreground">SKILLS · 技能项目</p>
-      <h1 class="text-4xl font-semibold tracking-tight sm:text-5xl">好用的 Skill，值得留下</h1>
+      <h1 class="text-3xl font-semibold tracking-tight sm:text-5xl">好用的 Skill，值得留下</h1>
       <p class="mt-4 text-base leading-7 text-muted-foreground sm:text-lg">
         按用途浏览 Skill，也可以筛选我创建的项目或他人作品。
       </p>
@@ -193,21 +192,21 @@ const visibleSkills = sourceFilteredSkills.filter((skill) => activeSource === "a
 
     <section class="mt-9" aria-labelledby="skill-categories-title">
       <h2 id="skill-categories-title" class="mb-3 text-sm font-medium text-muted-foreground">分类</h2>
-      <nav aria-label="Skill 分类" class="flex flex-wrap gap-2">
+      <nav aria-label="Skill 分类" tabindex="0" class="flex gap-2 overflow-x-auto pb-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:flex-wrap sm:overflow-visible sm:pb-0">
         <a
           href={buildSkillsUrl("all", activeSource)}
           aria-current={activeCategory === "all" ? "page" : undefined}
           class={activeCategory === "all"
-            ? "rounded-full border border-primary bg-primary px-4 py-2 text-sm font-medium text-primary-foreground"
-            : "rounded-full border border-border px-4 py-2 text-sm text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"}
+            ? "shrink-0 rounded-full border border-primary bg-primary px-4 py-2 text-sm font-medium text-primary-foreground"
+            : "shrink-0 rounded-full border border-border px-4 py-2 text-sm text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"}
         >全部 <span class="ml-1 text-xs opacity-75">{categorySkills.length}</span></a>
         {categoryCounts.map((category) => (
           <a
             href={buildSkillsUrl(category.slug, activeSource)}
             aria-current={activeCategory === category.slug ? "page" : undefined}
             class={activeCategory === category.slug
-              ? "rounded-full border border-primary bg-primary px-4 py-2 text-sm font-medium text-primary-foreground"
-              : "rounded-full border border-border px-4 py-2 text-sm text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"}
+              ? "shrink-0 rounded-full border border-primary bg-primary px-4 py-2 text-sm font-medium text-primary-foreground"
+              : "shrink-0 rounded-full border border-border px-4 py-2 text-sm text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"}
           >{category.name} <span class="ml-1 text-xs opacity-75">{category.count}</span></a>
         ))}
       </nav>
@@ -246,16 +245,16 @@ const visibleSkills = sourceFilteredSkills.filter((skill) => activeSource === "a
             rel="noopener noreferrer"
             class="group rounded-2xl border border-border p-6 transition-colors hover:border-primary/50 hover:bg-muted/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:p-7"
           >
-            <div class="flex items-start justify-between gap-4">
-              <div>
-                <h3 class="text-lg font-semibold group-hover:text-primary">{skill.name}</h3>
+            <div class="flex flex-wrap items-start justify-between gap-3">
+              <div class="min-w-0">
+                <h3 class="break-words text-lg font-semibold group-hover:text-primary">{skill.name}</h3>
                 <p class="mt-1 text-sm text-muted-foreground">作者：{skill.author}</p>
               </div>
               <span class="shrink-0 rounded-full bg-secondary px-3 py-1 text-xs text-secondary-foreground">
                 {skillCategories.find((category) => category.slug === skill.category)?.name}
               </span>
             </div>
-            <p class="mt-4 text-sm leading-6 text-muted-foreground">{skill.description}</p>
+            <p class="mt-4 text-base leading-7 text-muted-foreground">{skill.description}</p>
             <span class="mt-5 inline-flex text-sm font-medium text-primary">{skill.linkLabel ?? "查看 GitHub 项目 ↗"}</span>
           </a>
         ))}

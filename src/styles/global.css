@@ -78,29 +78,3 @@
     @apply bg-background text-foreground;
   }
 }
-
-/* Scroll Animation Utilities */
-.fade-in-section {
-  opacity: 0;
-  transform: translateY(20px);
-  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
-  will-change: opacity, transform;
-}
-
-.fade-in-section.is-visible {
-  opacity: 1;
-  transform: none;
-}
-
-/* Stagger delays for children */
-.fade-in-section.delay-100 {
-  transition-delay: 100ms;
-}
-
-.fade-in-section.delay-200 {
-  transition-delay: 200ms;
-}
-
-.fade-in-section.delay-300 {
-  transition-delay: 300ms;
-}
