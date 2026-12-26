@@ -6,7 +6,7 @@ import { posts } from "@/db/schema";
 import { findNextNumericSlug, requireAdminSession } from "@/lib/admin-posts";
 
 export const GET: APIRoute = async ({ url, locals, cookies, redirect }) => {
-    const authRedirect = requireAdminSession({ cookies, redirect });
+    const authRedirect = await requireAdminSession({ cookies, locals, redirect });
     if (authRedirect) {
         return authRedirect;
     }

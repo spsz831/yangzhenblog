@@ -57,80 +57,74 @@ const slugPostId = values.id;
 ---
 
 <form action={action} method="POST" class="space-y-6" data-post-editor-form data-autosave-key={autosaveKey}>
-  <div class="flex flex-col gap-4 rounded-3xl border border-border/70 bg-background/95 px-5 py-4 shadow-[0_12px_32px_-24px_rgba(15,23,42,0.28)] sm:flex-row sm:items-center sm:justify-between">
-    <div class="space-y-1">
-      <p class="text-sm font-medium">编辑状态</p>
-      <p class="text-sm text-muted-foreground">正文、摘要和 SEO 内容会按本地草稿自动保存。</p>
+  <div class="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3 sm:px-5">
+    <span class="text-sm text-slate-600" role="status" aria-live="polite" data-autosave-status>未开始自动保存</span>
+    <div class="flex flex-wrap items-center gap-2">
+      <Button type="button" variant="ghost" className="text-slate-600" data-clear-draft-button>撤销草稿</Button>
+      <a href={cancelHref} class="inline-flex min-h-10 items-center rounded-lg border border-slate-200 px-4 text-sm font-medium text-slate-700 hover:bg-slate-50">取消</a>
+      <Button type="submit" className="rounded-lg bg-slate-900 text-white hover:bg-slate-700">{submitLabel}</Button>
     </div>
-    <div class="flex items-center gap-3">
-      <span class="inline-flex items-center rounded-full bg-muted px-3 py-1 text-xs text-muted-foreground" data-autosave-status>未开始自动保存</span>
-      <Button type="button" variant="ghost" className="text-muted-foreground" data-clear-draft-button>
-        撤销草稿
-      </Button>
-      <Button variant="outline" asChild>
-        <a href={cancelHref}>取消</a>
-      </Button>
-      <Button type="submit">{submitLabel}</Button>
-    </div>
+  </div>
+
+  <div class="rounded-xl border border-slate-200 bg-white px-5 py-4">
+    <Label htmlFor="title" className="text-sm font-medium text-slate-700">文章标题</Label>
+    <Input id="title" name="title" required placeholder="给文章起个标题" defaultValue={title} className="mt-2 h-11 border-slate-200 text-base" />
   </div>
 
   <div class="grid gap-6 xl:grid-cols-[minmax(0,1.7fr)_minmax(330px,390px)] 2xl:gap-8">
     <div class="space-y-6">
-      <Card className="rounded-3xl border border-border/70 shadow-[0_18px_40px_-30px_rgba(15,23,42,0.22)]">
+      <Card className="rounded-xl border border-slate-200 shadow-none">
         <CardContent className="space-y-4 pt-6">
           <div class="flex items-center justify-between gap-4">
             <div class="space-y-1">
               <Label htmlFor="content" className="text-base font-medium">内容 (Markdown)</Label>
-              <p class="text-xs text-muted-foreground">左侧编辑，右侧查看阅读效果。</p>
+              <p class="text-xs text-muted-foreground">编辑正文并实时预览。</p>
             </div>
             <span class="text-xs text-muted-foreground" data-image-upload-status>支持粘贴图片自动上传到 R2</span>
           </div>
 
-          <div class="flex flex-wrap items-center gap-2 rounded-2xl border border-border/70 bg-muted/10 p-2.5" data-markdown-toolbar>
-            <span class="px-2 text-[11px] font-medium uppercase tracking-[0.22em] text-muted-foreground">快捷工具</span>
-            <button type="button" class="rounded-xl border border-border/70 bg-background px-3 py-1.5 text-sm transition hover:bg-accent" data-md-action="heading">标题</button>
-            <button type="button" class="rounded-xl border border-border/70 bg-background px-3 py-1.5 text-sm transition hover:bg-accent" data-md-action="bold">加粗</button>
-            <button type="button" class="rounded-xl border border-border/70 bg-background px-3 py-1.5 text-sm transition hover:bg-accent" data-md-action="quote">引用</button>
-            <button type="button" class="rounded-xl border border-border/70 bg-background px-3 py-1.5 text-sm transition hover:bg-accent" data-md-action="bullet-list">列表</button>
-            <button type="button" class="rounded-xl border border-border/70 bg-background px-3 py-1.5 text-sm transition hover:bg-accent" data-md-action="numbered-list">编号</button>
-            <button type="button" class="rounded-xl border border-border/70 bg-background px-3 py-1.5 text-sm transition hover:bg-accent" data-md-action="code">代码块</button>
-            <button type="button" class="rounded-xl border border-border/70 bg-background px-3 py-1.5 text-sm transition hover:bg-accent" data-md-action="inline-code">行内代码</button>
-            <button type="button" class="rounded-xl border border-border/70 bg-background px-3 py-1.5 text-sm transition hover:bg-accent" data-md-action="divider">分隔线</button>
-            <button type="button" class="rounded-xl border border-border/70 bg-background px-3 py-1.5 text-sm transition hover:bg-accent" data-md-action="table-2">表格 2 列</button>
-            <button type="button" class="rounded-xl border border-border/70 bg-background px-3 py-1.5 text-sm transition hover:bg-accent" data-md-action="table-3">表格 3 列</button>
-            <button type="button" class="rounded-xl border border-border/70 bg-background px-3 py-1.5 text-sm transition hover:bg-accent" data-md-action="table-align">表格对齐</button>
-            <button type="button" class="rounded-xl border border-border/70 bg-background px-3 py-1.5 text-sm transition hover:bg-accent" data-md-action="image">图片</button>
-            <button type="button" class="rounded-xl border border-border/70 bg-background px-3 py-1.5 text-sm transition hover:bg-accent" data-md-action="video">视频</button>
-            <button type="button" class="rounded-xl border border-border/70 bg-background px-3 py-1.5 text-sm transition hover:bg-accent" data-md-action="link">链接</button>
+          <div class="flex flex-wrap items-center gap-2 rounded-lg border border-slate-200 bg-slate-50 p-2" data-markdown-toolbar>
+
+            <button type="button" class="rounded-md border border-slate-200 bg-white px-3 py-2 text-sm text-slate-700 transition hover:bg-slate-100" data-md-action="heading">标题</button>
+            <button type="button" class="rounded-md border border-slate-200 bg-white px-3 py-2 text-sm text-slate-700 transition hover:bg-slate-100" data-md-action="bold">加粗</button>
+            <button type="button" class="rounded-md border border-slate-200 bg-white px-3 py-2 text-sm text-slate-700 transition hover:bg-slate-100" data-md-action="quote">引用</button>
+            <button type="button" class="rounded-md border border-slate-200 bg-white px-3 py-2 text-sm text-slate-700 transition hover:bg-slate-100" data-md-action="bullet-list">列表</button>
+            <button type="button" class="rounded-md border border-slate-200 bg-white px-3 py-2 text-sm text-slate-700 transition hover:bg-slate-100" data-md-action="numbered-list">编号</button>
+            <button type="button" class="rounded-md border border-slate-200 bg-white px-3 py-2 text-sm text-slate-700 transition hover:bg-slate-100" data-md-action="code">代码块</button>
+            <button type="button" class="rounded-md border border-slate-200 bg-white px-3 py-2 text-sm text-slate-700 transition hover:bg-slate-100" data-md-action="inline-code">行内代码</button>
+            <button type="button" class="rounded-md border border-slate-200 bg-white px-3 py-2 text-sm text-slate-700 transition hover:bg-slate-100" data-md-action="divider">分隔线</button>
+            <button type="button" class="rounded-md border border-slate-200 bg-white px-3 py-2 text-sm text-slate-700 transition hover:bg-slate-100" data-md-action="table-2">表格 2 列</button>
+            <button type="button" class="rounded-md border border-slate-200 bg-white px-3 py-2 text-sm text-slate-700 transition hover:bg-slate-100" data-md-action="table-3">表格 3 列</button>
+            <button type="button" class="rounded-md border border-slate-200 bg-white px-3 py-2 text-sm text-slate-700 transition hover:bg-slate-100" data-md-action="table-align">表格对齐</button>
+            <button type="button" class="rounded-md border border-slate-200 bg-white px-3 py-2 text-sm text-slate-700 transition hover:bg-slate-100" data-md-action="image">图片</button>
+            <button type="button" class="rounded-md border border-slate-200 bg-white px-3 py-2 text-sm text-slate-700 transition hover:bg-slate-100" data-md-action="video">视频</button>
+            <button type="button" class="rounded-md border border-slate-200 bg-white px-3 py-2 text-sm text-slate-700 transition hover:bg-slate-100" data-md-action="link">链接</button>
             <div class="ml-auto flex items-center gap-2">
               <span class="hidden text-[11px] font-medium uppercase tracking-[0.18em] text-muted-foreground md:inline">视图</span>
               <button
                 type="button"
-                class="rounded-xl border border-border/70 bg-background px-3 py-1.5 text-sm transition hover:bg-accent"
+                class="rounded-md border border-slate-200 bg-white px-3 py-2 text-sm text-slate-700 transition hover:bg-slate-100"
                 data-focus-mode-toggle
                 data-focus-mode="split"
               >双栏</button>
               <button
                 type="button"
-                class="rounded-xl border border-border/70 bg-background px-3 py-1.5 text-sm transition hover:bg-accent"
+                class="rounded-md border border-slate-200 bg-white px-3 py-2 text-sm text-slate-700 transition hover:bg-slate-100"
                 data-focus-mode-toggle
                 data-focus-mode="editor"
               >仅编辑</button>
               <button
                 type="button"
-                class="rounded-xl border border-border/70 bg-background px-3 py-1.5 text-sm transition hover:bg-accent"
+                class="rounded-md border border-slate-200 bg-white px-3 py-2 text-sm text-slate-700 transition hover:bg-slate-100"
                 data-focus-mode-toggle
                 data-focus-mode="preview"
               >仅预览</button>
             </div>
           </div>
-          <div class="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-dashed border-border/70 bg-background/70 px-4 py-3 text-xs text-muted-foreground">
-            <p>快捷键：`Ctrl/Cmd + B` 加粗，`Ctrl/Cmd + E` 行内代码，`Ctrl/Cmd + K` 链接，`Ctrl/Cmd + Alt + 1` 标题，`Ctrl/Cmd + Shift + 8/7/9` 列表与引用。</p>
-            <span>支持粘贴图片上传到 R2，或通过“图片”按钮插入。</span>
-          </div>
+          <details class="text-xs leading-6 text-slate-600"><summary class="cursor-pointer">查看快捷键</summary><p class="mt-2">Ctrl/Cmd + B 加粗；Ctrl/Cmd + E 行内代码；Ctrl/Cmd + K 链接；Ctrl/Cmd + Alt + 1 标题；Ctrl/Cmd + Shift + 8/7/9 列表与引用。</p></details>
 
           <div
-            class="grid gap-4 xl:grid-cols-[minmax(0,var(--editor-pane-width,58%))_18px_minmax(0,var(--preview-pane-width,42%))] xl:items-stretch"
+            class="grid gap-4 2xl:grid-cols-[minmax(0,var(--editor-pane-width,58%))_18px_minmax(0,var(--preview-pane-width,42%))] 2xl:items-stretch"
             data-editor-split-panel
             style="--editor-pane-width: 58%; --preview-pane-width: 42%;"
           >
@@ -142,7 +136,7 @@ const slugPostId = values.id;
                 id="content"
                 name="content"
                 required
-                class="flex min-h-[520px] w-full resize-y rounded-3xl border border-input/80 bg-background px-5 py-4 font-mono text-[15px] leading-8 ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 xl:min-h-[640px]"
+                class="flex min-h-[520px] w-full resize-y rounded-xl border border-input/80 bg-background px-5 py-4 font-mono text-[15px] leading-8 ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 xl:min-h-[640px]"
                 placeholder="# Hello World"
                 data-markdown-input
               >{content}</textarea>
@@ -150,7 +144,7 @@ const slugPostId = values.id;
             </div>
             <button
               type="button"
-              class="hidden h-full min-h-[520px] cursor-col-resize items-center justify-center rounded-full border border-border/60 bg-muted/10 text-muted-foreground transition hover:bg-muted/20 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 xl:flex xl:min-h-[640px]"
+              class="hidden h-full min-h-[520px] cursor-col-resize items-center justify-center rounded-full border border-border/60 bg-muted/10 text-muted-foreground transition hover:bg-muted/20 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 2xl:min-h-[640px]"
               aria-label="调整编辑区和预览区宽度"
               title="拖拽调整分栏比例"
               data-editor-splitter
@@ -162,7 +156,7 @@ const slugPostId = values.id;
               </span>
             </button>
             <div class="space-y-2" data-preview-pane>
-              <div class="rounded-3xl border border-border/70 bg-[linear-gradient(180deg,rgba(248,250,252,0.96),rgba(255,255,255,0.98))] p-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.6),0_18px_30px_-26px_rgba(15,23,42,0.3)] dark:bg-[linear-gradient(180deg,rgba(24,24,27,0.96),rgba(9,9,11,0.98))]">
+              <div class="rounded-xl border border-slate-200 bg-white p-5">
                 <div class="mb-4 flex items-center justify-between gap-4 border-b border-border/70 pb-3">
                   <div class="space-y-1">
                     <p class="text-sm font-medium">实时预览</p>
@@ -182,18 +176,14 @@ const slugPostId = values.id;
     </div>
 
     <div class="space-y-6 xl:sticky xl:top-6 xl:self-start">
-      <Card className="rounded-3xl border border-border/70 shadow-[0_18px_40px_-30px_rgba(15,23,42,0.22)]">
+      <Card className="rounded-xl border border-slate-200 shadow-none">
         <CardContent className="pt-6">
           <div class="mb-5 space-y-1 border-b border-border/70 pb-4">
             <p class="text-sm font-medium">文章信息</p>
-            <p class="text-xs text-muted-foreground">标题、slug、发布时间与封面图都集中在这里。</p>
+            <p class="text-xs text-muted-foreground">设置分类、发布状态与封面。</p>
           </div>
 
           <div class="grid gap-5">
-            <div class="space-y-2">
-              <Label htmlFor="title">标题</Label>
-              <Input id="title" name="title" required placeholder="文章标题" defaultValue={title} />
-            </div>
 
             <div class="space-y-2">
               <Label htmlFor="slug">Slug (URL 路径)</Label>
@@ -247,7 +237,7 @@ const slugPostId = values.id;
               <div class="flex flex-wrap gap-2">
                 <button
                   type="button"
-                  class="rounded-xl border border-border/70 bg-background px-3 py-1.5 text-sm transition hover:bg-accent"
+                  class="rounded-md border border-slate-200 bg-white px-3 py-2 text-sm text-slate-700 transition hover:bg-slate-100"
                   data-cover-library-open
                 >从媒体库选择</button>
                 <button
@@ -281,7 +271,7 @@ const slugPostId = values.id;
         </CardContent>
       </Card>
 
-      <details class="rounded-3xl border border-border/70 bg-background shadow-[0_18px_40px_-30px_rgba(15,23,42,0.18)]" data-seo-panel>
+      <details class="rounded-xl border border-slate-200 bg-white" data-seo-panel>
         <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-6 py-4 text-sm font-medium">
           <span>SEO 设置</span>
           <span class="text-xs text-muted-foreground">按需展开填写分享标题与描述</span>
@@ -311,7 +301,7 @@ const slugPostId = values.id;
     </div>
   </div>
 
-  <dialog class="w-[min(92vw,36rem)] rounded-2xl border border-border bg-background p-6 text-foreground shadow-xl backdrop:bg-black/50" aria-labelledby="video-dialog-title" data-video-dialog>
+  <dialog class="max-h-[90vh] w-[min(92vw,36rem)] overflow-y-auto rounded-xl border border-border bg-background p-6 text-foreground shadow-xl backdrop:bg-black/50" aria-labelledby="video-dialog-title" data-video-dialog>
     <div class="flex items-start justify-between gap-4"><div><h3 id="video-dialog-title" class="text-lg font-semibold">插入视频</h3><p class="mt-1 text-sm text-muted-foreground">上传视频、选择已有视频，或输入视频地址。</p></div><button type="button" class="rounded-lg border px-3 py-2 text-sm" data-video-close>关闭</button></div>
     <div class="mt-5 space-y-5">
       <div class="space-y-2"><label class="block text-sm font-medium" for="editor-video-file">上传新视频</label><input id="editor-video-file" type="file" accept="video/mp4,video/webm,video/quicktime,.mp4,.webm,.mov" class="block w-full text-sm" data-video-file /><p class="text-xs text-muted-foreground">MP4、WebM 或 MOV，最大 80MB。</p><button type="button" class="rounded-lg border px-3 py-2 text-sm" data-video-upload>上传并插入</button></div>
@@ -596,27 +586,15 @@ const slugPostId = values.id;
       const nextMode = mode === "editor" || mode === "preview" ? mode : "split";
       splitPanel.dataset.focusMode = nextMode;
 
-      const isWideLayout = window.innerWidth >= 1280;
-      if (!isWideLayout) {
-        markdownInput.parentElement?.classList.remove("hidden");
-        previewPane.classList.remove("hidden");
-        splitter.classList.add("hidden");
-      } else if (nextMode === "editor") {
-        markdownInput.parentElement?.classList.remove("hidden");
-        previewPane.classList.add("hidden");
-        splitter.classList.add("hidden");
-        splitPanel.style.gridTemplateColumns = "minmax(0,1fr)";
-      } else if (nextMode === "preview") {
-        markdownInput.parentElement?.classList.add("hidden");
-        previewPane.classList.remove("hidden");
-        splitter.classList.add("hidden");
-        splitPanel.style.gridTemplateColumns = "minmax(0,1fr)";
-      } else {
-        markdownInput.parentElement?.classList.remove("hidden");
-        previewPane.classList.remove("hidden");
-        splitter.classList.remove("hidden");
-        splitPanel.style.gridTemplateColumns = "minmax(0,var(--editor-pane-width,58%)) 18px minmax(0,var(--preview-pane-width,42%))";
-      }
+      const isWideLayout = window.innerWidth >= 1536;
+      const showEditor = nextMode !== "preview";
+      const showPreview = nextMode !== "editor";
+      markdownInput.parentElement?.classList.toggle("hidden", !showEditor);
+      previewPane.classList.toggle("hidden", !showPreview);
+      splitter.style.display = isWideLayout && nextMode === "split" ? "flex" : "none";
+      splitPanel.style.gridTemplateColumns = isWideLayout && nextMode === "split"
+        ? "minmax(0,calc(var(--editor-pane-width, 58%) - 10.44px)) 18px minmax(0,1fr)"
+        : "minmax(0,1fr)";
 
       for (const button of focusModeButtons) {
         if (!(button instanceof HTMLButtonElement)) continue;
@@ -1442,14 +1420,14 @@ const slugPostId = values.id;
       let activePointerId = null;
 
       const updateSplitFromPointer = (clientX) => {
-        if (window.innerWidth < 1280) return;
+        if (window.innerWidth < 1536) return;
         const rect = splitPanel.getBoundingClientRect();
         const nextRatio = ((clientX - rect.left) / rect.width) * 100;
         applySplitRatio(nextRatio);
       };
 
       splitter.addEventListener("pointerdown", (event) => {
-        if (window.innerWidth < 1280) return;
+        if (window.innerWidth < 1536) return;
         activePointerId = event.pointerId;
         splitter.setPointerCapture(event.pointerId);
         splitter.classList.add("bg-muted/25", "text-foreground");
@@ -1474,7 +1452,7 @@ const slugPostId = values.id;
       splitter.addEventListener("pointercancel", finishResize);
 
       splitter.addEventListener("keydown", (event) => {
-        if (window.innerWidth < 1280) return;
+        if (window.innerWidth < 1536) return;
         const currentRatio = Number(splitPanel.dataset.editorSplit ?? "58");
         if (event.key === "ArrowLeft") {
           event.preventDefault();
