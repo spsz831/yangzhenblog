@@ -12,14 +12,14 @@ const links = [
 export function Sidebar({ currentPath = "/admin" }: { currentPath?: string }) {
   return (
     <div className="flex h-full min-h-0 flex-col px-4 py-6">
-      <a href="/admin" className="mb-10 flex items-center gap-3 px-2 text-slate-900">
-        <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-slate-900 text-sm font-bold text-white">YZ</span>
-        <span><span className="block text-[15px] font-semibold">杨振博客</span><span className="mt-0.5 block text-xs text-slate-500">内容管理</span></span>
+      <a href="/admin" className="mb-11 flex items-center gap-3 px-2 text-[#202d39]">
+        <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#29465c] text-sm font-bold text-white">YZ</span>
+        <span><span className="block text-[15px] font-semibold">杨振博客</span><span className="mt-0.5 block text-xs text-slate-500">创作工作室</span></span>
       </a>
       <nav aria-label="后台导航" className="space-y-1">
         {links.map(({ href, label, icon: Icon }) => {
           const active = href === "/admin" ? currentPath === href || currentPath === `${href}/` : currentPath === href || currentPath.startsWith(`${href}/`);
-          return <a key={href} href={href} aria-current={active ? "page" : undefined} className={cn("flex min-h-11 items-center gap-3 rounded-lg px-3 text-sm font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-700", active ? "bg-slate-900 text-white" : "text-slate-600 hover:bg-slate-100 hover:text-slate-900")}><Icon size={18} strokeWidth={1.8} aria-hidden="true" />{label}</a>;
+          return <a key={href} href={href} aria-current={active ? "page" : undefined} className={cn("flex min-h-11 items-center gap-3 rounded-lg px-3 text-sm font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-700", active ? "bg-[#e9eff3] text-[#254b66]" : "text-slate-600 hover:bg-[#f2f5f6] hover:text-slate-900")}><Icon size={18} strokeWidth={1.8} aria-hidden="true" />{label}</a>;
         })}
       </nav>
       <div className="mt-auto space-y-1 border-t border-slate-200 pt-4">
