@@ -1,5 +1,5 @@
 import type { APIContext } from "astro";
-import { and, eq, ne } from "drizzle-orm";
+import { and, desc, eq, ne } from "drizzle-orm";
 
 import { getDb } from "@/db";
 import { categories, posts, postsToCategories, tags, postsToTags } from "@/db/schema";
@@ -213,21 +213,22 @@ export const syncPostCategory = async (
     await db.insert(postsToCategories).values({ postId, categoryId: category.id });
 };
 
-export const findNextNumericSlug = async (
-    context: Pick<APIContext, "locals">,
-    options?: { excludePostId?: number }
-) => {
+export const findNextNumericSlug = async (context: Pick<APIContext, "locals">) => {
     const db = getDb(context.locals.runtime.env.DB);
-    const allPosts = await db.select({ id: posts.id, slug: posts.slug }).from(posts).all();
-
-    const numericSlugs = allPosts
-        .filter((post) => !options?.excludePostId || post.id !== options.excludePostId)
-        .map((post) => post.slug)
-        .filter((slug) => /^\d+$/.test(slug))
-        .map((slug) => Number.parseInt(slug, 10));
-
-    const maxNumericSlug = numericSlugs.length > 0 ? Math.max(...numericSlugs) : 0;
-    return String(maxNumericSlug + 1).padStart(4, "0");
+    const allPosts = await db.select({ slug: posts.slug }).from(posts)
+        .orderBy(desc(posts.createdAt), desc(posts.id)).all();
+    const numericSlugs = allPosts.map((post) => post.slug)
+        .filter((slug) => /^\d+$/.test(slug) && Number.isSafeInteger(Number(slug)));
+    const latestSlug = numericSlugs[0];
+    const existingSlugs = new Set(allPosts.map((post) => post.slug));
+    let next = latestSlug ? Number(latestSlug) + 1 : 1;
+    const width = Math.max(4, latestSlug?.length ?? 0);
+    let suggestion = String(next).padStart(width, "0");
+    while (existingSlugs.has(suggestion)) {
+        next += 1;
+        suggestion = String(next).padStart(width, "0");
+    }
+    return suggestion;
 };
 
 export const syncPostTags = async (

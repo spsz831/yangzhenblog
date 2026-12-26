@@ -33,7 +33,7 @@ export const GET: APIRoute = async ({ url, locals, cookies, redirect }) => {
         .get();
 
     const suggestion = /^\d+$/.test(slug)
-        ? await findNextNumericSlug({ locals }, { excludePostId })
+        ? await findNextNumericSlug({ locals })
         : null;
 
     return Response.json({

@@ -72,12 +72,12 @@ const { postId } = Astro.props;
           return;
         }
 
-        if (result.suggestion && /^\d+$/.test(slug)) {
-          setSuccess(`当前 slug 可用。下一个建议编号是 ${result.suggestion}。`);
+        if (result.suggestion && result.suggestion !== slug && /^\d+$/.test(slug)) {
+          setSuccess(`当前链接可用。下一篇建议编号：${result.suggestion}。`);
           return;
         }
 
-        setSuccess("当前 slug 可用。");
+        setSuccess("当前链接可用。");
       } catch (error) {
         if (error instanceof DOMException && error.name === "AbortError") return;
         setNeutral("暂时无法检查 slug 是否占用。");
