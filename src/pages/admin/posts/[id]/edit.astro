@@ -35,7 +35,7 @@ const postCategory = await db.select({ slug: categories.slug })
 <AdminLayout title="编辑文章">
   <div class="mx-auto w-full max-w-[1700px]">
     <div class="flex justify-between items-center mb-6">
-      <h2 class="text-2xl font-semibold tracking-tight sm:text-3xl">编辑文章</h2>
+      <h2 class="text-[28px] font-semibold tracking-tight text-[#1f303d] sm:text-[32px]">编辑文章</h2>
       <form action={`/api/posts/${post.id}/delete`} method="POST" onsubmit="return confirm('确定要删除这篇文章吗？');">
         <Button variant="destructive" type="submit">删除文章</Button>
       </form>

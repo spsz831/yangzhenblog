@@ -56,24 +56,24 @@ const categorySlug = values.categorySlug ?? suggestedCategorySlug ?? "";
 const slugPostId = values.id;
 ---
 
-<form action={action} method="POST" class="space-y-6" data-post-editor-form data-autosave-key={autosaveKey}>
-  <div class="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3 sm:px-5">
+<form action={action} method="POST" class="space-y-6" data-post-editor-form data-autosave-key={autosaveKey} data-new-post={!values.id ? "true" : "false"}>
+  <div class="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#e7eae8] bg-[#fdfdfb] px-4 py-3 sm:px-5">
     <span class="text-sm text-slate-600" role="status" aria-live="polite" data-autosave-status>修改会自动保存在本机</span>
     <div class="flex flex-wrap items-center gap-2">
       <Button type="button" variant="ghost" className="text-slate-600" data-clear-draft-button>清除本地草稿</Button>
       <a href={cancelHref} class="inline-flex min-h-10 items-center rounded-lg border border-slate-200 px-4 text-sm font-medium text-slate-700 hover:bg-slate-50">取消</a>
-      <Button type="submit" className="rounded-lg bg-slate-900 text-white hover:bg-slate-700">{submitLabel}</Button>
+      <Button type="submit" data-submit-button className="rounded-lg bg-[#294e6b] text-white hover:bg-[#1f3d54]">{values.id ? submitLabel : "保存草稿"}</Button>
     </div>
   </div>
 
-  <div class="rounded-xl border border-slate-200 bg-white px-5 py-4">
+  <div class="rounded-xl border border-[#e7eae8] bg-[#fdfdfb] px-5 py-4">
     <Label htmlFor="title" className="text-sm font-medium text-slate-700">文章标题</Label>
     <Input id="title" name="title" required placeholder="给文章起个标题" defaultValue={title} className="mt-2 h-11 border-slate-200 text-base" />
   </div>
 
   <div class="grid gap-6 xl:grid-cols-[minmax(0,1.7fr)_minmax(330px,390px)] 2xl:gap-8">
     <div class="space-y-6">
-      <Card className="rounded-xl border border-slate-200 shadow-none">
+      <Card className="rounded-xl border border-[#e7eae8] bg-[#fdfdfb] shadow-none">
         <CardContent className="space-y-4 pt-6">
           <div class="flex items-center justify-between gap-4">
             <div class="space-y-1">
@@ -83,43 +83,31 @@ const slugPostId = values.id;
             <span class="text-xs text-muted-foreground" data-image-upload-status>支持粘贴图片自动上传到 R2</span>
           </div>
 
-          <div class="flex flex-wrap items-center gap-2 rounded-lg border border-slate-200 bg-slate-50 p-2" data-markdown-toolbar>
-
-            <button type="button" class="rounded-md border border-slate-200 bg-white px-3 py-2 text-sm text-slate-700 transition hover:bg-slate-100" data-md-action="heading">标题</button>
-            <button type="button" class="rounded-md border border-slate-200 bg-white px-3 py-2 text-sm text-slate-700 transition hover:bg-slate-100" data-md-action="bold">加粗</button>
-            <button type="button" class="rounded-md border border-slate-200 bg-white px-3 py-2 text-sm text-slate-700 transition hover:bg-slate-100" data-md-action="quote">引用</button>
-            <button type="button" class="rounded-md border border-slate-200 bg-white px-3 py-2 text-sm text-slate-700 transition hover:bg-slate-100" data-md-action="bullet-list">列表</button>
-            <button type="button" class="rounded-md border border-slate-200 bg-white px-3 py-2 text-sm text-slate-700 transition hover:bg-slate-100" data-md-action="numbered-list">编号</button>
-            <button type="button" class="rounded-md border border-slate-200 bg-white px-3 py-2 text-sm text-slate-700 transition hover:bg-slate-100" data-md-action="code">代码块</button>
-            <button type="button" class="rounded-md border border-slate-200 bg-white px-3 py-2 text-sm text-slate-700 transition hover:bg-slate-100" data-md-action="inline-code">行内代码</button>
-            <button type="button" class="rounded-md border border-slate-200 bg-white px-3 py-2 text-sm text-slate-700 transition hover:bg-slate-100" data-md-action="divider">分隔线</button>
-            <button type="button" class="rounded-md border border-slate-200 bg-white px-3 py-2 text-sm text-slate-700 transition hover:bg-slate-100" data-md-action="table-2">表格 2 列</button>
-            <button type="button" class="rounded-md border border-slate-200 bg-white px-3 py-2 text-sm text-slate-700 transition hover:bg-slate-100" data-md-action="table-3">表格 3 列</button>
-            <button type="button" class="rounded-md border border-slate-200 bg-white px-3 py-2 text-sm text-slate-700 transition hover:bg-slate-100" data-md-action="table-align">表格对齐</button>
-            <button type="button" class="rounded-md border border-slate-200 bg-white px-3 py-2 text-sm text-slate-700 transition hover:bg-slate-100" data-md-action="image">图片</button>
-            <button type="button" class="rounded-md border border-slate-200 bg-white px-3 py-2 text-sm text-slate-700 transition hover:bg-slate-100" data-md-action="video">视频</button>
-            <button type="button" class="rounded-md border border-slate-200 bg-white px-3 py-2 text-sm text-slate-700 transition hover:bg-slate-100" data-md-action="link">链接</button>
-            <div class="ml-auto flex items-center gap-2">
-              <span class="hidden text-[11px] font-medium uppercase tracking-[0.18em] text-muted-foreground md:inline">视图</span>
-              <button
-                type="button"
-                class="rounded-md border border-slate-200 bg-white px-3 py-2 text-sm text-slate-700 transition hover:bg-slate-100"
-                data-focus-mode-toggle
-                data-focus-mode="split"
-              >双栏</button>
-              <button
-                type="button"
-                class="rounded-md border border-slate-200 bg-white px-3 py-2 text-sm text-slate-700 transition hover:bg-slate-100"
-                data-focus-mode-toggle
-                data-focus-mode="editor"
-              >仅编辑</button>
-              <button
-                type="button"
-                class="rounded-md border border-slate-200 bg-white px-3 py-2 text-sm text-slate-700 transition hover:bg-slate-100"
-                data-focus-mode-toggle
-                data-focus-mode="preview"
-              >仅预览</button>
+          <div class="flex flex-wrap items-center gap-2 rounded-lg border border-[#e4ebea] bg-[#f4f7f6] p-2" data-markdown-toolbar>
+            <button type="button" class="rounded-md border border-[#dfe6e5] bg-white px-3 py-2 text-sm text-[#405662] transition hover:bg-[#e9eff1]" data-md-action="heading">标题</button>
+            <button type="button" class="rounded-md border border-[#dfe6e5] bg-white px-3 py-2 text-sm text-[#405662] transition hover:bg-[#e9eff1]" data-md-action="bold">加粗</button>
+            <button type="button" class="rounded-md border border-[#dfe6e5] bg-white px-3 py-2 text-sm text-[#405662] transition hover:bg-[#e9eff1]" data-md-action="quote">引用</button>
+            <button type="button" class="rounded-md border border-[#dfe6e5] bg-white px-3 py-2 text-sm text-[#405662] transition hover:bg-[#e9eff1]" data-md-action="bullet-list">列表</button>
+            <button type="button" class="rounded-md border border-[#dfe6e5] bg-white px-3 py-2 text-sm text-[#405662] transition hover:bg-[#e9eff1]" data-md-action="link">链接</button>
+            <button type="button" class="rounded-md border border-[#dfe6e5] bg-white px-3 py-2 text-sm text-[#405662] transition hover:bg-[#e9eff1]" data-md-action="image">图片</button>
+            <button type="button" class="rounded-md border border-[#dfe6e5] bg-white px-3 py-2 text-sm text-[#405662] transition hover:bg-[#e9eff1]" data-md-action="video">视频</button>
+            <div class="flex flex-wrap items-center gap-2 sm:ml-auto" aria-label="编辑视图">
+              <button type="button" class="rounded-md border border-[#dfe6e5] bg-white px-3 py-2 text-sm text-[#405662] transition hover:bg-[#e9eff1]" data-focus-mode-toggle data-focus-mode="split">双栏</button>
+              <button type="button" class="rounded-md border border-[#dfe6e5] bg-white px-3 py-2 text-sm text-[#405662] transition hover:bg-[#e9eff1]" data-focus-mode-toggle data-focus-mode="editor">仅编辑</button>
+              <button type="button" class="rounded-md border border-[#dfe6e5] bg-white px-3 py-2 text-sm text-[#405662] transition hover:bg-[#e9eff1]" data-focus-mode-toggle data-focus-mode="preview">仅预览</button>
             </div>
+            <details class="w-full text-sm text-[#526975]">
+              <summary class="cursor-pointer rounded-md px-2 py-1.5 font-medium hover:text-[#294e6b]">更多工具</summary>
+              <div class="flex flex-wrap gap-2 px-1 pb-1 pt-2">
+                <button type="button" class="rounded-md border border-[#dfe6e5] bg-white px-3 py-2 text-sm text-[#405662] transition hover:bg-[#e9eff1]" data-md-action="numbered-list">编号</button>
+                <button type="button" class="rounded-md border border-[#dfe6e5] bg-white px-3 py-2 text-sm text-[#405662] transition hover:bg-[#e9eff1]" data-md-action="code">代码块</button>
+                <button type="button" class="rounded-md border border-[#dfe6e5] bg-white px-3 py-2 text-sm text-[#405662] transition hover:bg-[#e9eff1]" data-md-action="inline-code">行内代码</button>
+                <button type="button" class="rounded-md border border-[#dfe6e5] bg-white px-3 py-2 text-sm text-[#405662] transition hover:bg-[#e9eff1]" data-md-action="divider">分隔线</button>
+                <button type="button" class="rounded-md border border-[#dfe6e5] bg-white px-3 py-2 text-sm text-[#405662] transition hover:bg-[#e9eff1]" data-md-action="table-2">表格 2 列</button>
+                <button type="button" class="rounded-md border border-[#dfe6e5] bg-white px-3 py-2 text-sm text-[#405662] transition hover:bg-[#e9eff1]" data-md-action="table-3">表格 3 列</button>
+                <button type="button" class="rounded-md border border-[#dfe6e5] bg-white px-3 py-2 text-sm text-[#405662] transition hover:bg-[#e9eff1]" data-md-action="table-align">表格对齐</button>
+              </div>
+            </details>
           </div>
           <details class="text-xs leading-6 text-slate-600"><summary class="cursor-pointer">查看快捷键</summary><p class="mt-2">Ctrl/Cmd + B 加粗；Ctrl/Cmd + E 行内代码；Ctrl/Cmd + K 链接；Ctrl/Cmd + Alt + 1 标题；Ctrl/Cmd + Shift + 8/7/9 列表与引用。</p></details>
 
@@ -176,7 +164,7 @@ const slugPostId = values.id;
     </div>
 
     <div class="space-y-6 xl:sticky xl:top-6 xl:self-start">
-      <Card className="rounded-xl border border-slate-200 shadow-none">
+      <Card className="rounded-xl border border-[#e7eae8] bg-[#fdfdfb] shadow-none">
         <CardContent className="pt-6">
           <div class="mb-5 space-y-1 border-b border-border/70 pb-4">
             <p class="text-sm font-medium">文章信息</p>
@@ -271,7 +259,7 @@ const slugPostId = values.id;
         </CardContent>
       </Card>
 
-      <details class="rounded-xl border border-slate-200 bg-white" data-seo-panel>
+      <details class="rounded-xl border border-[#e7eae8] bg-[#fdfdfb]" data-seo-panel>
         <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-6 py-4 text-sm font-medium">
           <span>SEO 设置</span>
           <span class="text-xs text-muted-foreground">按需展开填写分享标题与描述</span>
@@ -413,6 +401,7 @@ const slugPostId = values.id;
     const coverPreviewWrapper = form.querySelector("[data-cover-preview-wrapper]");
     const coverPreviewImage = form.querySelector("[data-cover-preview-image]");
     const statusSelect = form.querySelector("[data-status-select]");
+    const submitButton = form.querySelector("[data-submit-button]");
     const publishedAtInput = form.querySelector("[data-published-at-input]");
     const publishStatusHint = form.querySelector("[data-publish-status-hint]");
     const titleInput = form.querySelector('input[name="title"]');
@@ -527,6 +516,9 @@ const slugPostId = values.id;
     const renderPublishHint = () => {
       if (!(publishStatusHint instanceof HTMLElement) || !(statusSelect instanceof HTMLSelectElement)) return;
       const nextStatus = statusSelect.value;
+      if (form.dataset.newPost === "true" && submitButton instanceof HTMLButtonElement) {
+        submitButton.textContent = nextStatus === "published" ? "发布文章" : nextStatus === "scheduled" ? "定时发布" : "保存草稿";
+      }
       const nextPublishedAt = publishedAtInput instanceof HTMLInputElement ? publishedAtInput.value.trim() : "";
 
       if (nextStatus === "draft") {

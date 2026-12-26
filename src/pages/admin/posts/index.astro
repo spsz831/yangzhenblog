@@ -1,9 +1,9 @@
 ---
 import AdminLayout from "@/layouts/AdminLayout.astro";
 import { getDb } from "@/db";
-import { posts, postsToTags, tags } from "@/db/schema";
+import { categories, posts, postsToCategories, postsToTags, tags } from "@/db/schema";
 import { desc, eq, inArray } from "drizzle-orm";
-import { Plus, Search, ArrowUpRight } from "lucide-react";
+import { Plus, Search, ArrowUpRight, FileText, ArrowLeft, ArrowRight } from "lucide-react";
 import { format } from "date-fns";
 import FormAlert from "@/components/admin/FormAlert.astro";
 
@@ -43,6 +43,13 @@ for (const row of tagRows) {
   tagsByPostId.set(row.postId, current);
 }
 
+const categoryRows = postIds.length > 0
+  ? await db.select({ postId: postsToCategories.postId, name: categories.name })
+      .from(postsToCategories).innerJoin(categories, eq(categories.id, postsToCategories.categoryId))
+      .where(inArray(postsToCategories.postId, postIds)).all()
+  : [];
+const categoryByPostId = new Map(categoryRows.map((row) => [row.postId, row.name]));
+
 const filteredPosts = allPosts.filter((post) => {
   if (!search) return true;
   const haystack = [
@@ -54,43 +61,57 @@ const filteredPosts = allPosts.filter((post) => {
     .toLowerCase();
   return haystack.includes(search.toLowerCase());
 });
+const pageSize = 12;
+const totalPages = Math.max(1, Math.ceil(filteredPosts.length / pageSize));
+const requestedPage = Number.parseInt(Astro.url.searchParams.get("page") ?? "1", 10);
+const page = Number.isFinite(requestedPage) ? Math.min(totalPages, Math.max(1, requestedPage)) : 1;
+const visiblePosts = filteredPosts.slice((page - 1) * pageSize, page * pageSize);
+const pageHref = (next: number) => {
+  const params = new URLSearchParams();
+  if (status !== "all") params.set("status", status);
+  if (search) params.set("q", search);
+  if (next > 1) params.set("page", String(next));
+  return `/admin/posts${params.size ? `?${params}` : ""}`;
+};
 ---
 
 <AdminLayout title="文章管理">
   <FormAlert success={success === "post_created" ? "文章已创建。" : success === "post_updated" ? "文章已更新。" : success === "post_deleted" ? "文章已删除。" : null} />
   <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
-    <div><h1 class="text-2xl font-semibold tracking-tight sm:text-3xl">文章管理</h1><p class="mt-2 text-sm text-slate-600">查找和管理你的文章。</p></div>
-    <a href="/admin/posts/new" class="inline-flex min-h-11 items-center gap-2 rounded-lg bg-slate-900 px-4 text-sm font-medium text-white hover:bg-slate-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-700"><Plus size={17} aria-hidden="true" />写文章</a>
+    <div><h1 class="text-[28px] font-semibold tracking-tight text-[#1f303d] sm:text-[32px]">文章管理</h1><p class="mt-2 text-sm text-[#63717b]">你写下的想法，都收藏在这里。</p></div>
+    <a href="/admin/posts/new" class="inline-flex min-h-11 items-center gap-2 rounded-lg bg-[#294e6b] px-4 text-sm font-medium text-white hover:bg-[#1f3d54] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#294e6b]"><Plus size={17} aria-hidden="true" />写文章</a>
   </div>
-  <section class="overflow-hidden rounded-xl border border-slate-200 bg-white">
-    <div class="border-b border-slate-200 px-4 pt-4 sm:px-6">
+  <section class="overflow-hidden rounded-xl border border-[#e7eae8] bg-[#fdfdfb]">
+    <div class="border-b border-[#e9eeec] px-4 pt-4 sm:px-6">
       <nav aria-label="文章状态筛选" class="flex flex-wrap gap-x-5 gap-y-1">{[{value:'all',label:'全部'}, {value:'published',label:'已发布'}, {value:'draft',label:'草稿'}, {value:'scheduled',label:'定时发布'}].map((tab) => {
         const query = new URLSearchParams();
         if (tab.value !== 'all') query.set('status', tab.value);
         if (search) query.set('q', search);
         const href = `/admin/posts${query.size ? `?${query.toString()}` : ''}`;
-        return <a href={href} aria-current={status === tab.value ? 'page' : undefined} class:list={["border-b-2 px-1 py-3 text-sm font-medium",status === tab.value ? "border-slate-900 text-slate-900" : "border-transparent text-slate-500 hover:text-slate-900"]}>{tab.label}</a>;
+        return <a href={href} aria-current={status === tab.value ? 'page' : undefined} class:list={["border-b-2 px-1 py-3 text-sm font-medium",status === tab.value ? "border-[#315e7a] text-[#294e6b]" : "border-transparent text-[#75848b] hover:text-[#294e6b]"]}>{tab.label}</a>;
       })}</nav>
     </div>
-    <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 px-4 py-4 sm:px-6">
+    <div class="flex flex-wrap items-center justify-between gap-4 border-b border-[#edf0ee] px-4 py-4 sm:px-6">
       <form action="/admin/posts" method="GET" class="flex min-w-0 flex-1 items-center gap-2 sm:max-w-md">
         {status !== "all" && <input type="hidden" name="status" value={status} />}
-        <div class="relative min-w-0 flex-1"><Search size={16} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-500" aria-hidden="true" /><input type="search" name="q" value={search} aria-label="搜索文章" placeholder="搜索标题、链接或标签" class="h-10 w-full rounded-lg border border-slate-200 bg-white pl-9 pr-3 text-sm outline-none focus:border-slate-500 focus:ring-2 focus:ring-slate-200" /></div>
-        <button type="submit" class="h-10 rounded-lg border border-slate-200 px-4 text-sm font-medium hover:bg-slate-50">搜索</button>
+        <div class="relative min-w-0 flex-1"><Search size={16} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[#71838b]" aria-hidden="true" /><input type="search" name="q" value={search} aria-label="搜索文章" placeholder="搜索标题、链接或标签" class="h-10 w-full rounded-lg border border-[#dfe6e5] bg-white pl-9 pr-3 text-sm outline-none focus:border-[#7898a8] focus:ring-2 focus:ring-[#dce9ee]" /></div>
+        <button type="submit" class="h-10 rounded-lg border border-[#dfe6e5] px-4 text-sm font-medium text-[#405662] hover:bg-[#f2f6f6]">搜索</button>
       </form>
-      <p class="text-sm text-slate-500">共 {filteredPosts.length} 篇</p>
+      <p class="text-sm text-[#71808a]">共 {filteredPosts.length} 篇</p>
     </div>
-    {filteredPosts.length ? <ul class="divide-y divide-slate-100">{filteredPosts.map((post) => {
+    {visiblePosts.length ? <ul class="divide-y divide-[#edf0ee]">{visiblePosts.map((post) => {
       const postTags = tagsByPostId.get(post.id) ?? [];
-      const coverLabel = post.coverImage?.trim() ? "已设置封面" : "未设置封面";
-      return <li class="flex flex-col gap-3 px-4 py-5 transition-colors hover:bg-slate-50/70 sm:px-6 md:flex-row md:items-center md:justify-between">
-        <div class="min-w-0 flex-1"><div class="flex flex-wrap items-center gap-2"><a href={`/admin/posts/${post.id}/edit`} class="break-words text-[15px] font-medium leading-6 text-slate-900 hover:underline">{post.title}</a><span class:list={["rounded-md px-2 py-0.5 text-xs",post.status === 'published' ? "bg-emerald-50 text-emerald-800" : "bg-slate-100 text-slate-600"]}>{post.status === 'published' ? '已发布' : post.status === 'scheduled' ? '定时发布' : '草稿'}</span></div>
-          <p class="mt-1 break-all text-xs leading-5 text-slate-500">{post.slug} {postTags.length ? `· ${postTags.join('、')}` : ''}</p>
-          <div class="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-500"><span>创建于 {post.createdAt ? format(post.createdAt, "yyyy-MM-dd HH:mm") : "-"}</span><span>{post.publishedAt ? `发布时间 ${format(post.publishedAt, "yyyy-MM-dd HH:mm")}` : "未设置发布时间"}</span><span>{coverLabel}</span></div>
+      const category = categoryByPostId.get(post.id);
+      return <li class="flex flex-wrap items-center gap-4 px-4 py-4 transition-colors hover:bg-white sm:px-6">
+        <a href={`/admin/posts/${post.id}/edit`} aria-label={`编辑 ${post.title}`} class="relative flex h-[68px] w-[86px] shrink-0 items-center justify-center overflow-hidden rounded-lg bg-[#e9eff1] text-[#77909c]"><FileText size={20} strokeWidth={1.5} aria-hidden="true" />{post.coverImage && <img src={post.coverImage} alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover" onerror="this.hidden=true" />}</a>
+        <div class="min-w-[150px] flex-1"><div class="flex flex-wrap items-center gap-2"><a href={`/admin/posts/${post.id}/edit`} class="break-words text-[15px] font-semibold leading-6 text-[#2a3b46] hover:text-[#315f7d]">{post.title}</a><span class:list={["rounded px-1.5 py-0.5 text-xs",post.status === 'published' ? "bg-[#e8f2ed] text-[#39715a]" : "bg-[#edf0f0] text-[#62717a]"]}>{post.status === 'published' ? '已发布' : post.status === 'scheduled' ? '定时发布' : '草稿'}</span></div>
+          <p class="mt-1 break-all text-xs leading-5 text-[#71808a]">{category ?? '未分类'} · {post.slug}{postTags.length ? ` · ${postTags.join('、')}` : ''}</p>
+          <p class="mt-1 text-xs text-[#819098]">更新于 {post.updatedAt ? format(post.updatedAt, "yyyy-MM-dd HH:mm") : "-"}</p>
         </div>
-        <div class="flex shrink-0 gap-2"><a href={`/admin/posts/${post.id}/edit`} class="inline-flex min-h-9 items-center rounded-lg border border-slate-200 px-3 text-sm font-medium text-slate-700 hover:bg-white">编辑</a>{post.status === 'published' && <a href={`/posts/${post.slug}`} target="_blank" rel="noopener noreferrer" class="inline-flex min-h-9 items-center gap-1 rounded-lg border border-slate-200 px-3 text-sm text-slate-700 hover:bg-white">查看 <ArrowUpRight size={14} aria-hidden="true" /></a>}</div>
+        <div class="ml-auto flex shrink-0 gap-2"><a href={`/admin/posts/${post.id}/edit`} class="inline-flex min-h-9 items-center rounded-lg border border-[#dfe6e5] px-3 text-sm font-medium text-[#405662] hover:bg-[#f2f6f6]">编辑</a>{post.status === 'published' && <a href={`/posts/${post.slug}`} target="_blank" rel="noopener noreferrer" class="inline-flex min-h-9 items-center gap-1 rounded-lg border border-[#dfe6e5] px-3 text-sm text-[#405662] hover:bg-[#f2f6f6]">查看 <ArrowUpRight size={14} aria-hidden="true" /></a>}</div>
       </li>;
-    })}</ul> : <div class="px-6 py-14 text-center text-sm text-slate-500">{search ? "没有找到匹配的文章，请试试其他关键词。" : "这里还没有文章。"}</div>}
+    })}</ul> : <div class="px-6 py-14 text-center text-sm text-[#71808a]">{search ? "没有找到匹配的文章，请试试其他关键词。" : "这里还没有文章。"}</div>}
+    {totalPages > 1 && <nav aria-label="文章分页" class="flex flex-wrap items-center justify-between gap-3 border-t border-[#edf0ee] px-4 py-4 text-sm text-[#71808a] sm:px-6"><span>第 {page} / {totalPages} 页</span><div class="flex gap-2">{page > 1 ? <a href={pageHref(page - 1)} class="inline-flex min-h-10 items-center gap-1 rounded-lg border border-[#dfe6e5] px-3 text-[#405662] hover:bg-[#f2f6f6]"><ArrowLeft size={14} aria-hidden="true" />上一页</a> : <span aria-disabled="true" class="inline-flex min-h-10 items-center gap-1 rounded-lg border border-[#edf0ee] px-3 text-[#9caab0]"><ArrowLeft size={14} aria-hidden="true" />上一页</span>}{page < totalPages ? <a href={pageHref(page + 1)} class="inline-flex min-h-10 items-center gap-1 rounded-lg border border-[#dfe6e5] px-3 text-[#405662] hover:bg-[#f2f6f6]">下一页 <ArrowRight size={14} aria-hidden="true" /></a> : <span aria-disabled="true" class="inline-flex min-h-10 items-center gap-1 rounded-lg border border-[#edf0ee] px-3 text-[#9caab0]">下一页 <ArrowRight size={14} aria-hidden="true" /></span>}</div></nav>}
   </section>
 </AdminLayout>
 
