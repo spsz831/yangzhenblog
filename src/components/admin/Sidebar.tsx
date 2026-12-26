@@ -1,65 +1,31 @@
-import React from "react";
+import { LayoutDashboard, FileText, Images, BarChart3, Settings, LogOut, ExternalLink } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { Button } from "@/components/ui/button";
-import { LayoutDashboard, FileText, Image, BarChart, UserCog, LogOut } from "lucide-react";
 
-interface SidebarProps extends React.HTMLAttributes<HTMLDivElement> { }
+const links = [
+  { href: "/admin", label: "概览", icon: LayoutDashboard },
+  { href: "/admin/posts", label: "文章管理", icon: FileText },
+  { href: "/admin/images", label: "媒体管理", icon: Images },
+  { href: "/admin/analytics", label: "数据分析", icon: BarChart3 },
+  { href: "/admin/settings", label: "账号设置", icon: Settings },
+];
 
-export function Sidebar({ className }: SidebarProps) {
-    return (
-        <div className={cn("pb-12 min-h-screen border-r bg-muted/40", className)}>
-            <div className="space-y-4 py-4">
-                <div className="px-3 py-2">
-                    <div className="mb-6 px-4 flex items-center gap-2">
-                        <div className="h-6 w-6 rounded-full bg-primary/20 flex items-center justify-center">
-                            <span className="font-bold text-xs text-primary">YZ</span>
-                        </div>
-                        <h2 className="text-lg font-semibold tracking-tight">
-                            杨振博客
-                        </h2>
-                    </div>
-                    <div className="space-y-1">
-                        <Button variant="ghost" className="w-full justify-start" asChild>
-                            <a href="/admin">
-                                <LayoutDashboard className="mr-2 h-4 w-4" />
-                                仪表盘
-                            </a>
-                        </Button>
-                        <Button variant="ghost" className="w-full justify-start" asChild>
-                            <a href="/admin/posts">
-                                <FileText className="mr-2 h-4 w-4" />
-                                文章管理
-                            </a>
-                        </Button>
-                        <Button variant="ghost" className="w-full justify-start" asChild>
-                            <a href="/admin/images">
-                                <Image className="mr-2 h-4 w-4" />
-                                媒体管理
-                            </a>
-                        </Button>
-                        <Button variant="ghost" className="w-full justify-start" asChild>
-                            <a href="/admin/analytics">
-                                <BarChart className="mr-2 h-4 w-4" />
-                                数据分析
-                            </a>
-                        </Button>
-                        <Button variant="ghost" className="w-full justify-start" asChild>
-                            <a href="/admin/settings">
-                                <UserCog className="mr-2 h-4 w-4" />
-                                账号设置
-                            </a>
-                        </Button>
-                    </div>
-                </div>
-            </div>
-            <div className="px-3 py-2 mt-auto">
-                <form action="/api/auth/logout" method="POST">
-                    <Button variant="ghost" className="w-full justify-start text-red-500 hover:text-red-600 hover:bg-red-100" type="submit">
-                        <LogOut className="mr-2 h-4 w-4" />
-                        退出登录
-                    </Button>
-                </form>
-            </div>
-        </div>
-    );
+export function Sidebar({ currentPath = "/admin" }: { currentPath?: string }) {
+  return (
+    <div className="flex h-full min-h-0 flex-col px-4 py-6">
+      <a href="/admin" className="mb-10 flex items-center gap-3 px-2 text-slate-900">
+        <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-slate-900 text-sm font-bold text-white">YZ</span>
+        <span><span className="block text-[15px] font-semibold">杨振博客</span><span className="mt-0.5 block text-xs text-slate-500">内容管理</span></span>
+      </a>
+      <nav aria-label="后台导航" className="space-y-1">
+        {links.map(({ href, label, icon: Icon }) => {
+          const active = href === "/admin" ? currentPath === href || currentPath === `${href}/` : currentPath === href || currentPath.startsWith(`${href}/`);
+          return <a key={href} href={href} aria-current={active ? "page" : undefined} className={cn("flex min-h-11 items-center gap-3 rounded-lg px-3 text-sm font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-700", active ? "bg-slate-900 text-white" : "text-slate-600 hover:bg-slate-100 hover:text-slate-900")}><Icon size={18} strokeWidth={1.8} aria-hidden="true" />{label}</a>;
+        })}
+      </nav>
+      <div className="mt-auto space-y-1 border-t border-slate-200 pt-4">
+        <a href="/" target="_blank" rel="noopener noreferrer" className="flex min-h-11 items-center gap-3 rounded-lg px-3 text-sm text-slate-600 hover:bg-slate-100 hover:text-slate-900"><ExternalLink size={18} strokeWidth={1.8} aria-hidden="true" />查看博客</a>
+        <form action="/api/auth/logout" method="POST"><button type="submit" className="flex min-h-11 w-full items-center gap-3 rounded-lg px-3 text-left text-sm text-slate-600 hover:bg-slate-100 hover:text-slate-900"><LogOut size={18} strokeWidth={1.8} aria-hidden="true" />退出登录</button></form>
+      </div>
+    </div>
+  );
 }
