@@ -58,9 +58,9 @@ const slugPostId = values.id;
 
 <form action={action} method="POST" class="space-y-6" data-post-editor-form data-autosave-key={autosaveKey}>
   <div class="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3 sm:px-5">
-    <span class="text-sm text-slate-600" role="status" aria-live="polite" data-autosave-status>未开始自动保存</span>
+    <span class="text-sm text-slate-600" role="status" aria-live="polite" data-autosave-status>修改会自动保存在本机</span>
     <div class="flex flex-wrap items-center gap-2">
-      <Button type="button" variant="ghost" className="text-slate-600" data-clear-draft-button>撤销草稿</Button>
+      <Button type="button" variant="ghost" className="text-slate-600" data-clear-draft-button>清除本地草稿</Button>
       <a href={cancelHref} class="inline-flex min-h-10 items-center rounded-lg border border-slate-200 px-4 text-sm font-medium text-slate-700 hover:bg-slate-50">取消</a>
       <Button type="submit" className="rounded-lg bg-slate-900 text-white hover:bg-slate-700">{submitLabel}</Button>
     </div>
@@ -1069,9 +1069,11 @@ const slugPostId = values.id;
 
       try {
         localStorage.setItem(autosaveKey, JSON.stringify(payload));
-        setStatus(`已自动保存 ${new Date(payload.savedAt).toLocaleTimeString("zh-CN", { hour: "2-digit", minute: "2-digit" })}`);
+        setStatus(`已保存到本机 ${new Date(payload.savedAt).toLocaleTimeString("zh-CN", { hour: "2-digit", minute: "2-digit" })}`);
+        return payload.savedAt;
       } catch {
-        setStatus("自动保存失败");
+        setStatus("本地保存失败，请及时提交文章");
+        return null;
       }
     };
 
@@ -1084,7 +1086,7 @@ const slugPostId = values.id;
         if (parsed?.fields && typeof parsed.fields === "object") {
           for (const field of fields) {
             const value = parsed.fields[field.name];
-            if (typeof value === "string" && value.trim() !== "") {
+            if (typeof value === "string") {
               writeValue(field, value);
             }
           }
@@ -1156,13 +1158,15 @@ const slugPostId = values.id;
         card.className = "overflow-hidden rounded-2xl border border-border/70 bg-background text-left transition hover:border-foreground/20 hover:bg-accent/40";
         const absoluteUrl = `${window.location.origin}${image.url}`;
         const uploadedAt = image.uploadedAt ? new Date(image.uploadedAt).toLocaleString("zh-CN") : "未知时间";
-        const safeKey = typeof image.key === "string" ? image.key.replace(/"/g, "&quot;") : "";
+        const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char]);
+        const safeKey = escapeHtml(image.key ?? "");
+        const safeUrl = escapeHtml(absoluteUrl);
         card.innerHTML = `
           <div class="aspect-[4/3] overflow-hidden bg-muted/20">
-            <img src="${absoluteUrl}" alt="${image.key}" class="h-full w-full object-cover" loading="lazy" />
+            <img src="${safeUrl}" alt="${safeKey}" class="h-full w-full object-cover" loading="lazy" />
           </div>
           <div class="space-y-2 p-3">
-            <p class="line-clamp-1 text-sm font-medium">${image.key}</p>
+            <p class="line-clamp-1 text-sm font-medium">${safeKey}</p>
             <p class="text-[11px] text-muted-foreground">${uploadedAt}</p>
             <div class="flex flex-wrap gap-2">
               <button type="button" class="rounded-lg border border-border/70 bg-background px-2.5 py-1 text-[11px] transition hover:bg-accent" data-image-action="insert">${primaryActionLabel}</button>
@@ -1249,7 +1253,7 @@ const slugPostId = values.id;
     let timer = 0;
     const scheduleSave = () => {
       window.clearTimeout(timer);
-      timer = window.setTimeout(saveDraft, 700);
+      timer = window.setTimeout(() => { timer = 0; saveDraft(); }, 700);
       setStatus("正在记录修改…");
     };
 
@@ -1396,6 +1400,8 @@ const slugPostId = values.id;
       clearDraftButton.addEventListener("click", () => {
         const confirmed = window.confirm("这会清除当前文章的本地草稿与视图设置，并刷新页面。确定继续吗？");
         if (!confirmed) return;
+        window.clearTimeout(timer);
+        timer = 0;
         try {
           localStorage.removeItem(autosaveKey);
           localStorage.removeItem(splitLayoutStorageKey);
@@ -1522,15 +1528,24 @@ const slugPostId = values.id;
       loadRecentImages();
     }
 
+    window.addEventListener("pagehide", () => {
+      if (timer) { window.clearTimeout(timer); timer = 0; saveDraft(); }
+    });
+
     form.addEventListener("submit", (event) => {
       if (!validateBeforeSubmit()) {
         event.preventDefault();
         return;
       }
-      try {
-        localStorage.removeItem(autosaveKey);
-      } catch {
-        // ignore localStorage failures
+      window.clearTimeout(timer);
+      timer = 0;
+      const savedAt = saveDraft();
+      if (savedAt) {
+        try {
+          sessionStorage.setItem("admin-post-pending-save", JSON.stringify({ key: autosaveKey, savedAt }));
+        } catch {
+          // Keep the local draft when session storage is unavailable.
+        }
       }
     });
   })();

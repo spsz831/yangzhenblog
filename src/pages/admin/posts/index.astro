@@ -82,14 +82,28 @@ const filteredPosts = allPosts.filter((post) => {
     </div>
     {filteredPosts.length ? <ul class="divide-y divide-slate-100">{filteredPosts.map((post) => {
       const postTags = tagsByPostId.get(post.id) ?? [];
-      const missingItems = [!post.metaTitle?.trim() ? "SEO 标题" : null, !post.metaDescription?.trim() ? "SEO 描述" : null, !post.coverImage?.trim() ? "封面" : null].filter(Boolean);
+      const coverLabel = post.coverImage?.trim() ? "已设置封面" : "未设置封面";
       return <li class="flex flex-col gap-3 px-4 py-5 transition-colors hover:bg-slate-50/70 sm:px-6 md:flex-row md:items-center md:justify-between">
         <div class="min-w-0 flex-1"><div class="flex flex-wrap items-center gap-2"><a href={`/admin/posts/${post.id}/edit`} class="break-words text-[15px] font-medium leading-6 text-slate-900 hover:underline">{post.title}</a><span class:list={["rounded-md px-2 py-0.5 text-xs",post.status === 'published' ? "bg-emerald-50 text-emerald-800" : "bg-slate-100 text-slate-600"]}>{post.status === 'published' ? '已发布' : post.status === 'scheduled' ? '定时发布' : '草稿'}</span></div>
           <p class="mt-1 break-all text-xs leading-5 text-slate-500">{post.slug} {postTags.length ? `· ${postTags.join('、')}` : ''}</p>
-          <div class="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-500"><span>创建于 {post.createdAt ? format(post.createdAt, "yyyy-MM-dd HH:mm") : "-"}</span><span>{post.publishedAt ? `发布时间 ${format(post.publishedAt, "yyyy-MM-dd HH:mm")}` : "未设置发布时间"}</span><span>{missingItems.length ? `待完善：${missingItems.join('、')}` : "资料完整"}</span></div>
+          <div class="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-500"><span>创建于 {post.createdAt ? format(post.createdAt, "yyyy-MM-dd HH:mm") : "-"}</span><span>{post.publishedAt ? `发布时间 ${format(post.publishedAt, "yyyy-MM-dd HH:mm")}` : "未设置发布时间"}</span><span>{coverLabel}</span></div>
         </div>
-        <div class="flex shrink-0 gap-2"><a href={`/admin/posts/${post.id}/edit`} class="inline-flex min-h-9 items-center rounded-lg border border-slate-200 px-3 text-sm font-medium text-slate-700 hover:bg-white">编辑</a><a href={`/posts/${post.slug}`} target="_blank" rel="noopener noreferrer" class="inline-flex min-h-9 items-center gap-1 rounded-lg border border-slate-200 px-3 text-sm text-slate-700 hover:bg-white">预览 <ArrowUpRight size={14} aria-hidden="true" /></a></div>
+        <div class="flex shrink-0 gap-2"><a href={`/admin/posts/${post.id}/edit`} class="inline-flex min-h-9 items-center rounded-lg border border-slate-200 px-3 text-sm font-medium text-slate-700 hover:bg-white">编辑</a>{post.status === 'published' && <a href={`/posts/${post.slug}`} target="_blank" rel="noopener noreferrer" class="inline-flex min-h-9 items-center gap-1 rounded-lg border border-slate-200 px-3 text-sm text-slate-700 hover:bg-white">查看 <ArrowUpRight size={14} aria-hidden="true" /></a>}</div>
       </li>;
     })}</ul> : <div class="px-6 py-14 text-center text-sm text-slate-500">{search ? "没有找到匹配的文章，请试试其他关键词。" : "这里还没有文章。"}</div>}
   </section>
 </AdminLayout>
+
+<script>
+  const success = new URL(window.location.href).searchParams.get("success");
+  if (success === "post_created" || success === "post_updated") {
+    try {
+      const pending = JSON.parse(sessionStorage.getItem("admin-post-pending-save") ?? "null");
+      if (pending && typeof pending.key === "string" && /^admin-post-(new-draft|edit-\d+)$/.test(pending.key)) {
+        const draft = JSON.parse(localStorage.getItem(pending.key) ?? "null");
+        if (draft?.savedAt === pending.savedAt) localStorage.removeItem(pending.key);
+      }
+      sessionStorage.removeItem("admin-post-pending-save");
+    } catch { /* Leave the draft intact if storage cannot be read. */ }
+  }
+</script>

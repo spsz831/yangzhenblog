@@ -18,13 +18,27 @@ const currentPath = Astro.url.pathname;
       <main class="min-w-0 flex-1">
         <header class="relative z-20 flex h-16 items-center justify-between border-b border-slate-200 bg-white px-5 md:hidden">
           <a href="/admin" class="text-sm font-semibold">杨振博客 <span class="ml-1 font-normal text-slate-500"> / {title}</span></a>
-          <details class="group">
+          <details class="group" data-admin-menu>
             <summary aria-label="打开后台导航" class="flex h-10 w-10 cursor-pointer list-none items-center justify-center rounded-lg border border-slate-200 text-slate-700 hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-slate-700 [&::-webkit-details-marker]:hidden"><Menu size={20} aria-hidden="true" /></summary>
-            <div class="absolute right-3 top-[3.75rem] w-64 rounded-xl border border-slate-200 bg-white shadow-lg"><Sidebar currentPath={currentPath} /></div>
+            <div class="absolute right-3 top-[3.75rem] max-h-[calc(100vh-5rem)] w-64 overflow-y-auto rounded-xl border border-slate-200 bg-white shadow-lg"><Sidebar currentPath={currentPath} /></div>
           </details>
         </header>
         <div class="mx-auto w-full max-w-[1440px] p-5 sm:p-7 lg:p-10"><slot /></div>
       </main>
     </div>
+    <script>
+      const menu = document.querySelector("[data-admin-menu]");
+      if (menu instanceof HTMLDetailsElement) {
+        document.addEventListener("click", (event) => {
+          if (menu.open && event.target instanceof Node && !menu.contains(event.target)) menu.open = false;
+        });
+        document.addEventListener("keydown", (event) => {
+          if (event.key === "Escape" && menu.open) {
+            menu.open = false;
+            menu.querySelector("summary")?.focus();
+          }
+        });
+      }
+    </script>
   </body>
 </html>

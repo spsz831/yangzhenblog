@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo } from "react";
+import React, { useState, useEffect, useMemo, useRef } from "react";
 import { Button } from "@/components/ui/button";
 import { Trash2, Copy, Upload, Loader2, Search, Eye, RefreshCw, Video } from "lucide-react";
 import { format } from "date-fns";
@@ -24,6 +24,11 @@ export function ImageManager() {
     const [uploadProgress, setUploadProgress] = useState(0);
     const [notice, setNotice] = useState("");
     const pageSize = 12;
+    const previewDialog = useRef<HTMLDialogElement>(null);
+
+    useEffect(() => {
+        if (previewImage && previewDialog.current && !previewDialog.current.open) previewDialog.current.showModal();
+    }, [previewImage]);
 
     const fetchImages = async () => {
         setLoading(true);
@@ -59,8 +64,10 @@ export function ImageManager() {
                 xhr.onerror = () => reject(new Error("网络连接失败"));
                 xhr.send(file);
             });
+            setSearch("");
             setMediaType("video");
             await fetchImages();
+            setNotice("视频上传成功");
         } catch (error) { alert(error instanceof Error ? error.message : "上传失败，请重试"); }
         finally { setUploading(false); setUploadProgress(0); e.target.value = ""; }
     };
@@ -102,7 +109,10 @@ export function ImageManager() {
                 xhr.onerror = () => reject(new Error("Upload failed"));
                 xhr.send(formData);
             });
+            setSearch("");
+            setMediaType("image");
             await fetchImages();
+            setNotice("图片上传成功");
         } catch (error) {
             alert("上传失败，请重试");
         } finally {
@@ -113,7 +123,7 @@ export function ImageManager() {
     };
 
     const handleDelete = async (key: string) => {
-        if (!confirm(`确定删除 ${key} 吗？如果文章或作品集正在使用该文件，删除后将无法显示或播放。`)) return;
+        if (!confirm(`确定删除 ${key} 吗？如果文章或作品集正在使用该文件，删除后将无法显示或播放。`)) return false;
 
         try {
             const res = await fetch(`/api/admin/images`, {
@@ -122,10 +132,13 @@ export function ImageManager() {
                 body: JSON.stringify({ key }),
             });
             if (!res.ok) throw new Error("Delete failed");
-            setImages(images.filter((img) => img.key !== key));
+            setImages((current) => current.filter((img) => img.key !== key));
             setPage(1);
+            setNotice("文件已删除");
+            return true;
         } catch (error) {
             alert("删除失败");
+            return false;
         }
     };
 
@@ -196,7 +209,7 @@ export function ImageManager() {
                     <div className="flex gap-1 px-2 pb-2 pt-3"><button type="button" aria-label={`预览 ${img.key}`} title="预览" onClick={() => setPreviewImage(img)} className="flex h-9 flex-1 items-center justify-center rounded-lg text-slate-600 hover:bg-slate-100"><Eye size={16} /></button><button type="button" aria-label={`复制 ${img.key} 的链接`} title="复制链接" onClick={() => handleCopy(img.url)} className="flex h-9 flex-1 items-center justify-center rounded-lg text-slate-600 hover:bg-slate-100"><Copy size={16} /></button><button type="button" aria-label={`删除 ${img.key}`} title="删除文件" onClick={() => handleDelete(img.key)} className="flex h-9 flex-1 items-center justify-center rounded-lg text-slate-500 hover:bg-red-50 hover:text-red-700"><Trash2 size={16} /></button></div></article>)}</div></section>)}
                     <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 pt-4"><p className="text-sm text-slate-500">第 {Math.min(page, groupedImages.pages)} / {groupedImages.pages} 页</p><div className="flex gap-2"><Button variant="outline" disabled={page <= 1} onClick={() => setPage((current) => current - 1)}>上一页</Button><Button variant="outline" disabled={page >= groupedImages.pages} onClick={() => setPage((current) => current + 1)}>下一页</Button></div></div>
                 </div>)}
-            {previewImage && <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4" onClick={() => setPreviewImage(null)}><div role="dialog" aria-modal="true" aria-label="媒体预览" className="max-h-full w-full max-w-4xl overflow-y-auto rounded-xl bg-white shadow-xl" onClick={(event) => event.stopPropagation()}><div className="flex items-start justify-between gap-4 border-b border-slate-200 px-5 py-4"><div className="min-w-0"><h2 className="break-all text-base font-semibold">{previewImage.key}</h2><p className="mt-1 text-sm text-slate-500">{format(new Date(previewImage.uploadedAt), "yyyy-MM-dd HH:mm")} · {formatSize(previewImage.size)}</p></div><Button variant="outline" onClick={() => setPreviewImage(null)}>关闭</Button></div><div className="bg-slate-50 p-4">{previewImage.kind === "video" ? <video src={previewImage.url} controls playsInline preload="metadata" className="max-h-[60vh] w-full" /> : <img src={previewImage.url} alt={previewImage.key} className="max-h-[60vh] w-full object-contain" />}</div><div className="space-y-3 p-5"><p className="break-all text-sm text-slate-600">{window.location.origin + previewImage.url}</p><div className="flex gap-2"><Button variant="outline" onClick={() => handleCopy(previewImage.url)}>复制链接</Button><Button variant="outline" className="text-red-700" onClick={() => { handleDelete(previewImage.key); setPreviewImage(null); }}>删除文件</Button></div>{notice && <p role="status" className="text-sm text-slate-600">{notice}</p>}</div></div></div>}
+            {previewImage && <dialog ref={previewDialog} aria-label="媒体预览" onClose={() => setPreviewImage(null)} className="max-h-[90vh] w-[calc(100%-2rem)] max-w-4xl overflow-y-auto rounded-xl bg-white p-0 shadow-xl backdrop:bg-black/60"><div><div className="flex items-start justify-between gap-4 border-b border-slate-200 px-5 py-4"><div className="min-w-0"><h2 className="break-all text-base font-semibold">{previewImage.key}</h2><p className="mt-1 text-sm text-slate-500">{format(new Date(previewImage.uploadedAt), "yyyy-MM-dd HH:mm")} · {formatSize(previewImage.size)}</p></div><Button variant="outline" onClick={() => setPreviewImage(null)}>关闭</Button></div><div className="bg-slate-50 p-4">{previewImage.kind === "video" ? <video src={previewImage.url} controls playsInline preload="metadata" className="max-h-[60vh] w-full" /> : <img src={previewImage.url} alt={previewImage.key} className="max-h-[60vh] w-full object-contain" />}</div><div className="space-y-3 p-5"><p className="break-all text-sm text-slate-600">{window.location.origin + previewImage.url}</p><div className="flex gap-2"><Button variant="outline" onClick={() => handleCopy(previewImage.url)}>复制链接</Button><Button variant="outline" className="text-red-700" onClick={async () => { if (await handleDelete(previewImage.key)) setPreviewImage(null); }}>删除文件</Button></div>{notice && <p role="status" className="text-sm text-slate-600">{notice}</p>}</div></div></dialog>}
         </div>
     );
 }
