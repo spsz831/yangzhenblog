@@ -34,7 +34,7 @@ export function Sidebar({ className }: SidebarProps) {
                         <Button variant="ghost" className="w-full justify-start" asChild>
                             <a href="/admin/images">
                                 <Image className="mr-2 h-4 w-4" />
-                                图片管理
+                                媒体管理
                             </a>
                         </Button>
                         <Button variant="ghost" className="w-full justify-start" asChild>

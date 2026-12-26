@@ -100,6 +100,7 @@ const slugPostId = values.id;
             <button type="button" class="rounded-xl border border-border/70 bg-background px-3 py-1.5 text-sm transition hover:bg-accent" data-md-action="table-3">表格 3 列</button>
             <button type="button" class="rounded-xl border border-border/70 bg-background px-3 py-1.5 text-sm transition hover:bg-accent" data-md-action="table-align">表格对齐</button>
             <button type="button" class="rounded-xl border border-border/70 bg-background px-3 py-1.5 text-sm transition hover:bg-accent" data-md-action="image">图片</button>
+            <button type="button" class="rounded-xl border border-border/70 bg-background px-3 py-1.5 text-sm transition hover:bg-accent" data-md-action="video">视频</button>
             <button type="button" class="rounded-xl border border-border/70 bg-background px-3 py-1.5 text-sm transition hover:bg-accent" data-md-action="link">链接</button>
             <div class="ml-auto flex items-center gap-2">
               <span class="hidden text-[11px] font-medium uppercase tracking-[0.18em] text-muted-foreground md:inline">视图</span>
@@ -310,6 +311,15 @@ const slugPostId = values.id;
     </div>
   </div>
 
+  <dialog class="w-[min(92vw,36rem)] rounded-2xl border border-border bg-background p-6 text-foreground shadow-xl backdrop:bg-black/50" aria-labelledby="video-dialog-title" data-video-dialog>
+    <div class="flex items-start justify-between gap-4"><div><h3 id="video-dialog-title" class="text-lg font-semibold">插入视频</h3><p class="mt-1 text-sm text-muted-foreground">上传视频、选择已有视频，或输入视频地址。</p></div><button type="button" class="rounded-lg border px-3 py-2 text-sm" data-video-close>关闭</button></div>
+    <div class="mt-5 space-y-5">
+      <div class="space-y-2"><label class="block text-sm font-medium" for="editor-video-file">上传新视频</label><input id="editor-video-file" type="file" accept="video/mp4,video/webm,video/quicktime,.mp4,.webm,.mov" class="block w-full text-sm" data-video-file /><p class="text-xs text-muted-foreground">MP4、WebM 或 MOV，最大 80MB。</p><button type="button" class="rounded-lg border px-3 py-2 text-sm" data-video-upload>上传并插入</button></div>
+      <div class="space-y-2"><label class="block text-sm font-medium" for="editor-video-library">选择已有视频</label><select id="editor-video-library" class="w-full rounded-lg border bg-background px-3 py-2 text-sm" data-video-library><option value="">正在读取视频…</option></select><button type="button" class="rounded-lg border px-3 py-2 text-sm" data-video-insert-existing>插入所选视频</button></div>
+      <div class="space-y-2"><label class="block text-sm font-medium" for="editor-video-url">视频地址</label><input id="editor-video-url" type="url" placeholder="https://example.com/video.mp4" class="w-full rounded-lg border bg-background px-3 py-2 text-sm" data-video-url /><button type="button" class="rounded-lg border px-3 py-2 text-sm" data-video-insert-url>插入视频地址</button></div>
+      <p class="text-sm text-muted-foreground" role="status" aria-live="polite" data-video-status></p>
+    </div>
+  </dialog>
   <div class="fixed inset-0 z-50 hidden items-center justify-center bg-black/45 px-4 py-8 backdrop-blur-sm" data-image-modal>
     <div class="w-full max-w-xl rounded-[28px] border border-border/70 bg-background p-6 shadow-[0_32px_80px_-28px_rgba(15,23,42,0.45)]">
       <div class="mb-5 flex items-start justify-between gap-4">
@@ -401,6 +411,11 @@ const slugPostId = values.id;
     const markdownInput = form.querySelector("[data-markdown-input]");
     const markdownPreview = form.querySelector("[data-markdown-preview]");
     const markdownToolbar = form.querySelector("[data-markdown-toolbar]");
+    const videoDialog = form.querySelector("[data-video-dialog]");
+    const videoStatus = form.querySelector("[data-video-status]");
+    const videoFile = form.querySelector("[data-video-file]");
+    const videoLibrary = form.querySelector("[data-video-library]");
+    const videoUrl = form.querySelector("[data-video-url]");
     const editorDropZone = form.querySelector("[data-editor-drop-zone]");
     const coverInput = form.querySelector("[data-cover-image-input]");
     const coverLibraryOpenButton = form.querySelector("[data-cover-library-open]");
@@ -693,6 +708,68 @@ const slugPostId = values.id;
       updateTextarea(nextValue, start + cursorOffset);
     };
 
+    const setVideoStatus = (message) => { if (videoStatus instanceof HTMLElement) videoStatus.textContent = message; };
+    const openVideoDialog = async () => {
+      if (!(videoDialog instanceof HTMLDialogElement) || !(videoLibrary instanceof HTMLSelectElement)) return;
+      videoDialog.showModal();
+      setVideoStatus("");
+      videoLibrary.replaceChildren(new Option("正在读取视频…", ""));
+      try {
+        const response = await fetch("/api/admin/images?type=video");
+        if (!response.ok) throw new Error("读取失败");
+        const result = await response.json();
+        const items = Array.isArray(result.images) ? result.images : [];
+        videoLibrary.replaceChildren(new Option(items.length ? "请选择视频" : "暂无已上传的视频", ""));
+        items.sort((a, b) => new Date(b.uploadedAt).getTime() - new Date(a.uploadedAt).getTime());
+        for (const item of items) videoLibrary.add(new Option(item.key, item.url));
+      } catch { videoLibrary.replaceChildren(new Option("读取失败，请重新打开重试", "")); }
+    };
+    const insertVideo = (value) => {
+      try {
+        const url = new URL(value, window.location.origin);
+        if (!["http:", "https:"].includes(url.protocol)) throw new Error("invalid");
+        const safeUrl = url.href.replace(/&/g, "&amp;").replace(/"/g, "&quot;");
+        insertBlock(`\n\n<video src="${safeUrl}" controls playsinline preload="metadata" style="display:block; width:100%; max-width:400px; height:auto; margin:0 auto;"></video>\n\n`);
+        if (videoDialog instanceof HTMLDialogElement) videoDialog.close();
+        setUploadStatus("视频已插入正文");
+      } catch { setVideoStatus("请输入有效的 HTTP 或 HTTPS 视频地址。"); }
+    };
+
+    form.querySelector("[data-video-close]")?.addEventListener("click", () => { if (videoDialog instanceof HTMLDialogElement) videoDialog.close(); });
+    form.querySelector("[data-video-insert-existing]")?.addEventListener("click", () => {
+      if (!(videoLibrary instanceof HTMLSelectElement) || !videoLibrary.value) { setVideoStatus("请先选择视频。"); return; }
+      insertVideo(videoLibrary.value);
+    });
+    form.querySelector("[data-video-insert-url]")?.addEventListener("click", () => {
+      if (!(videoUrl instanceof HTMLInputElement) || !videoUrl.value.trim()) { setVideoStatus("请输入视频地址。"); return; }
+      insertVideo(videoUrl.value.trim());
+    });
+    form.querySelector("[data-video-upload]")?.addEventListener("click", async (event) => {
+      const button = event.currentTarget;
+      if (!(button instanceof HTMLButtonElement) || !(videoFile instanceof HTMLInputElement)) return;
+      const file = videoFile.files?.[0];
+      if (!file || !["video/mp4", "video/webm", "video/quicktime"].includes(file.type)) { setVideoStatus("请选择 MP4、WebM 或 MOV 视频。"); return; }
+      if (file.size > 80 * 1024 * 1024) { setVideoStatus("视频大小不能超过 80MB。"); return; }
+      button.disabled = true;
+      setVideoStatus("正在上传视频…");
+      try {
+        const url = await new Promise((resolve, reject) => {
+          const xhr = new XMLHttpRequest();
+          xhr.open("POST", "/api/admin/images?type=video");
+          xhr.setRequestHeader("Content-Type", file.type);
+          xhr.setRequestHeader("X-File-Name", encodeURIComponent(file.name));
+          xhr.responseType = "json";
+          xhr.upload.onprogress = (progress) => { if (progress.lengthComputable) setVideoStatus(`上传中 ${Math.round(progress.loaded / progress.total * 100)}%`); };
+          xhr.onload = () => xhr.status >= 200 && xhr.status < 300 && xhr.response?.image?.url ? resolve(xhr.response.image.url) : reject(new Error("上传失败"));
+          xhr.onerror = () => reject(new Error("网络连接失败"));
+          xhr.send(file);
+        });
+        insertVideo(url);
+        videoFile.value = "";
+      } catch { setVideoStatus("上传失败，请检查登录状态、视频大小或网络后重试。"); }
+      finally { button.disabled = false; }
+    });
+
     const insertList = (marker) => {
       if (!(markdownInput instanceof HTMLTextAreaElement)) return;
       const start = markdownInput.selectionStart;
@@ -818,6 +895,9 @@ const slugPostId = values.id;
           break;
         case "image":
           openImageModal();
+          break;
+        case "video":
+          openVideoDialog();
           break;
         case "link":
           insertAroundSelection("[", "](https://example.com)", "链接文本");

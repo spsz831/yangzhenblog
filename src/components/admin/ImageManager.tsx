@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Trash2, Copy, Upload, Loader2, Image as ImageIcon, Search, Eye, RefreshCw } from "lucide-react";
+import { Trash2, Copy, Upload, Loader2, Image as ImageIcon, Search, Eye, RefreshCw, Video } from "lucide-react";
 import { format } from "date-fns";
 
 interface ImageItem {
@@ -11,14 +11,17 @@ interface ImageItem {
     size: number;
     uploadedAt: string;
     url: string;
+    kind: "image" | "video";
 }
 
 export function ImageManager() {
     const [images, setImages] = useState<ImageItem[]>([]);
     const [loading, setLoading] = useState(true);
+    const [loadError, setLoadError] = useState("");
     const [uploading, setUploading] = useState(false);
     const [search, setSearch] = useState("");
     const [sortMode, setSortMode] = useState<"newest" | "oldest" | "name">("newest");
+    const [mediaType, setMediaType] = useState<"all" | "image" | "video">("all");
     const [page, setPage] = useState(1);
     const [previewImage, setPreviewImage] = useState<ImageItem | null>(null);
     const [uploadProgress, setUploadProgress] = useState(0);
@@ -26,15 +29,42 @@ export function ImageManager() {
 
     const fetchImages = async () => {
         setLoading(true);
+        setLoadError("");
         try {
-            const res = await fetch("/api/admin/images");
+            const res = await fetch("/api/admin/images?type=all");
+            if (!res.ok) throw new Error("无法读取媒体库，请确认登录状态");
             const data = await res.json() as { images: ImageItem[] };
             setImages(data.images);
         } catch (error) {
             console.error("Failed to fetch images", error);
+            setLoadError("读取媒体库失败，请检查登录状态或网络后刷新。");
         } finally {
             setLoading(false);
         }
+    };
+
+    const handleVideoUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        if (!['video/mp4', 'video/webm', 'video/quicktime'].includes(file.type)) { alert("请选择 MP4、WebM 或 MOV 视频"); e.target.value = ""; return; }
+        if (file.size > 80 * 1024 * 1024) { alert("视频大小不能超过 80MB"); e.target.value = ""; return; }
+        setUploading(true);
+        setUploadProgress(0);
+        try {
+            await new Promise<void>((resolve, reject) => {
+                const xhr = new XMLHttpRequest();
+                xhr.open("POST", "/api/admin/images?type=video");
+                xhr.setRequestHeader("Content-Type", file.type);
+                xhr.setRequestHeader("X-File-Name", encodeURIComponent(file.name));
+                xhr.upload.onprogress = (event) => { if (event.lengthComputable) setUploadProgress(Math.round(event.loaded / event.total * 100)); };
+                xhr.onload = () => xhr.status >= 200 && xhr.status < 300 ? resolve() : reject(new Error(xhr.responseText || "上传失败"));
+                xhr.onerror = () => reject(new Error("网络连接失败"));
+                xhr.send(file);
+            });
+            setMediaType("video");
+            await fetchImages();
+        } catch (error) { alert(error instanceof Error ? error.message : "上传失败，请重试"); }
+        finally { setUploading(false); setUploadProgress(0); e.target.value = ""; }
     };
 
     useEffect(() => {
@@ -84,7 +114,7 @@ export function ImageManager() {
     };
 
     const handleDelete = async (key: string) => {
-        if (!confirm("确定要删除这张图片吗？")) return;
+        if (!confirm(`确定删除 ${key} 吗？如果文章或作品集正在使用该文件，删除后将无法显示或播放。`)) return;
 
         try {
             const res = await fetch(`/api/admin/images`, {
@@ -108,6 +138,7 @@ export function ImageManager() {
     const groupedImages = useMemo(() => {
         const filtered = images
             .filter((img) => img.key.toLowerCase().includes(search.trim().toLowerCase()))
+            .filter((img) => mediaType === "all" || img.kind === mediaType)
             .sort((a, b) => {
                 if (sortMode === "name") return a.key.localeCompare(b.key, "zh-CN");
                 const left = new Date(a.uploadedAt).getTime();
@@ -126,11 +157,11 @@ export function ImageManager() {
                 return acc;
             }, {}),
         };
-    }, [images, page, search, sortMode]);
+    }, [images, page, search, sortMode, mediaType]);
 
     useEffect(() => {
         setPage(1);
-    }, [search, sortMode]);
+    }, [search, sortMode, mediaType]);
 
     const formatSize = (bytes: number) => {
         if (bytes === 0) return "0 B";
@@ -146,10 +177,10 @@ export function ImageManager() {
                 <div className="flex flex-wrap items-center justify-between gap-3">
                     <div>
                         <h3 className="text-lg font-semibold">媒体库</h3>
-                        <p className="text-sm text-muted-foreground">支持搜索、排序、分页和大图预览。</p>
+                        <p className="text-sm text-muted-foreground">图片最大 10MB，视频最大 80MB（MP4、WebM、MOV）。</p>
                     </div>
                     <div className="text-sm text-muted-foreground">
-                        共 {images.length} 张图片
+                        共 {images.length} 个文件
                     </div>
                 </div>
 
@@ -164,6 +195,13 @@ export function ImageManager() {
                         />
                     </div>
                     <select
+                        aria-label="媒体类型"
+                        value={mediaType}
+                        onChange={(event) => setMediaType(event.target.value as "all" | "image" | "video")}
+                        className="h-10 rounded-md border border-input bg-background px-3 text-sm"
+                    ><option value="all">全部类型</option><option value="image">图片</option><option value="video">视频</option></select>
+                    <select
+                        aria-label="排序方式"
                         value={sortMode}
                         onChange={(event) => setSortMode(event.target.value as "newest" | "oldest" | "name")}
                         className="h-10 rounded-md border border-input bg-background px-3 text-sm"
@@ -192,6 +230,8 @@ export function ImageManager() {
                             </span>
                         </Button>
                     </Label>
+                    <input type="file" id="video-upload" className="hidden" accept="video/mp4,video/webm,video/quicktime,.mp4,.webm,.mov" onChange={handleVideoUpload} disabled={uploading} />
+                    <Label htmlFor="video-upload"><Button asChild disabled={uploading} variant="outline" className="cursor-pointer"><span><Video className="mr-2 h-4 w-4" />上传视频</span></Button></Label>
                 </div>
                 {uploading && (
                     <div className="space-y-2">
@@ -207,10 +247,12 @@ export function ImageManager() {
                 <div className="flex justify-center py-12">
                     <Loader2 className="h-8 w-8 animate-spin text-muted-foreground" />
                 </div>
+            ) : loadError ? (
+                <p role="alert" className="rounded-xl border border-destructive/40 p-4 text-sm text-destructive">{loadError}</p>
             ) : groupedImages.total === 0 ? (
                 <div className="flex flex-col items-center justify-center py-12 border border-dashed rounded-lg text-muted-foreground">
                     <ImageIcon className="h-12 w-12 mb-4 opacity-50" />
-                    <p>{search ? "没有匹配的图片" : "暂无图片，点击上方按钮上传"}</p>
+                    <p>{search ? "没有匹配的文件" : "暂无媒体文件"}</p>
                 </div>
             ) : (
                 <div className="space-y-8">
@@ -218,7 +260,7 @@ export function ImageManager() {
                         <section key={group} className="space-y-4">
                             <div className="flex items-center justify-between">
                                 <h4 className="text-sm font-semibold tracking-wide text-muted-foreground">{group}</h4>
-                                <span className="text-xs text-muted-foreground">{groupItems.length} 张</span>
+                                <span className="text-xs text-muted-foreground">{groupItems.length} 个文件</span>
                             </div>
                             <div className="grid grid-cols-2 gap-4 md:grid-cols-4 xl:grid-cols-6">
                                 {groupItems.map((img) => (
@@ -228,12 +270,12 @@ export function ImageManager() {
                                             className="aspect-square relative block w-full overflow-hidden bg-muted"
                                             onClick={() => setPreviewImage(img)}
                                         >
-                                            <img
+                                            {img.kind === "video" ? <span className="flex h-full flex-col items-center justify-center gap-2 text-muted-foreground"><Video className="h-10 w-10" /><span className="text-sm">视频 · 点击预览</span></span> : <img
                                                 src={img.url}
                                                 alt={img.key}
                                                 className="object-cover w-full h-full transition-transform group-hover:scale-105"
                                                 loading="lazy"
-                                            />
+                                            />}
                                         </button>
                                         <CardContent className="space-y-1 p-3">
                                             <p className="text-xs font-medium truncate" title={img.key}>
@@ -251,7 +293,7 @@ export function ImageManager() {
                                             <Button variant="outline" size="icon" className="h-8 w-full" onClick={() => handleCopy(img.url)} title="复制链接">
                                                 <Copy className="h-3.5 w-3.5" />
                                             </Button>
-                                            <Button variant="destructive" size="icon" className="h-8 w-full" onClick={() => handleDelete(img.key)} title="删除图片">
+                                            <Button variant="destructive" size="icon" className="h-8 w-full" onClick={() => handleDelete(img.key)} title="删除文件">
                                                 <Trash2 className="h-3.5 w-3.5" />
                                             </Button>
                                         </CardFooter>
@@ -263,7 +305,7 @@ export function ImageManager() {
 
                     <div className="flex items-center justify-between rounded-2xl border bg-background px-4 py-3">
                         <p className="text-sm text-muted-foreground">
-                            第 {page} / {groupedImages.pages} 页，共 {groupedImages.total} 张
+                            第 {page} / {groupedImages.pages} 页，共 {groupedImages.total} 个文件
                         </p>
                         <div className="flex gap-2">
                             <Button variant="outline" disabled={page <= 1} onClick={() => setPage((current) => current - 1)}>
@@ -291,7 +333,7 @@ export function ImageManager() {
                         </div>
                         <div className="grid gap-0 lg:grid-cols-[minmax(0,1fr)_320px]">
                             <div className="bg-muted/20 p-4">
-                                <img src={previewImage.url} alt={previewImage.key} className="max-h-[70vh] w-full rounded-2xl object-contain" />
+                                {previewImage.kind === "video" ? <video src={previewImage.url} controls playsInline preload="metadata" className="max-h-[70vh] w-full rounded-2xl" /> : <img src={previewImage.url} alt={previewImage.key} className="max-h-[70vh] w-full rounded-2xl object-contain" />}
                             </div>
                             <div className="space-y-4 p-6">
                                 <div>
@@ -299,7 +341,7 @@ export function ImageManager() {
                                     <p className="text-sm text-muted-foreground">{formatSize(previewImage.size)}</p>
                                 </div>
                                 <div>
-                                    <p className="text-sm font-medium">图片链接</p>
+                                    <p className="text-sm font-medium">文件链接</p>
                                     <p className="break-all text-sm text-muted-foreground">{window.location.origin + previewImage.url}</p>
                                 </div>
                                 <div className="flex gap-2">
@@ -307,7 +349,7 @@ export function ImageManager() {
                                     <Button variant="destructive" onClick={() => {
                                         handleDelete(previewImage.key);
                                         setPreviewImage(null);
-                                    }}>删除图片</Button>
+                                    }}>删除文件</Button>
                                 </div>
                             </div>
                         </div>
