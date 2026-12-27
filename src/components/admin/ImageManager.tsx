@@ -11,6 +11,26 @@ interface ImageItem {
     kind: "image" | "video";
 }
 
+function VideoThumbnail({ url }: { url: string }) {
+    const container = useRef<HTMLSpanElement>(null);
+    const [visible, setVisible] = useState(false);
+    const [ready, setReady] = useState(false);
+    const [failed, setFailed] = useState(false);
+    useEffect(() => {
+        const element = container.current;
+        if (!element) return;
+        if (!("IntersectionObserver" in window)) { setVisible(true); return; }
+        const observer = new IntersectionObserver((entries) => { if (entries.some((entry) => entry.isIntersecting)) { setVisible(true); observer.disconnect(); } }, { rootMargin: "160px" });
+        observer.observe(element);
+        return () => observer.disconnect();
+    }, []);
+    return <span ref={container} className="absolute inset-0 flex items-center justify-center bg-[#e9eff1] text-[#607f91]">
+        {visible && !failed && <video src={url} muted playsInline preload="metadata" aria-hidden="true" className={`absolute inset-0 h-full w-full object-cover ${ready ? "opacity-100" : "opacity-0"}`} onLoadedMetadata={(event) => { const video=event.currentTarget; if (Number.isFinite(video.duration) && video.duration > 0.2) video.currentTime=Math.min(1,video.duration / 2); }} onSeeked={() => setReady(true)} onLoadedData={(event) => { if (event.currentTarget.currentTime === 0) setReady(true); }} onError={() => setFailed(true)} />}
+        <span className="relative flex h-11 w-11 items-center justify-center rounded-full bg-white/90"><Play className="ml-0.5 h-5 w-5" /></span>
+        {!ready && <span className="absolute bottom-3 rounded bg-white/90 px-2 py-1 text-xs font-medium">视频 · 点击预览</span>}
+    </span>;
+}
+
 export function ImageManager() {
     const [images, setImages] = useState<ImageItem[]>([]);
     const [loading, setLoading] = useState(true);
@@ -204,7 +224,7 @@ export function ImageManager() {
             <div className="flex min-h-5 flex-wrap items-center justify-between gap-2 text-sm text-slate-500"><span>{loading ? "正在读取媒体库…" : `共 ${groupedImages.total} 个文件`}</span><span role="status" aria-live="polite">{notice}</span></div>
             {loading ? <div className="flex justify-center py-12"><Loader2 className="h-6 w-6 animate-spin text-slate-500" /></div> : loadError ? <p role="alert" className="rounded-xl border border-red-200 bg-white p-4 text-sm text-red-700">{loadError}</p> : groupedImages.total === 0 ? <div className="rounded-xl border border-dashed border-slate-200 bg-white px-6 py-14 text-center text-sm text-slate-500">{search || mediaType !== "all" ? "当前条件下没有匹配的文件。" : "暂无媒体文件，可通过上方按钮上传。"}</div> : (
                 <div className="space-y-8">{Object.entries(groupedImages.items).map(([group, groupItems]) => <section key={group} className="space-y-3"><div className="flex items-center justify-between"><h2 className="text-sm font-medium text-slate-700">{group}</h2><span className="text-xs text-slate-500">{groupItems.length} 个文件</span></div>
-                    <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">{groupItems.map((img) => <article key={img.key} className="min-w-0 overflow-hidden rounded-xl border border-[#e7eae8] bg-[#fdfdfb]"><button type="button" aria-label={`预览 ${img.key}`} className="relative block aspect-[4/3] w-full overflow-hidden bg-slate-100" onClick={() => setPreviewImage(img)}>{img.kind === "video" ? <span className="flex h-full flex-col items-center justify-center gap-2 bg-[#e9eff1] text-[#607f91]"><span className="flex h-11 w-11 items-center justify-center rounded-full bg-white/80"><Play className="ml-0.5 h-5 w-5" /></span><span className="text-xs font-medium">视频 · 点击预览</span></span> : <><span className="absolute inset-0 flex items-center justify-center bg-[#e9eff1] text-[#91a8b3]"><ImageIcon size={24} /></span><img src={img.url} alt={img.key} className="relative h-full w-full object-cover" loading="lazy" onError={(event) => { event.currentTarget.style.visibility = "hidden"; }} /></>}</button>
+                    <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">{groupItems.map((img) => <article key={img.key} className="min-w-0 overflow-hidden rounded-xl border border-[#e7eae8] bg-[#fdfdfb]"><button type="button" aria-label={`预览 ${img.key}`} className="relative block aspect-[4/3] w-full overflow-hidden bg-slate-100" onClick={() => setPreviewImage(img)}>{img.kind === "video" ? <VideoThumbnail url={img.url} /> : <><span className="absolute inset-0 flex items-center justify-center bg-[#e9eff1] text-[#91a8b3]"><ImageIcon size={24} /></span><img src={img.url} alt={img.key} className="relative h-full w-full object-cover" loading="lazy" onError={(event) => { event.currentTarget.style.visibility = "hidden"; }} /></>}</button>
                     <div className="px-3 pt-3"><p className="truncate text-sm font-medium text-slate-800" title={img.key}>{img.key.split('/').pop()}</p><p className="mt-1 text-xs text-slate-500">{formatSize(img.size)} · {format(new Date(img.uploadedAt), "yyyy-MM-dd")}</p></div>
                     <div className="flex gap-1 px-2 pb-2 pt-3"><button type="button" aria-label={`预览 ${img.key}`} title="预览" onClick={() => setPreviewImage(img)} className="flex h-9 flex-1 items-center justify-center rounded-lg text-slate-600 hover:bg-slate-100"><Eye size={16} /></button><button type="button" aria-label={`复制 ${img.key} 的链接`} title="复制链接" onClick={() => handleCopy(img.url)} className="flex h-9 flex-1 items-center justify-center rounded-lg text-slate-600 hover:bg-slate-100"><Copy size={16} /></button><button type="button" aria-label={`删除 ${img.key}`} title="删除文件" onClick={() => handleDelete(img.key)} className="flex h-9 flex-1 items-center justify-center rounded-lg text-slate-500 hover:bg-red-50 hover:text-red-700"><Trash2 size={16} /></button></div></article>)}</div></section>)}
                     <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 pt-4"><p className="text-sm text-slate-500">第 {Math.min(page, groupedImages.pages)} / {groupedImages.pages} 页</p><div className="flex gap-2"><Button variant="outline" disabled={page <= 1} onClick={() => setPage((current) => current - 1)}>上一页</Button><Button variant="outline" disabled={page >= groupedImages.pages} onClick={() => setPage((current) => current + 1)}>下一页</Button></div></div>

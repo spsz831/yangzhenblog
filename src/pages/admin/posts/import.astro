@@ -1,0 +1,46 @@
+---
+import AdminLayout from "@/layouts/AdminLayout.astro";
+export const prerender = false;
+---
+<AdminLayout title="导入文章">
+  <div class="mx-auto max-w-4xl space-y-6">
+    <div><a href="/admin/posts" class="text-sm text-[#496a80] hover:underline">← 返回文章管理</a><h1 class="mt-4 text-2xl font-semibold text-[#1f303d]">导入文章</h1><p class="mt-2 text-sm leading-6 text-slate-600">选择本站导出的 JSON，先检查，再确认导入。链接重复的文章会跳过，不会覆盖已有内容。</p></div>
+    <section class="space-y-4 rounded-xl border border-[#e7eae8] bg-white p-5">
+      <label for="import-file" class="block text-sm font-medium">文章备份文件</label><input id="import-file" type="file" accept="application/json,.json" class="block w-full text-sm" />
+      <p class="text-xs leading-5 text-slate-600">仅支持本站导出的 JSON，文件最大 5MB、最多 500 篇。图片和视频文件需要另行恢复。</p>
+      <button id="import-check" type="button" class="rounded-lg bg-[#294e6b] px-4 py-2 text-sm font-medium text-white">检查文件</button><p id="import-message" role="status" class="text-sm text-slate-700"></p>
+    </section>
+    <section id="import-preview" hidden class="space-y-4 rounded-xl border border-[#e7eae8] bg-white p-5"><h2 class="text-lg font-semibold">导入预检查</h2><p id="import-summary" class="text-sm text-slate-700"></p><ul id="import-list" class="max-h-96 divide-y overflow-auto text-sm"></ul><label class="flex items-start gap-2 text-sm text-slate-700"><input id="restore-status" type="checkbox" class="mt-1" /><span>恢复原发布状态和时间（可能立即公开文章，已过期的定时文章也可能发布）</span></label><p class="text-xs text-slate-600">默认全部导入为草稿，保留原有内容、时间、分类和标签；建议先确认图片与视频地址。</p><button id="import-confirm" type="button" class="rounded-lg bg-[#294e6b] px-4 py-2 text-sm font-medium text-white">确认导入</button></section>
+  </div>
+</AdminLayout>
+<script>
+  const fileInput = document.querySelector<HTMLInputElement>("#import-file");
+  const check = document.querySelector<HTMLButtonElement>("#import-check");
+  const confirmButton = document.querySelector<HTMLButtonElement>("#import-confirm");
+  const message = document.querySelector<HTMLElement>("#import-message");
+  const preview = document.querySelector<HTMLElement>("#import-preview");
+  const summary = document.querySelector<HTMLElement>("#import-summary");
+  const list = document.querySelector<HTMLElement>("#import-list");
+  const restore = document.querySelector<HTMLInputElement>("#restore-status");
+  let data: unknown = null;
+  fileInput?.addEventListener("change", () => { data = null; if (preview) preview.hidden = true; if (message) message.textContent = ""; });
+  check?.addEventListener("click", async () => {
+    const file = fileInput?.files?.[0]; if (!file || !message || !preview || !summary || !list || !check || !confirmButton) return;
+    if (file.size > 5 * 1024 * 1024) { message.textContent = "文件不能超过 5MB。"; return; }
+    check.disabled = true; message.textContent = "正在检查…"; preview.hidden = true; data = null;
+    try {
+      const parsed: unknown = JSON.parse(await file.text());
+      const response = await fetch("/api/admin/posts/import", {method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"preview",data:parsed})});
+      const result = await response.json() as {error?:string; importable:number; skipped:number; rows:{slug:string;title:string;reason:string|null}[]};
+      if (!response.ok) throw new Error(result.error || "检查失败");
+      data=parsed; list.replaceChildren(); for(const row of result.rows) {const li=document.createElement("li");li.className="py-3 break-words";li.textContent=`${row.title} · ${row.slug} · ${row.reason || "可导入"}`;list.appendChild(li);}
+      summary.textContent=`可导入 ${result.importable} 篇，跳过 ${result.skipped} 篇。`;confirmButton.disabled=result.importable===0;preview.hidden=false;message.textContent="检查完成。";
+    } catch (e) { message.textContent=e instanceof Error ? e.message : "文件读取失败"; } finally { check.disabled=false; }
+  });
+  confirmButton?.addEventListener("click", async () => {
+    if (!data || !message || !confirmButton || !restore) return;
+    if (!window.confirm(restore.checked ? "确认导入并恢复原发布状态？已发布或到期文章可能立即公开。" : "确认将可导入文章保存为草稿？")) return;
+    confirmButton.disabled=true; message.textContent="正在导入，请勿关闭页面…";
+    try { const response=await fetch("/api/admin/posts/import",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"import",restoreStatus:restore.checked,data})}); const result=await response.json() as {error?:string;imported:number;skipped:number;failed:{slug:string;reason:string}[]}; if(!response.ok) throw new Error(result.error || "导入失败"); message.textContent=`已导入 ${result.imported} 篇，跳过 ${result.skipped} 篇，失败 ${result.failed.length} 篇。${result.failed.map(x=>`${x.slug}：${x.reason}`).join("；")}`; if(preview) preview.hidden=true; data=null; } catch(e) {message.textContent=e instanceof Error ? e.message : "导入失败，请重试。";confirmButton.disabled=false;}
+  });
+</script>
