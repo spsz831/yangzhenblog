@@ -18,7 +18,11 @@ const activeCategory = categories.some((category) => category.slug === requested
 const show = (category: string) => activeCategory === "all" || activeCategory === category;
 const recentPosts = show("article") ? await getDb(Astro.locals.runtime.env.DB)
   .select({ slug: posts.slug, title: posts.title, excerpt: posts.excerpt })
-  .from(posts).where(createPublicPostVisibilityFilter()).orderBy(desc(posts.publishedAt)).limit(3).all() : [];
+  .from(posts).where(createPublicPostVisibilityFilter()).orderBy(desc(posts.publishedAt)).limit(3).all()
+  .catch(() => {
+    console.error("Unable to load recent portfolio posts");
+    return null;
+  }) : [];
 
 const wechatArticles = [
   { account: "工友慧服务", articles: [
@@ -188,8 +192,10 @@ const videos = portfolioVideos;
           </section>
         ))}
       </div>
+      {recentPosts && <>
       <div class="mt-12 flex flex-wrap items-baseline justify-between gap-4"><h3 class="text-xl font-semibold tracking-tight">最近博客文章</h3><a href="/posts" class="text-sm font-medium underline-offset-4 hover:underline">查看全部文章 →</a></div>
       {recentPosts.length > 0 ? <div class="mt-5 divide-y divide-border border-y border-border">{recentPosts.map((post) => <a href={`/posts/${post.slug}`} class="group block py-5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"><h4 class="text-lg font-medium group-hover:text-primary">{post.title}</h4>{post.excerpt && <p class="mt-2 line-clamp-2 text-base leading-7 text-muted-foreground">{post.excerpt}</p>}</a>)}</div> : <p class="mt-4 text-muted-foreground">暂无文章。</p>}
+      </>}
     </section>}
 
     {show("project") && <section class="mt-16 border-t border-border pt-10" aria-labelledby="projects-title">

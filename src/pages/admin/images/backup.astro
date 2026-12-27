@@ -1,0 +1,13 @@
+---
+import AdminLayout from '@/layouts/AdminLayout.astro';
+import MediaBackup from '@/components/admin/MediaBackup';
+export const prerender = false;
+---
+<AdminLayout title="媒体备份与恢复">
+  <div class="mx-auto max-w-3xl">
+    <a href="/admin/images" class="text-sm text-[#496a80] hover:underline">← 返回媒体管理</a>
+    <h1 class="mt-4 text-[28px] font-semibold tracking-tight text-[#1f303d] sm:text-[32px]">媒体备份与恢复</h1>
+    <p class="mb-7 mt-2 text-sm leading-6 text-slate-600">仅包含媒体库里的图片和视频。外链、网站静态文件和文章不在包内。<a class="text-[#294e6b] underline underline-offset-4" href="/api/admin/posts/export">另存文章 JSON</a></p>
+    <MediaBackup client:only="react" />
+  </div>
+</AdminLayout>

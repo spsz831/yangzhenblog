@@ -14,12 +14,16 @@ export const POST: APIRoute = async ({ request, cookies, redirect, locals }) => 
         return redirect("/admin/login?error=missing_fields");
     }
 
-    const db = getDb(locals.runtime.env.DB);
-    const user = await db.select().from(users).where(or(eq(users.email, email), eq(users.username, email))).get();
+    try {
+        const db = getDb(locals.runtime.env.DB);
+        const user = await db.select().from(users).where(or(eq(users.email, email), eq(users.username, email))).get();
 
-    if (user && bcrypt.compareSync(password, user.passwordHash)) {
-        await createUserSession({ cookies, locals }, user.id);
-        return redirect("/admin");
+        if (user && bcrypt.compareSync(password, user.passwordHash)) {
+            await createUserSession({ cookies, locals }, user.id);
+            return redirect("/admin");
+        }
+    } catch {
+        return redirect("/admin/login?error=unavailable");
     }
 
     return redirect("/admin/login?error=invalid_credentials");

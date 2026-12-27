@@ -23,11 +23,11 @@ export const GET: APIRoute = async (context) => {
             const kind = videoExtensions.test(obj.key) || contentType.startsWith("video/") ? "video"
                 : imageExtensions.test(obj.key) || contentType.startsWith("image/") ? "image" : null;
             if (!kind || (type !== "all" && type !== kind)) continue;
-            images.push({ key: obj.key, size: obj.size, uploadedAt: obj.uploaded, kind, url: mediaPath(kind === "video" ? "media" : "images", obj.key) });
+            images.push({ key: obj.key, size: obj.size, uploadedAt: obj.uploaded, kind, etag: obj.etag, contentType, url: mediaPath(kind === "video" ? "media" : "images", obj.key) });
         }
         cursor = page.truncated ? page.cursor : undefined;
     } while (cursor);
-    return Response.json({ images });
+    return Response.json({ images }, { headers: { "Cache-Control": "private, no-store" } });
 };
 
 export const POST: APIRoute = async (context) => {

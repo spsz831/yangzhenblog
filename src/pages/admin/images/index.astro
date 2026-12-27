@@ -6,8 +6,9 @@ export const prerender = false;
 ---
 
 <AdminLayout title="媒体管理">
-  <div class="flex items-center justify-between mb-8">
+  <div class="mb-8 flex flex-wrap items-center justify-between gap-3">
     <h1 class="text-[28px] font-semibold tracking-tight text-[#1f303d] sm:text-[32px]">媒体管理</h1>
+    <a href="/admin/images/backup" class="inline-flex min-h-11 items-center rounded-lg border border-[#dfe6e5] bg-white px-4 text-sm font-medium text-[#294e6b] hover:bg-[#f2f6f6]">备份与恢复</a>
   </div>
   
   <ImageManager client:load />

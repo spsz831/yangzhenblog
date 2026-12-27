@@ -76,6 +76,9 @@ const error = Astro.url.searchParams.get("error");
 
             <form action="/api/auth/login" method="POST">
               <CardContent className="space-y-7 px-8 pb-4 sm:px-10">
+                {error === "unavailable" && (
+                  <p role="alert" class="text-sm text-amber-800">登录服务暂时不可用，请稍后重试。</p>
+                )}
                 {error === "invalid_credentials" && (
                   <div class="rounded-[20px] border border-red-200 bg-red-50/90 px-4 py-3 text-sm leading-6 text-red-600">
                     当前登录标识或密码不正确，请确认你使用的是最新的用户名、邮箱和密码。

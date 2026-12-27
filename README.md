@@ -2,6 +2,8 @@
 
 This is a personal technical blog built for performance and simplicity, hosted on **Cloudflare Pages**.
 
+[文章、媒体库与 D1 备份恢复指南](docs/backup-and-restore.md)
+
 ## 🛠 Tech Stack
 
 - **Framework**: [Astro](https://astro.build) (Server-side rendering)
