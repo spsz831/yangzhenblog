@@ -51,7 +51,7 @@ const publishedAt = values.publishedAt
   ? new Date(values.publishedAt).toISOString().slice(0, 16)
   : "";
 const content = values.content ?? "";
-const suggestedCategorySlug = getSuggestedPostCategorySlug({ title, excerpt }, tags.split(","));
+const suggestedCategorySlug = getSuggestedPostCategorySlug({ title }, tags.split(","));
 const categorySlug = values.categorySlug ?? suggestedCategorySlug ?? "";
 const slugPostId = values.id;
 ---
@@ -279,7 +279,7 @@ const slugPostId = values.id;
                 name="metaDescription"
                 class="flex min-h-[112px] w-full rounded-xl border border-input bg-background px-3 py-3 text-sm leading-7 ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                 placeholder="留空时默认使用摘要"
-                maxLength={180}
+                maxlength={180}
               >{metaDescription}</textarea>
               <p class="text-xs text-muted-foreground">建议 120 到 180 个字符。留空时默认使用摘要内容。</p>
             </div>
@@ -377,6 +377,10 @@ const slugPostId = values.id;
 <script>
   import { marked } from "marked";
 
+  type MediaItem = { key: string; url: string; uploadedAt: string };
+  type EditorField = HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement;
+  type UploadOptions = { retries?: number; onProgress?: (progress: number) => void };
+
   (() => {
     const form = document.querySelector("[data-post-editor-form]");
     if (!(form instanceof HTMLFormElement)) return;
@@ -432,15 +436,18 @@ const slugPostId = values.id;
     const imageLibraryRefreshButton = form.querySelector("[data-image-library-refresh]");
     const imageLibrarySearchInput = form.querySelector("[data-image-library-search]");
     const imageLibrarySortSelect = form.querySelector("[data-image-library-sort]");
-    const fields = Array.from(
-      form.querySelectorAll("input[name], textarea[name], select[name]")
-    ).filter((field) => field instanceof HTMLInputElement || field instanceof HTMLTextAreaElement || field instanceof HTMLSelectElement);
+    const fields: EditorField[] = [];
+    for (const field of form.querySelectorAll("input[name], textarea[name], select[name]")) {
+      if (field instanceof HTMLInputElement || field instanceof HTMLTextAreaElement || field instanceof HTMLSelectElement) {
+        fields.push(field);
+      }
+    }
     const splitLayoutStorageKey = `${autosaveKey}:editor-split`;
     const focusModeStorageKey = `${autosaveKey}:focus-mode`;
-    let cachedImageLibrary = [];
+    let cachedImageLibrary: MediaItem[] = [];
     let imageModalTarget = "content";
 
-    const setStatus = (message) => {
+    const setStatus = (message: string) => {
       if (statusEl instanceof HTMLElement) {
         statusEl.textContent = message;
       }
@@ -454,7 +461,7 @@ const slugPostId = values.id;
         return;
       }
 
-      markdownPreview.innerHTML = marked.parse(source);
+      markdownPreview.innerHTML = marked.parse(source, { async: false });
     };
 
     const renderCoverPreview = () => {
@@ -470,25 +477,25 @@ const slugPostId = values.id;
       coverPreviewWrapper.classList.remove("hidden");
     };
 
-    const setUploadStatus = (message) => {
+    const setUploadStatus = (message: string) => {
       if (uploadStatusEl instanceof HTMLElement) {
         uploadStatusEl.textContent = message;
       }
     };
 
-    const setImageModalStatus = (message) => {
+    const setImageModalStatus = (message: string) => {
       if (imageModalStatus instanceof HTMLElement) {
         imageModalStatus.textContent = message;
       }
     };
 
-    const setImageLibraryStatus = (message) => {
+    const setImageLibraryStatus = (message: string) => {
       if (imageLibraryStatus instanceof HTMLElement) {
         imageLibraryStatus.textContent = message;
       }
     };
 
-    const setUploadProgress = (value) => {
+    const setUploadProgress = (value: number) => {
       if (!(imageUploadProgressWrapper instanceof HTMLElement) || !(imageUploadProgressBar instanceof HTMLElement)) return;
       const nextValue = Math.max(0, Math.min(100, value));
       imageUploadProgressWrapper.classList.toggle("hidden", nextValue <= 0 || nextValue >= 100);
@@ -552,9 +559,9 @@ const slugPostId = values.id;
       publishStatusHint.className = "rounded-2xl border border-sky-200 bg-sky-50/80 px-4 py-3 text-xs text-sky-700 dark:border-sky-900/60 dark:bg-sky-950/30 dark:text-sky-300";
     };
 
-    const clampSplit = (value) => Math.min(72, Math.max(38, value));
+    const clampSplit = (value: number) => Math.min(72, Math.max(38, value));
 
-    const applySplitRatio = (value) => {
+    const applySplitRatio = (value: number) => {
       if (!(splitPanel instanceof HTMLElement)) return;
       const nextValue = clampSplit(value);
       splitPanel.style.setProperty("--editor-pane-width", `${nextValue}%`);
@@ -562,7 +569,7 @@ const slugPostId = values.id;
       splitPanel.dataset.editorSplit = String(nextValue);
     };
 
-    const saveSplitRatio = (value) => {
+    const saveSplitRatio = (value: number) => {
       try {
         localStorage.setItem(splitLayoutStorageKey, String(clampSplit(value)));
       } catch {
@@ -570,7 +577,7 @@ const slugPostId = values.id;
       }
     };
 
-    const applyFocusMode = (mode) => {
+    const applyFocusMode = (mode: string) => {
       if (!(splitPanel instanceof HTMLElement) || !(markdownInput instanceof HTMLTextAreaElement) || !(previewPane instanceof HTMLElement) || !(splitter instanceof HTMLButtonElement)) {
         return;
       }
@@ -598,7 +605,7 @@ const slugPostId = values.id;
       }
     };
 
-    const saveFocusMode = (mode) => {
+    const saveFocusMode = (mode: string) => {
       try {
         localStorage.setItem(focusModeStorageKey, mode);
       } catch {
@@ -629,12 +636,12 @@ const slugPostId = values.id;
       setUploadProgress(0);
     };
 
-    const insertImageMarkdown = (url, altText = "图片描述") => {
+    const insertImageMarkdown = (url: string, altText = "图片描述") => {
       const insertText = `\n![${altText}](${url})\n`;
       insertBlock(insertText, insertText.length);
     };
 
-    const applySelectedImage = (url, altText = "图片描述") => {
+    const applySelectedImage = (url: string, altText = "图片描述") => {
       if (imageModalTarget === "cover") {
         if (coverInput instanceof HTMLInputElement) {
           coverInput.value = url;
@@ -651,7 +658,7 @@ const slugPostId = values.id;
       setUploadStatus("图片已上传并插入正文");
     };
 
-    const updateTextarea = (nextValue, selectionStart, selectionEnd = selectionStart) => {
+    const updateTextarea = (nextValue: string, selectionStart: number, selectionEnd = selectionStart) => {
       if (!(markdownInput instanceof HTMLTextAreaElement)) return;
       markdownInput.value = nextValue;
       markdownInput.focus();
@@ -659,7 +666,7 @@ const slugPostId = values.id;
       markdownInput.dispatchEvent(new Event("input", { bubbles: true }));
     };
 
-    const insertAroundSelection = (prefix, suffix = prefix, placeholder = "") => {
+    const insertAroundSelection = (prefix: string, suffix = prefix, placeholder = "") => {
       if (!(markdownInput instanceof HTMLTextAreaElement)) return;
       const start = markdownInput.selectionStart;
       const end = markdownInput.selectionEnd;
@@ -670,7 +677,7 @@ const slugPostId = values.id;
       updateTextarea(nextValue, caretStart, caretEnd);
     };
 
-    const insertBlock = (value, cursorOffset = value.length) => {
+    const insertBlock = (value: string, cursorOffset = value.length) => {
       if (!(markdownInput instanceof HTMLTextAreaElement)) return;
       const start = markdownInput.selectionStart;
       const end = markdownInput.selectionEnd;
@@ -678,7 +685,7 @@ const slugPostId = values.id;
       updateTextarea(nextValue, start + cursorOffset);
     };
 
-    const setVideoStatus = (message) => { if (videoStatus instanceof HTMLElement) videoStatus.textContent = message; };
+    const setVideoStatus = (message: string) => { if (videoStatus instanceof HTMLElement) videoStatus.textContent = message; };
     const openVideoDialog = async () => {
       if (!(videoDialog instanceof HTMLDialogElement) || !(videoLibrary instanceof HTMLSelectElement)) return;
       videoDialog.showModal();
@@ -687,14 +694,14 @@ const slugPostId = values.id;
       try {
         const response = await fetch("/api/admin/images?type=video");
         if (!response.ok) throw new Error("读取失败");
-        const result = await response.json();
+        const result = await response.json() as { images?: MediaItem[] };
         const items = Array.isArray(result.images) ? result.images : [];
         videoLibrary.replaceChildren(new Option(items.length ? "请选择视频" : "暂无已上传的视频", ""));
         items.sort((a, b) => new Date(b.uploadedAt).getTime() - new Date(a.uploadedAt).getTime());
         for (const item of items) videoLibrary.add(new Option(item.key, item.url));
       } catch { videoLibrary.replaceChildren(new Option("读取失败，请重新打开重试", "")); }
     };
-    const insertVideo = (value) => {
+    const insertVideo = (value: string) => {
       try {
         const url = new URL(value, window.location.origin);
         if (!["http:", "https:"].includes(url.protocol)) throw new Error("invalid");
@@ -723,7 +730,7 @@ const slugPostId = values.id;
       button.disabled = true;
       setVideoStatus("正在上传视频…");
       try {
-        const url = await new Promise((resolve, reject) => {
+        const url = await new Promise<string>((resolve, reject) => {
           const xhr = new XMLHttpRequest();
           xhr.open("POST", "/api/admin/images?type=video");
           xhr.setRequestHeader("Content-Type", file.type);
@@ -740,7 +747,7 @@ const slugPostId = values.id;
       finally { button.disabled = false; }
     });
 
-    const insertList = (marker) => {
+    const insertList = (marker: "ordered" | "unordered") => {
       if (!(markdownInput instanceof HTMLTextAreaElement)) return;
       const start = markdownInput.selectionStart;
       const end = markdownInput.selectionEnd;
@@ -828,7 +835,7 @@ const slugPostId = values.id;
       );
     };
 
-    const handleToolbarAction = (action) => {
+    const handleToolbarAction = (action: string | undefined) => {
       switch (action) {
         case "heading":
           insertBlock("## 标题\n", 4);
@@ -877,9 +884,9 @@ const slugPostId = values.id;
       }
     };
 
-    const uploadImage = (file, options = {}) =>
-      new Promise((resolve, reject) => {
-        const attemptUpload = (attempt) => {
+    const uploadImage = (file: File, options: UploadOptions = {}) =>
+      new Promise<string>((resolve, reject) => {
+        const attemptUpload = (attempt: number) => {
           const formData = new FormData();
           formData.append("file", file);
 
@@ -932,7 +939,7 @@ const slugPostId = values.id;
         attemptUpload(0);
       });
 
-    const handlePasteUpload = async (event) => {
+    const handlePasteUpload = async (event: ClipboardEvent) => {
       if (!(markdownInput instanceof HTMLTextAreaElement)) return;
       const file = Array.from(event.clipboardData?.items ?? [])
         .find((item) => item.type.startsWith("image/"))
@@ -957,7 +964,7 @@ const slugPostId = values.id;
       }
     };
 
-    const handleDroppedImageUpload = async (event) => {
+    const handleDroppedImageUpload = async (event: DragEvent) => {
       if (!(editorDropZone instanceof HTMLElement)) return;
       const file = Array.from(event.dataTransfer?.files ?? []).find((item) => item.type.startsWith("image/"));
       if (!file) return;
@@ -1039,14 +1046,14 @@ const slugPostId = values.id;
       return true;
     };
 
-    const readValue = (field) => {
+    const readValue = (field: EditorField) => {
       if (field instanceof HTMLInputElement && field.type === "checkbox") {
         return field.checked;
       }
       return field.value;
     };
 
-    const writeValue = (field, value) => {
+    const writeValue = (field: EditorField, value: unknown) => {
       if (typeof value !== "string") return;
       if (field instanceof HTMLInputElement || field instanceof HTMLTextAreaElement || field instanceof HTMLSelectElement) {
         field.value = value;
@@ -1110,7 +1117,7 @@ const slugPostId = values.id;
     renderCoverPreview();
     renderPublishHint();
 
-    const renderRecentImages = (images) => {
+    const renderRecentImages = (images: MediaItem[]) => {
       if (!(imageLibraryList instanceof HTMLElement)) return;
       imageLibraryList.innerHTML = "";
       const primaryActionLabel = imageModalTarget === "cover" ? "设为封面" : "插入";
@@ -1150,7 +1157,7 @@ const slugPostId = values.id;
         card.className = "overflow-hidden rounded-2xl border border-border/70 bg-background text-left transition hover:border-foreground/20 hover:bg-accent/40";
         const absoluteUrl = `${window.location.origin}${image.url}`;
         const uploadedAt = image.uploadedAt ? new Date(image.uploadedAt).toLocaleString("zh-CN") : "未知时间";
-        const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char]);
+        const escapeHtml = (value: string) => value.replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char] ?? char);
         const safeKey = escapeHtml(image.key ?? "");
         const safeUrl = escapeHtml(absoluteUrl);
         card.innerHTML = `
@@ -1230,7 +1237,7 @@ const slugPostId = values.id;
           throw new Error("load_images_failed");
         }
 
-        const result = await response.json();
+        const result = await response.json() as { images?: MediaItem[] };
         cachedImageLibrary = Array.isArray(result?.images) ? result.images : [];
         if (!cachedImageLibrary.length) {
           imageLibraryList.innerHTML = '<p class="text-xs text-muted-foreground">还没有可用的上传图片。</p>';
@@ -1415,9 +1422,9 @@ const slugPostId = values.id;
     }
 
     if (splitPanel instanceof HTMLElement && splitter instanceof HTMLButtonElement) {
-      let activePointerId = null;
+      let activePointerId: number | null = null;
 
-      const updateSplitFromPointer = (clientX) => {
+      const updateSplitFromPointer = (clientX: number) => {
         if (window.innerWidth < 1536) return;
         const rect = splitPanel.getBoundingClientRect();
         const nextRatio = ((clientX - rect.left) / rect.width) * 100;
@@ -1437,7 +1444,7 @@ const slugPostId = values.id;
         updateSplitFromPointer(event.clientX);
       });
 
-      const finishResize = (event) => {
+      const finishResize = (event: PointerEvent) => {
         if (activePointerId !== event.pointerId) return;
         splitter.releasePointerCapture(event.pointerId);
         splitter.classList.remove("bg-muted/25", "text-foreground");
@@ -1468,7 +1475,7 @@ const slugPostId = values.id;
     }
 
     window.addEventListener("resize", () => {
-      const currentMode = localStorage.getItem(focusModeStorageKey) ?? splitPanel?.dataset.focusMode ?? "split";
+      const currentMode = localStorage.getItem(focusModeStorageKey) ?? (splitPanel instanceof HTMLElement ? splitPanel.dataset.focusMode : undefined) ?? "split";
       applyFocusMode(currentMode);
     });
 

@@ -22,21 +22,21 @@ const { postId } = Astro.props;
     if (!(statusEl instanceof HTMLElement) || !(slugInput instanceof HTMLInputElement)) return;
 
     const postId = statusEl.dataset.postId;
-    let currentAbortController = null;
+    let currentAbortController: AbortController | null = null;
 
-    const setNeutral = (message) => {
+    const setNeutral = (message: string) => {
       statusEl.textContent = message;
       statusEl.className = "text-xs text-muted-foreground";
       slugInput.setCustomValidity("");
     };
 
-    const setError = (message) => {
+    const setError = (message: string) => {
       statusEl.textContent = message;
       statusEl.className = "text-xs text-destructive";
       slugInput.setCustomValidity(message);
     };
 
-    const setSuccess = (message) => {
+    const setSuccess = (message: string) => {
       statusEl.textContent = message;
       statusEl.className = "text-xs text-emerald-700 dark:text-emerald-300";
       slugInput.setCustomValidity("");
@@ -65,7 +65,7 @@ const { postId } = Astro.props;
           return;
         }
 
-        const result = await response.json();
+        const result = await response.json() as { exists: boolean; suggestion: string | null };
         if (result.exists) {
           const suggestionText = result.suggestion ? `，建议改为 ${result.suggestion}` : "";
           setError(`Slug 已存在${suggestionText}。`);

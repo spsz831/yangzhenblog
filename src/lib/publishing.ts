@@ -4,7 +4,7 @@ import type { APIContext } from "astro";
 import { getDb } from "@/db";
 import { posts, publishRuns } from "@/db/schema";
 
-type RuntimeLocals = Pick<APIContext["locals"], "runtime">;
+type RuntimeContext = Pick<APIContext, "locals">;
 type DbBinding = D1Database;
 type PublishTriggerType = "cron" | "manual" | "request";
 type PublishRunOptions = {
@@ -62,7 +62,7 @@ const insertPublishRun = async (
 export const createPublicPostVisibilityFilter = (now = new Date()) =>
     and(eq(posts.status, "published"), lte(posts.publishedAt, now));
 
-export const publishDueScheduledPosts = async (context: RuntimeLocals) => {
+export const publishDueScheduledPosts = async (context: RuntimeContext) => {
     const now = new Date();
     return publishDueScheduledPostsByBinding(context.locals.runtime.env.DB, now, {
         triggerType: "request",

@@ -59,7 +59,8 @@ export const POST: APIRoute = async (context) => {
 
 export const DELETE: APIRoute = async (context) => {
     if (!await authorized(context)) return unauthorized();
-    const { key } = await context.request.json().catch(() => ({ key: null }));
+    const body: unknown = await context.request.json().catch(() => null);
+    const key = body && typeof body === "object" && "key" in body ? body.key : null;
     if (typeof key !== "string" || key.trim() === "" || key.endsWith("/")) return Response.json({ error: "Missing media key" }, { status: 400 });
     await context.locals.runtime.env.BUCKET.delete(key);
     return Response.json({ success: true, key });

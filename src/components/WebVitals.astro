@@ -1,10 +1,11 @@
 <script>
+  import type { Metric } from 'web-vitals';
   import { onCLS, onFCP, onLCP, onINP, onTTFB } from 'web-vitals';
 
-  function sendToGoogleAnalytics({ name, delta, value, id }) {
+  function sendToGoogleAnalytics({ name, delta, id }: Metric) {
     // Assuming global gtag is available from PublicLayout
-    if (typeof gtag === 'function') {
-      gtag('event', name, {
+    if (typeof window.gtag === 'function') {
+      window.gtag('event', name, {
         event_category: 'Web Vitals',
         event_label: id,
         value: Math.round(name === 'CLS' ? delta * 1000 : delta),

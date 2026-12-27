@@ -4,7 +4,8 @@
   "version": "0.0.1",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build && node scripts/prepare-cloudflare-assets.mjs",
+    "build": "npm run check -- --minimumSeverity error && astro build && node scripts/prepare-cloudflare-assets.mjs",
+    "check": "astro check",
     "preview": "astro preview",
     "astro": "astro"
   },
