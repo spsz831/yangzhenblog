@@ -1,5 +1,5 @@
 import { sql } from "drizzle-orm";
-import { integer, sqliteTable, text, primaryKey } from "drizzle-orm/sqlite-core";
+import { integer, sqliteTable, text, primaryKey, index } from "drizzle-orm/sqlite-core";
 
 export const users = sqliteTable("users", {
     id: integer("id").primaryKey({ autoIncrement: true }),
@@ -33,7 +33,7 @@ export const posts = sqliteTable("posts", {
     publishedAt: integer("published_at", { mode: "timestamp" }),
     createdAt: integer("created_at", { mode: "timestamp" }).default(sql`(strftime('%s', 'now'))`),
     updatedAt: integer("updated_at", { mode: "timestamp" }).default(sql`(strftime('%s', 'now'))`),
-});
+}, (t) => ({ visibilityIndex: index("posts_status_published_idx").on(t.status, t.publishedAt, t.id) }));
 
 export const publishRuns = sqliteTable("publish_runs", {
     id: integer("id").primaryKey({ autoIncrement: true }),
@@ -64,6 +64,7 @@ export const postsToCategories = sqliteTable("posts_to_categories", {
     categoryId: integer("category_id").notNull().references(() => categories.id, { onDelete: "cascade" }),
 }, (t) => ({
     pk: primaryKey({ columns: [t.postId, t.categoryId] }),
+    categoryIndex: index("posts_categories_category_idx").on(t.categoryId, t.postId),
 }));
 
 export const postsToTags = sqliteTable("posts_to_tags", {
@@ -71,4 +72,5 @@ export const postsToTags = sqliteTable("posts_to_tags", {
     tagId: integer("tag_id").notNull().references(() => tags.id, { onDelete: "cascade" }),
 }, (t) => ({
     pk: primaryKey({ columns: [t.postId, t.tagId] }),
+    tagIndex: index("posts_tags_tag_idx").on(t.tagId, t.postId),
 }));

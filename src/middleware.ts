@@ -1,11 +1,22 @@
 import { defineMiddleware } from "astro:middleware";
 import { getAuthenticatedUser } from "@/lib/auth";
 import { publishDueScheduledPosts } from "@/lib/publishing";
+import { publicCache, publicCacheKey, cacheableResponse } from "@/lib/public-cache";
 
 export const onRequest = defineMiddleware(async (context, next) => {
     const { url, cookies, redirect } = context;
     const isAdminRoute = url.pathname.startsWith("/admin");
     const isSafeReadMethod = context.request.method === "GET" || context.request.method === "HEAD";
+    const cache = publicCache();
+    const cacheKey = publicCacheKey(context.request);
+    if (cache && cacheKey) {
+        try {
+            const hit = await cache.match(cacheKey);
+            if (hit) return new Response(hit.body, { status: hit.status, headers: new Headers(hit.headers) });
+        } catch {
+            // Cache availability must not prevent serving an article.
+        }
+    }
 
     // Protect /admin routes
     if (isAdminRoute && url.pathname !== "/admin/login") {
@@ -39,5 +50,16 @@ export const onRequest = defineMiddleware(async (context, next) => {
         }
     }
 
-    return next();
+    const response = await next();
+    if (cache && cacheKey && cacheableResponse(response)) {
+        const headers = new Headers(response.headers);
+        headers.set("Cache-Control", "public, max-age=0, s-maxage=30");
+        const stored = new Response(response.clone().body, { status: response.status, headers });
+        try {
+            context.locals.runtime.ctx.waitUntil(cache.put(cacheKey, stored).catch(() => {}));
+        } catch {
+            // Local adapters may not provide an execution context.
+        }
+    }
+    return response;
 });
