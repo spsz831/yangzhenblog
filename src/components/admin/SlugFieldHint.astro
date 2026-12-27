@@ -23,6 +23,8 @@ const { postId } = Astro.props;
 
     const postId = statusEl.dataset.postId;
     let currentAbortController: AbortController | null = null;
+    let requestVersion = 0;
+    let debounceTimer = 0;
 
     const setNeutral = (message: string) => {
       statusEl.textContent = message;
@@ -44,13 +46,15 @@ const { postId } = Astro.props;
 
     const checkSlug = async () => {
       const slug = slugInput.value.trim();
+      const version = ++requestVersion;
+      currentAbortController?.abort();
       if (!slug) {
         setNeutral("数字 slug 建议按顺序递增，例如 `0034`。");
         return;
       }
 
-      currentAbortController?.abort();
       currentAbortController = new AbortController();
+      setNeutral("正在检查链接是否已被使用…");
 
       const params = new URLSearchParams({ slug });
       if (postId) params.set("excludeId", postId);
@@ -60,34 +64,41 @@ const { postId } = Astro.props;
           signal: currentAbortController.signal,
         });
 
+        if (version !== requestVersion || slugInput.value.trim() !== slug) return;
         if (!response.ok) {
           setNeutral("暂时无法检查 slug 是否占用。");
           return;
         }
 
         const result = await response.json() as { exists: boolean; suggestion: string | null };
+        if (version !== requestVersion || slugInput.value.trim() !== slug) return;
         if (result.exists) {
           const suggestionText = result.suggestion ? `，建议改为 ${result.suggestion}` : "";
-          setError(`Slug 已存在${suggestionText}。`);
+          setError(`链接已被其他文章使用${suggestionText}。`);
           return;
         }
 
         if (result.suggestion && result.suggestion !== slug && /^\d+$/.test(slug)) {
-          setSuccess(`当前链接可用。下一篇建议编号：${result.suggestion}。`);
+          const prefix = postId ? "此链接未与其他文章重复，可以继续保存。" : "当前链接可用。";
+          setSuccess(`${prefix}下一篇建议编号：${result.suggestion}。`);
           return;
         }
 
-        setSuccess("当前链接可用。");
+        setSuccess(postId ? "此链接未与其他文章重复，可以继续保存。" : "当前链接可用。");
       } catch (error) {
         if (error instanceof DOMException && error.name === "AbortError") return;
+        if (version !== requestVersion || slugInput.value.trim() !== slug) return;
         setNeutral("暂时无法检查 slug 是否占用。");
       }
     };
 
-    slugInput.addEventListener("blur", checkSlug);
+    slugInput.addEventListener("blur", () => { window.clearTimeout(debounceTimer); checkSlug(); });
     slugInput.addEventListener("input", () => {
-      slugInput.setCustomValidity("");
-      setNeutral("正在编辑 slug，失焦后会自动检查是否已占用。");
+      requestVersion++;
+      currentAbortController?.abort();
+      window.clearTimeout(debounceTimer);
+      setNeutral("正在检查链接是否已被使用…");
+      debounceTimer = window.setTimeout(checkSlug, 350);
     });
 
     if (slugInput.value.trim()) {

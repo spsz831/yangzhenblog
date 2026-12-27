@@ -73,9 +73,9 @@ const slugPostId = values.id;
   </div>
 
   <div class="grid gap-6 xl:grid-cols-[minmax(0,1.7fr)_minmax(330px,390px)] 2xl:gap-8">
-    <div class="space-y-6">
-      <Card className="rounded-xl border border-[#e7eae8] bg-[#fdfdfb] shadow-none">
-        <CardContent className="space-y-4 pt-6">
+    <div class="space-y-6" data-editor-main>
+      <Card className="rounded-xl border border-[#e7eae8] bg-[#fdfdfb] shadow-none" data-editor-card>
+        <CardContent className="space-y-4 pt-6" data-editor-card-content>
           <div class="flex items-center justify-between gap-4">
             <div class="space-y-1">
               <Label htmlFor="content" className="text-base font-medium">内容 (Markdown)</Label>
@@ -585,6 +585,7 @@ const slugPostId = values.id;
 
       const nextMode = mode === "editor" || mode === "preview" ? mode : "split";
       splitPanel.dataset.focusMode = nextMode;
+      form.dataset.editorFocus = nextMode;
 
       const isWideLayout = window.innerWidth >= 1536;
       const showEditor = nextMode !== "preview";
@@ -600,9 +601,10 @@ const slugPostId = values.id;
         if (!(button instanceof HTMLButtonElement)) continue;
         const active = button.dataset.focusMode === nextMode;
         button.dataset.active = active ? "true" : "false";
-        button.classList.toggle("bg-foreground", active);
-        button.classList.toggle("text-background", active);
-        button.classList.toggle("border-foreground", active);
+        button.style.backgroundColor = active ? "#294e6b" : "";
+        button.style.color = active ? "#ffffff" : "";
+        button.style.borderColor = active ? "#294e6b" : "";
+        button.setAttribute("aria-pressed", String(active));
       }
     };
 
@@ -1090,6 +1092,7 @@ const slugPostId = values.id;
               writeValue(field, value);
             }
           }
+          if (slugInput instanceof HTMLInputElement) slugInput.dispatchEvent(new Event("input", { bubbles: true }));
           if (parsed.savedAt) {
             setStatus(`已恢复草稿 ${new Date(parsed.savedAt).toLocaleString("zh-CN")}`);
           }
@@ -1551,3 +1554,19 @@ const slugPostId = values.id;
     });
   })();
 </script>
+
+<style is:global>
+  @media (min-width: 1280px) {
+    [data-post-editor-form][data-editor-focus="editor"] [data-editor-main],
+    [data-post-editor-form][data-editor-focus="editor"] [data-editor-card],
+    [data-post-editor-form][data-editor-focus="editor"] [data-editor-card-content] {
+      display: flex;
+      flex-direction: column;
+      flex: 1 1 auto;
+      min-height: 0;
+    }
+    [data-post-editor-form][data-editor-focus="editor"] [data-editor-split-panel] { flex: 1 1 auto; }
+    [data-post-editor-form][data-editor-focus="editor"] [data-editor-drop-zone] { display: flex; flex-direction: column; }
+    [data-post-editor-form][data-editor-focus="editor"] [data-markdown-input] { flex: 1 1 auto; }
+  }
+</style>
