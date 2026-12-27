@@ -3,6 +3,8 @@ import { Button } from "@/components/ui/button";
 import { Trash2, Copy, Upload, Loader2, Search, Eye, RefreshCw, Video, Image as ImageIcon, Play } from "lucide-react";
 import { format } from "date-fns";
 
+type MediaUsage = { articles: { id: number; title: string; status: string }[]; works: { title: string; url: string }[] };
+
 interface ImageItem {
     key: string;
     size: number;
@@ -43,6 +45,10 @@ export function ImageManager() {
     const [previewImage, setPreviewImage] = useState<ImageItem | null>(null);
     const [uploadProgress, setUploadProgress] = useState(0);
     const [notice, setNotice] = useState("");
+    const [usageItem, setUsageItem] = useState<ImageItem | null>(null);
+    const [usage, setUsage] = useState<MediaUsage | null>(null);
+    const [usageError, setUsageError] = useState("");
+    const usageDialog = useRef<HTMLDialogElement>(null);
     const pageSize = 12;
     const previewDialog = useRef<HTMLDialogElement>(null);
 
@@ -142,8 +148,23 @@ export function ImageManager() {
         }
     };
 
+    const getUsage = async (key: string): Promise<MediaUsage> => {
+        const res = await fetch(`/api/admin/images/usage?key=${encodeURIComponent(key)}`);
+        if (!res.ok) throw new Error("引用检查失败，请重试");
+        return await res.json() as MediaUsage;
+    };
+    const showUsage = async (item: ImageItem) => {
+        setUsageItem(item); setUsage(null); setUsageError("");
+        try { setUsage(await getUsage(item.key)); }
+        catch { setUsageError("引用检查失败，请检查网络后重试。"); }
+    };
+    useEffect(() => { if (usageItem && usageDialog.current && !usageDialog.current.open) usageDialog.current.showModal(); }, [usageItem]);
+
     const handleDelete = async (key: string) => {
-        if (!confirm(`确定删除 ${key} 吗？如果文章或作品集正在使用该文件，删除后将无法显示或播放。`)) return false;
+        let found: MediaUsage;
+        try { found = await getUsage(key); } catch { alert("无法检查素材引用，未删除。请检查网络后重试。"); return false; }
+        const references = [...found.articles.map((x) => `文章：${x.title}`), ...found.works.map((x) => `作品：${x.title}`)];
+        if (!confirm(`确定删除 ${key} 吗？\n${references.length ? `发现以下引用，删除后将无法显示或播放：\n${references.join("\n")}` : "未发现站内引用。"}\n外部网站和未保存草稿未纳入检查。`)) return false;
 
         try {
             const res = await fetch(`/api/admin/images`, {
@@ -226,9 +247,10 @@ export function ImageManager() {
                 <div className="space-y-8">{Object.entries(groupedImages.items).map(([group, groupItems]) => <section key={group} className="space-y-3"><div className="flex items-center justify-between"><h2 className="text-sm font-medium text-slate-700">{group}</h2><span className="text-xs text-slate-500">{groupItems.length} 个文件</span></div>
                     <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">{groupItems.map((img) => <article key={img.key} className="min-w-0 overflow-hidden rounded-xl border border-[#e7eae8] bg-[#fdfdfb]"><button type="button" aria-label={`预览 ${img.key}`} className="relative block aspect-[4/3] w-full overflow-hidden bg-slate-100" onClick={() => setPreviewImage(img)}>{img.kind === "video" ? <VideoThumbnail url={img.url} /> : <><span className="absolute inset-0 flex items-center justify-center bg-[#e9eff1] text-[#91a8b3]"><ImageIcon size={24} /></span><img src={img.url} alt={img.key} className="relative h-full w-full object-cover" loading="lazy" onError={(event) => { event.currentTarget.style.visibility = "hidden"; }} /></>}</button>
                     <div className="px-3 pt-3"><p className="truncate text-sm font-medium text-slate-800" title={img.key}>{img.key.split('/').pop()}</p><p className="mt-1 text-xs text-slate-500">{formatSize(img.size)} · {format(new Date(img.uploadedAt), "yyyy-MM-dd")}</p></div>
-                    <div className="flex gap-1 px-2 pb-2 pt-3"><button type="button" aria-label={`预览 ${img.key}`} title="预览" onClick={() => setPreviewImage(img)} className="flex h-9 flex-1 items-center justify-center rounded-lg text-slate-600 hover:bg-slate-100"><Eye size={16} /></button><button type="button" aria-label={`复制 ${img.key} 的链接`} title="复制链接" onClick={() => handleCopy(img.url)} className="flex h-9 flex-1 items-center justify-center rounded-lg text-slate-600 hover:bg-slate-100"><Copy size={16} /></button><button type="button" aria-label={`删除 ${img.key}`} title="删除文件" onClick={() => handleDelete(img.key)} className="flex h-9 flex-1 items-center justify-center rounded-lg text-slate-500 hover:bg-red-50 hover:text-red-700"><Trash2 size={16} /></button></div></article>)}</div></section>)}
+                    <div className="flex gap-1 px-2 pb-2 pt-3"><button type="button" onClick={() => showUsage(img)} className="flex h-9 items-center justify-center rounded-lg px-2 text-xs text-slate-600 hover:bg-slate-100">引用</button><button type="button" aria-label={`预览 ${img.key}`} title="预览" onClick={() => setPreviewImage(img)} className="flex h-9 flex-1 items-center justify-center rounded-lg text-slate-600 hover:bg-slate-100"><Eye size={16} /></button><button type="button" aria-label={`复制 ${img.key} 的链接`} title="复制链接" onClick={() => handleCopy(img.url)} className="flex h-9 flex-1 items-center justify-center rounded-lg text-slate-600 hover:bg-slate-100"><Copy size={16} /></button><button type="button" aria-label={`删除 ${img.key}`} title="删除文件" onClick={() => handleDelete(img.key)} className="flex h-9 flex-1 items-center justify-center rounded-lg text-slate-500 hover:bg-red-50 hover:text-red-700"><Trash2 size={16} /></button></div></article>)}</div></section>)}
                     <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 pt-4"><p className="text-sm text-slate-500">第 {Math.min(page, groupedImages.pages)} / {groupedImages.pages} 页</p><div className="flex gap-2"><Button variant="outline" disabled={page <= 1} onClick={() => setPage((current) => current - 1)}>上一页</Button><Button variant="outline" disabled={page >= groupedImages.pages} onClick={() => setPage((current) => current + 1)}>下一页</Button></div></div>
                 </div>)}
+            {usageItem && <dialog ref={usageDialog} aria-label="素材引用" onClose={() => setUsageItem(null)} className="w-[calc(100%-2rem)] max-w-lg rounded-xl bg-white p-6 shadow-xl backdrop:bg-black/60"><div className="space-y-4"><div className="flex items-start justify-between gap-4"><div><h2 className="text-lg font-semibold">素材引用</h2><p className="mt-1 break-all text-sm text-slate-500">{usageItem.key}</p></div><Button variant="outline" onClick={() => setUsageItem(null)}>关闭</Button></div><p className="text-xs leading-5 text-slate-500">检查已保存文章的正文和封面，以及站内作品集视频。外部网站和未保存的本地草稿不在检查范围内。</p>{usageError ? <p role="alert" className="text-sm text-red-700">{usageError}</p> : !usage ? <p role="status" className="text-sm text-slate-600">正在检查…</p> : <div className="space-y-2 text-sm">{!usage.articles.length && !usage.works.length && <p>未发现站内引用。</p>}{usage.articles.map((article) => <p key={article.id}><span className="text-slate-500">文章 · {article.status === "published" ? "已发布" : article.status === "scheduled" ? "定时" : "草稿"}：</span><a className="text-[#294e6b] underline" href={`/admin/posts/${article.id}/edit`}>{article.title}</a></p>)}{usage.works.map((work) => <p key={work.title}><span className="text-slate-500">作品集：</span><a className="text-[#294e6b] underline" href={work.url} target="_blank" rel="noopener noreferrer">{work.title}</a></p>)}</div>}</div></dialog>}
             {previewImage && <dialog ref={previewDialog} aria-label="媒体预览" onClose={() => setPreviewImage(null)} className="max-h-[90vh] w-[calc(100%-2rem)] max-w-4xl overflow-y-auto rounded-xl bg-white p-0 shadow-xl backdrop:bg-black/60"><div><div className="flex items-start justify-between gap-4 border-b border-slate-200 px-5 py-4"><div className="min-w-0"><h2 className="break-all text-base font-semibold">{previewImage.key}</h2><p className="mt-1 text-sm text-slate-500">{format(new Date(previewImage.uploadedAt), "yyyy-MM-dd HH:mm")} · {formatSize(previewImage.size)}</p></div><Button variant="outline" onClick={() => setPreviewImage(null)}>关闭</Button></div><div className="bg-slate-50 p-4">{previewImage.kind === "video" ? <video src={previewImage.url} controls playsInline preload="metadata" className="max-h-[60vh] w-full" /> : <img src={previewImage.url} alt={previewImage.key} className="max-h-[60vh] w-full object-contain" />}</div><div className="space-y-3 p-5"><p className="break-all text-sm text-slate-600">{window.location.origin + previewImage.url}</p><div className="flex gap-2"><Button variant="outline" onClick={() => handleCopy(previewImage.url)}>复制链接</Button><Button variant="outline" className="text-red-700" onClick={async () => { if (await handleDelete(previewImage.key)) setPreviewImage(null); }}>删除文件</Button></div>{notice && <p role="status" className="text-sm text-slate-600">{notice}</p>}</div></div></dialog>}
         </div>
     );

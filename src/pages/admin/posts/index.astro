@@ -2,39 +2,36 @@
 import AdminLayout from "@/layouts/AdminLayout.astro";
 import { getDb } from "@/db";
 import { categories, posts, postsToCategories, postsToTags, tags } from "@/db/schema";
-import { desc, eq, inArray } from "drizzle-orm";
+import { and, asc, count, desc, eq, inArray, sql, type SQL } from "drizzle-orm";
 import { Plus, Search, ArrowUpRight, FileText, ArrowLeft, ArrowRight } from "lucide-react";
 import { format } from "date-fns";
 import FormAlert from "@/components/admin/FormAlert.astro";
 
 export const prerender = false;
 
-const status = Astro.url.searchParams.get("status") || "all";
+const requestedStatus = Astro.url.searchParams.get("status") || "all";
+const status = ["all", "published", "draft", "scheduled"].includes(requestedStatus) ? requestedStatus : "all";
 const search = Astro.url.searchParams.get("q")?.trim() ?? "";
+const categoryFilter = Astro.url.searchParams.get("category") || "all";
+const requestedSort = Astro.url.searchParams.get("sort") || "newest";
+const sort = ["newest", "oldest", "updated", "title"].includes(requestedSort) ? requestedSort : "newest";
 const success = Astro.url.searchParams.get("success");
-
 const db = getDb(Astro.locals.runtime.env.DB);
-
-let query = db.select().from(posts).orderBy(desc(posts.createdAt));
-
-if (status !== "all") {
-  // @ts-ignore
-  query = db.select().from(posts).where(eq(posts.status, status)).orderBy(desc(posts.createdAt));
-}
-
-const allPosts = await query.all();
-const postIds = allPosts.map((post) => post.id);
-const tagRows = postIds.length > 0
-  ? await db
-      .select({
-        postId: postsToTags.postId,
-        tagName: tags.name,
-      })
-      .from(postsToTags)
-      .innerJoin(tags, eq(tags.id, postsToTags.tagId))
-      .where(inArray(postsToTags.postId, postIds))
-      .all()
-  : [];
+const categoryOptions = await db.select().from(categories).orderBy(asc(categories.name)).all();
+const conditions: SQL[] = [];
+if (status !== "all") conditions.push(eq(posts.status, status as "published" | "draft" | "scheduled"));
+if (categoryFilter !== "all") conditions.push(sql`exists (select 1 from posts_to_categories pc join categories c on c.id = pc.category_id where pc.post_id = ${posts.id} and c.slug = ${categoryFilter})`);
+if (search) conditions.push(sql`(instr(lower(${posts.title}), lower(${search})) > 0 or instr(lower(${posts.slug}), lower(${search})) > 0 or exists (select 1 from posts_to_tags pt join tags t on t.id = pt.tag_id where pt.post_id = ${posts.id} and instr(lower(t.name), lower(${search})) > 0))`);
+const where = and(...conditions);
+const [{ total }] = await db.select({ total: count() }).from(posts).where(where).all();
+const pageSize = 12;
+const totalPages = Math.max(1, Math.ceil(total / pageSize));
+const requestedPage = Number.parseInt(Astro.url.searchParams.get("page") ?? "1", 10);
+const page = Number.isFinite(requestedPage) ? Math.min(totalPages, Math.max(1, requestedPage)) : 1;
+const order = sort === "oldest" ? asc(posts.createdAt) : sort === "updated" ? desc(posts.updatedAt) : sort === "title" ? asc(posts.title) : desc(posts.createdAt);
+const visiblePosts = await db.select().from(posts).where(where).orderBy(order, desc(posts.id)).limit(pageSize).offset((page - 1) * pageSize).all();
+const postIds = visiblePosts.map((post) => post.id);
+const tagRows = postIds.length ? await db.select({ postId: postsToTags.postId, tagName: tags.name }).from(postsToTags).innerJoin(tags, eq(tags.id, postsToTags.tagId)).where(inArray(postsToTags.postId, postIds)).all() : [];
 
 const tagsByPostId = new Map<number, string[]>();
 for (const row of tagRows) {
@@ -50,26 +47,12 @@ const categoryRows = postIds.length > 0
   : [];
 const categoryByPostId = new Map(categoryRows.map((row) => [row.postId, row.name]));
 
-const filteredPosts = allPosts.filter((post) => {
-  if (!search) return true;
-  const haystack = [
-    post.title,
-    post.slug,
-    ...(tagsByPostId.get(post.id) ?? []),
-  ]
-    .join(" ")
-    .toLowerCase();
-  return haystack.includes(search.toLowerCase());
-});
-const pageSize = 12;
-const totalPages = Math.max(1, Math.ceil(filteredPosts.length / pageSize));
-const requestedPage = Number.parseInt(Astro.url.searchParams.get("page") ?? "1", 10);
-const page = Number.isFinite(requestedPage) ? Math.min(totalPages, Math.max(1, requestedPage)) : 1;
-const visiblePosts = filteredPosts.slice((page - 1) * pageSize, page * pageSize);
 const pageHref = (next: number) => {
   const params = new URLSearchParams();
   if (status !== "all") params.set("status", status);
   if (search) params.set("q", search);
+  if (categoryFilter !== "all") params.set("category", categoryFilter);
+  if (sort !== "newest") params.set("sort", sort);
   if (next > 1) params.set("page", String(next));
   return `/admin/posts${params.size ? `?${params}` : ""}`;
 };
@@ -87,17 +70,21 @@ const pageHref = (next: number) => {
         const query = new URLSearchParams();
         if (tab.value !== 'all') query.set('status', tab.value);
         if (search) query.set('q', search);
+        if (categoryFilter !== 'all') query.set('category', categoryFilter);
+        if (sort !== 'newest') query.set('sort', sort);
         const href = `/admin/posts${query.size ? `?${query.toString()}` : ''}`;
         return <a href={href} aria-current={status === tab.value ? 'page' : undefined} class:list={["border-b-2 px-1 py-3 text-sm font-medium",status === tab.value ? "border-[#315e7a] text-[#294e6b]" : "border-transparent text-[#75848b] hover:text-[#294e6b]"]}>{tab.label}</a>;
       })}</nav>
     </div>
     <div class="flex flex-wrap items-center justify-between gap-4 border-b border-[#edf0ee] px-4 py-4 sm:px-6">
-      <form action="/admin/posts" method="GET" class="flex min-w-0 flex-1 items-center gap-2 sm:max-w-md">
+      <form action="/admin/posts" method="GET" class="flex min-w-0 flex-1 flex-wrap items-center gap-2">
         {status !== "all" && <input type="hidden" name="status" value={status} />}
         <div class="relative min-w-0 flex-1"><Search size={16} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[#71838b]" aria-hidden="true" /><input type="search" name="q" value={search} aria-label="搜索文章" placeholder="搜索标题、链接或标签" class="h-10 w-full rounded-lg border border-[#dfe6e5] bg-white pl-9 pr-3 text-sm outline-none focus:border-[#7898a8] focus:ring-2 focus:ring-[#dce9ee]" /></div>
+        <select name="category" aria-label="文章分类" class="h-10 rounded-lg border border-[#dfe6e5] bg-white px-3 text-sm text-[#405662]"><option value="all" selected={categoryFilter === "all"}>全部分类</option>{categoryOptions.map((item) => <option value={item.slug} selected={categoryFilter === item.slug}>{item.name}</option>)}</select>
+        <select name="sort" aria-label="文章排序" class="h-10 rounded-lg border border-[#dfe6e5] bg-white px-3 text-sm text-[#405662]"><option value="newest" selected={sort === "newest"}>最新创建</option><option value="oldest" selected={sort === "oldest"}>最早创建</option><option value="updated" selected={sort === "updated"}>最近更新</option><option value="title" selected={sort === "title"}>标题排序</option></select>
         <button type="submit" class="h-10 rounded-lg border border-[#dfe6e5] px-4 text-sm font-medium text-[#405662] hover:bg-[#f2f6f6]">搜索</button>
       </form>
-      <p class="text-sm text-[#71808a]">共 {filteredPosts.length} 篇</p>
+      <p class="text-sm text-[#71808a]">共 {total} 篇</p>
     </div>
     {visiblePosts.length ? <ul class="divide-y divide-[#edf0ee]">{visiblePosts.map((post) => {
       const postTags = tagsByPostId.get(post.id) ?? [];
@@ -110,7 +97,7 @@ const pageHref = (next: number) => {
         </div>
         <div class="ml-auto flex shrink-0 gap-2"><a href={`/admin/posts/${post.id}/edit`} class="inline-flex min-h-9 items-center rounded-lg border border-[#dfe6e5] px-3 text-sm font-medium text-[#405662] hover:bg-[#f2f6f6]">编辑</a>{post.status === 'published' && <a href={`/posts/${post.slug}`} target="_blank" rel="noopener noreferrer" class="inline-flex min-h-9 items-center gap-1 rounded-lg border border-[#dfe6e5] px-3 text-sm text-[#405662] hover:bg-[#f2f6f6]">查看 <ArrowUpRight size={14} aria-hidden="true" /></a>}</div>
       </li>;
-    })}</ul> : <div class="px-6 py-14 text-center text-sm text-[#71808a]">{search ? "没有找到匹配的文章，请试试其他关键词。" : "这里还没有文章。"}</div>}
+    })}</ul> : <div class="px-6 py-14 text-center text-sm text-[#71808a]">{search || categoryFilter !== "all" || status !== "all" ? "没有符合当前条件的文章，请调整筛选。" : "这里还没有文章。"}</div>}
     {totalPages > 1 && <nav aria-label="文章分页" class="flex flex-wrap items-center justify-between gap-3 border-t border-[#edf0ee] px-4 py-4 text-sm text-[#71808a] sm:px-6"><span>第 {page} / {totalPages} 页</span><div class="flex gap-2">{page > 1 ? <a href={pageHref(page - 1)} class="inline-flex min-h-10 items-center gap-1 rounded-lg border border-[#dfe6e5] px-3 text-[#405662] hover:bg-[#f2f6f6]"><ArrowLeft size={14} aria-hidden="true" />上一页</a> : <span aria-disabled="true" class="inline-flex min-h-10 items-center gap-1 rounded-lg border border-[#edf0ee] px-3 text-[#9caab0]"><ArrowLeft size={14} aria-hidden="true" />上一页</span>}{page < totalPages ? <a href={pageHref(page + 1)} class="inline-flex min-h-10 items-center gap-1 rounded-lg border border-[#dfe6e5] px-3 text-[#405662] hover:bg-[#f2f6f6]">下一页 <ArrowRight size={14} aria-hidden="true" /></a> : <span aria-disabled="true" class="inline-flex min-h-10 items-center gap-1 rounded-lg border border-[#edf0ee] px-3 text-[#9caab0]">下一页 <ArrowRight size={14} aria-hidden="true" /></span>}</div></nav>}
   </section>
 </AdminLayout>

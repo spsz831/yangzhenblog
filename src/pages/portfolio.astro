@@ -1,5 +1,6 @@
 ---
 import PublicLayout from "@/layouts/PublicLayout.astro";
+import { portfolioVideos, featuredPortfolioVideo } from "@/lib/portfolio-videos";
 import { getDb } from "@/db";
 import { posts } from "@/db/schema";
 import { createPublicPostVisibilityFilter } from "@/lib/publishing";
@@ -58,32 +59,7 @@ const externalVideos = [
   { platform: "夸克网盘", account: "智慧小招", title: "智慧小招", url: "https://pan.quark.cn/s/407ff5e98e39" },
 ];
 
-const videos = [
-  {
-    title: "iPhone Duo 概念短片",
-    kind: "AI 概念短片",
-    description: "围绕 iPhone Duo 概念创作的产品短片。",
-    duration: "0:15",
-    poster: "/videos/iphone-duo-poster.jpg",
-    src: "/media/videos/iphone-duo-film.mp4",
-  },
-  {
-    title: "瑞幸咖啡｜早晨，先有一杯",
-    kind: "AI 品牌短片",
-    description: "以清晨与咖啡为灵感的瑞幸创意短片。",
-    duration: "0:15",
-    poster: "/videos/luckin-morning-poster.jpg",
-    src: "/media/videos/luckin-morning-v10.mp4",
-  },
-  {
-    title: "NBA 揭幕战｜雷霆 vs 马刺",
-    kind: "AI 体育短片",
-    description: "记录雷霆对阵马刺的 NBA 揭幕战创作实验。",
-    duration: "1:00",
-    poster: "/videos/nba-thunder-spurs-poster.jpg",
-    src: "/media/videos/nba-thunder-spurs-60s-v2.mp4",
-  },
-];
+const videos = portfolioVideos;
 ---
 
 <PublicLayout title="作品集" description="杨振的 AI 短片、文章与项目实践，记录从想法到作品的过程。">
@@ -113,7 +89,7 @@ const videos = [
           poster="/videos/hengwen-an-poster.jpg"
           aria-label="鉴画师收下新徒"
         >
-          <source src="/media/videos/hengwen-an.mp4" type="video/mp4">
+          <source src={featuredPortfolioVideo.src} type="video/mp4">
         </video>
       </div>
 
@@ -125,7 +101,7 @@ const videos = [
         </p>
         <div class="mt-7 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-muted-foreground">
           <span>时长 3:14</span>
-          <a class="font-medium text-foreground underline-offset-4 hover:underline" href="/media/videos/hengwen-an.mp4" target="_blank" rel="noreferrer">
+          <a class="font-medium text-foreground underline-offset-4 hover:underline" href={featuredPortfolioVideo.src} target="_blank" rel="noreferrer">
             单独打开视频 ↗
           </a>
         </div>
