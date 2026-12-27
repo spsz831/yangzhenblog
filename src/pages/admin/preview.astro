@@ -1,0 +1,19 @@
+---
+import PublicLayout from "@/layouts/PublicLayout.astro";
+import PostArticleContent from "@/components/PostArticleContent.astro";
+export const prerender = false;
+if (Astro.request.method !== "POST") return new Response("请从文章编辑器打开预览。", { status: 405, headers: { Allow: "POST", "Cache-Control": "no-store", "X-Robots-Tag": "noindex, nofollow" } });
+Astro.response.headers.set("Cache-Control", "private, no-store");
+Astro.response.headers.set("X-Robots-Tag", "noindex, nofollow");
+const data = await Astro.request.formData();
+const field = (name: string) => String(data.get(name) ?? "");
+const title = field("title").trim() || "未命名文章";
+const rawDate = field("publishedAt");
+const parsedDate = rawDate ? new Date(rawDate) : null;
+const post = { title, content: field("content"), coverImage: field("coverImage").trim() || null, publishedAt: parsedDate && !Number.isNaN(parsedDate.getTime()) ? parsedDate : null };
+const postTags = field("tags").split(/[,，]/).map(name => ({ name: name.trim() })).filter(tag => tag.name);
+---
+<PublicLayout title={`预览：${title}`} preview>
+  <div class="container max-w-3xl"><div role="status" class="mb-4 rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">发布前预览 · 显示编辑器当前内容，本次预览不会保存或发布。</div></div>
+  <article class="container min-w-0 max-w-3xl py-6 lg:py-10"><PostArticleContent post={post} postTags={postTags} /></article>
+</PublicLayout>

@@ -58,8 +58,9 @@ const slugPostId = values.id;
 
 <form action={action} method="POST" class="space-y-6" data-post-editor-form data-autosave-key={autosaveKey} data-new-post={!values.id ? "true" : "false"}>
   <div class="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#e7eae8] bg-[#fdfdfb] px-4 py-3 sm:px-5">
-    <span class="text-sm text-slate-600" role="status" aria-live="polite" data-autosave-status>修改会自动保存在本机</span>
+    <div><span class="text-sm text-slate-600" role="status" aria-live="polite" data-autosave-status>修改会自动保存在本机</span><p class="mt-1 text-xs text-slate-500">本机暂存仅在当前浏览器；点击保存按钮后才会保存到后台。</p></div>
     <div class="flex flex-wrap items-center gap-2">
+      <button type="submit" formaction="/admin/preview" formmethod="post" formtarget="_blank" formnovalidate data-preview-submit class="inline-flex min-h-10 items-center rounded-lg border border-[#dfe6e5] px-4 text-sm font-medium text-[#405662] hover:bg-[#f2f6f6]">发布前预览</button>
       <Button type="button" variant="ghost" className="text-slate-600" data-clear-draft-button>清除本地草稿</Button>
       <a href={cancelHref} class="inline-flex min-h-10 items-center rounded-lg border border-slate-200 px-4 text-sm font-medium text-slate-700 hover:bg-slate-50">取消</a>
       <Button type="submit" data-submit-button className="rounded-lg bg-[#294e6b] text-white hover:bg-[#1f3d54]">{values.id ? submitLabel : "保存草稿"}</Button>
@@ -1532,6 +1533,7 @@ const slugPostId = values.id;
     });
 
     form.addEventListener("submit", (event) => {
+      if (event.submitter instanceof HTMLElement && event.submitter.hasAttribute("data-preview-submit")) return;
       if (!validateBeforeSubmit()) {
         event.preventDefault();
         return;

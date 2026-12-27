@@ -79,7 +79,7 @@ const pageHref = (next: number) => {
   <FormAlert success={success === "post_created" ? "文章已创建。" : success === "post_updated" ? "文章已更新。" : success === "post_deleted" ? "文章已删除。" : null} />
   <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
     <div><h1 class="text-[28px] font-semibold tracking-tight text-[#1f303d] sm:text-[32px]">文章管理</h1><p class="mt-2 text-sm text-[#63717b]">你写下的想法，都收藏在这里。</p></div>
-    <a href="/admin/posts/new" class="inline-flex min-h-11 items-center gap-2 rounded-lg bg-[#294e6b] px-4 text-sm font-medium text-white hover:bg-[#1f3d54] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#294e6b]"><Plus size={17} aria-hidden="true" />写文章</a>
+    <div class="flex flex-wrap gap-2"><a href="/api/admin/posts/export" class="inline-flex min-h-11 items-center rounded-lg border border-[#dfe6e5] bg-white px-4 text-sm font-medium text-[#405662] hover:bg-[#f2f6f6]">导出全部文章</a><a href="/admin/posts/new" class="inline-flex min-h-11 items-center gap-2 rounded-lg bg-[#294e6b] px-4 text-sm font-medium text-white hover:bg-[#1f3d54] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#294e6b]"><Plus size={17} aria-hidden="true" />写文章</a></div>
   </div>
   <section class="overflow-hidden rounded-xl border border-[#e7eae8] bg-[#fdfdfb]">
     <div class="border-b border-[#e9eeec] px-4 pt-4 sm:px-6">

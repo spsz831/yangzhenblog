@@ -1,0 +1,113 @@
+---
+import { marked } from "marked";
+import { format } from "date-fns";
+import { Badge } from "@/components/ui/badge";
+interface Props {
+  post: { title: string; content: string; coverImage: string | null; publishedAt: Date | null };
+  postTags: { name: string }[];
+}
+const { post, postTags } = Astro.props;
+const toc: { id: string; title: string; level: number }[] = [];
+const slugOccurrences = new Map<string, number>();
+const parsedContent = marked.parse(post.content, { async: false });
+const content = parsedContent.replace(/<h([23])>([\s\S]*?)<\/h\1>/g, (_match: string, level: string, headingHtml: string) => {
+  const title = headingHtml
+    .replace(/<[^>]*>/g, "")
+    .replace(/&amp;/g, "&")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'")
+    .trim();
+  const baseId = title
+    .toLocaleLowerCase()
+    .replace(/[^\w\u4e00-\u9fff]+/g, "-")
+    .replace(/^-+|-+$/g, "") || `section-${toc.length + 1}`;
+  const occurrence = slugOccurrences.get(baseId) ?? 0;
+  slugOccurrences.set(baseId, occurrence + 1);
+  const id = occurrence === 0 ? baseId : `${baseId}-${occurrence + 1}`;
+
+  toc.push({ id, title, level: Number(level) });
+  return `<h${level} id="${id}" style="scroll-margin-top: 6rem">${headingHtml}</h${level}>`;
+});
+const readingText = post.content
+  .replace(/```[\s\S]*?```/g, "")
+  .replace(/!\[[^\]]*\]\([^)]*\)/g, "")
+  .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")
+  .replace(/<[^>]*>/g, "")
+  .replace(/[#*`_~>\[\]()]/g, "")
+  .replace(/\s/g, "");
+const estimatedReadingMinutes = Math.max(1, Math.ceil(readingText.length / 400));
+---
+    <div class="flex flex-col items-start gap-4 border-b pb-10">
+        <div class="flex w-full flex-col gap-2">
+            <div class="flex items-center justify-between w-full">
+                <div class="flex items-center space-x-2 text-sm text-muted-foreground">
+                    <time datetime={post.publishedAt?.toISOString()}>
+                        {post.publishedAt ? format(post.publishedAt, "yyyy年MM月dd日") : ""}
+                    </time>
+                    <span aria-hidden="true">·</span>
+                    <span>约 {estimatedReadingMinutes} 分钟</span>
+                </div>
+            </div>
+            <div class="flex flex-wrap gap-2">
+                {postTags.map(tag => (
+                    <Badge variant="secondary" className="max-w-full break-all font-normal text-xs">#{tag.name}</Badge>
+                ))}
+            </div>
+        </div>
+        <h1 class="break-words text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-5xl">
+            {post.title}
+        </h1>
+        {post.coverImage && (
+          <img
+            src={post.coverImage}
+            alt={post.title}
+            class="mt-4 w-full rounded-2xl border object-cover shadow-sm"
+          />
+        )}
+    </div>
+    {toc.length >= 3 && (
+      <details class="my-8 rounded-xl border border-border bg-muted/20 px-4 py-3">
+        <summary class="cursor-pointer font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+          文章目录 <span class="ml-1 text-sm font-normal text-muted-foreground">{toc.length} 个章节</span>
+        </summary>
+        <nav aria-label="文章目录" class="pt-3">
+          <ol class="space-y-2 text-sm">
+            {toc.map((item) => (
+              <li class={item.level === 3 ? "pl-4" : ""}>
+                <a class="text-muted-foreground transition-colors hover:text-foreground" href={`#${item.id}`}>{item.title}</a>
+              </li>
+            ))}
+          </ol>
+        </nav>
+      </details>
+    )}
+    <div class="post-content prose prose-stone dark:prose-invert max-w-none py-10" set:html={content} />
+    
+  <style>
+    @media (max-width: 639px) {
+      .post-content {
+        min-width: 0;
+        overflow-wrap: anywhere;
+      }
+
+      .post-content :global(pre) {
+        box-sizing: border-box;
+        max-width: 100%;
+        overflow-x: auto;
+      }
+
+      .post-content :global(img),
+      .post-content :global(video),
+      .post-content :global(iframe) {
+        max-width: 100%;
+      }
+
+      .post-content :global(table) {
+        display: block;
+        max-width: 100%;
+        overflow-x: auto;
+      }
+    }
+  </style>

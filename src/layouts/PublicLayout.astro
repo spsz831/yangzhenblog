@@ -8,10 +8,12 @@ interface Props {
   title: string;
   description?: string;
   image?: string;
+  preview?: boolean;
 }
 
 const {
   title,
+  preview = false,
   description = "杨振的个人博客，记录 AI 工具体验、AI 短视频创作、项目探索与生活观察。",
   image = new URL("/avatar.jpg", Astro.site).toString(),
 } = Astro.props;
@@ -34,19 +36,19 @@ const isCurrent = (href: string) => href === "/" ? Astro.url.pathname === "/" : 
     <meta name="baidu-site-verification" content="codeva-PGmpZDM43W" />
     <meta name="generator" content={Astro.generator} />
     <meta name="description" content={description} />
-    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    {!preview && <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />}
 
     
 
     <!-- Performance Optimization -->
     <link rel="preconnect" href="https://image-bed-worker.yangzhen0806.workers.dev" />
-    <link rel="preconnect" href="https://www.googletagmanager.com" />
+    {!preview && <link rel="preconnect" href="https://www.googletagmanager.com" />}
     <link rel="preload" as="image" href="/avatar.jpg" />
     
     <!-- SEO Meta Tags -->
-    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
-    <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
-    <meta name="bingbot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+    <meta name="robots" content={preview ? "noindex, nofollow" : "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"} />
+    <meta name="googlebot" content={preview ? "noindex, nofollow" : "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"} />
+    <meta name="bingbot" content={preview ? "noindex, nofollow" : "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"} />
     <meta http-equiv="Content-Language" content="zh-CN" />
     
     <!-- Mobile Optimization -->
@@ -78,6 +80,7 @@ const isCurrent = (href: string) => href === "/" ? Astro.url.pathname === "/" : 
     <link rel="icon" type="image/jpeg" href="/avatar.jpg" />
     <link rel="apple-touch-icon" href="/avatar.jpg" />
 
+    {!preview && <>
     <!-- GEOInflow analytics -->
     <script
       is:inline
@@ -96,6 +99,8 @@ const isCurrent = (href: string) => href === "/" ? Astro.url.pathname === "/" : 
       gtag('config', 'G-RR2CR2641T');
     </script>
     
+    </>}
+
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />
     <meta property="og:url" content={Astro.url} />
@@ -195,6 +200,6 @@ const isCurrent = (href: string) => href === "/" ? Astro.url.pathname === "/" : 
         previousScrollY = currentScrollY;
       }, { passive: true });
     </script>
-    <WebVitals />
+    {!preview && <WebVitals />}
   </body>
 </html>
