@@ -6,7 +6,7 @@ import { skillCategories, skills, type SkillCategorySlug, type SkillSource } fro
 
 const query = (Astro.url.searchParams.get("q") ?? "").trim().slice(0, 120);
 const words = query.toLocaleLowerCase().split(/\s+/).filter(Boolean);
-const searchedSkills = skills.filter(skill => words.every(word => [skill.name, skill.description, skill.author, skillCategories.find(c => c.slug === skill.category)?.name].join(" ").toLocaleLowerCase().includes(word)));
+const searchedSkills = skills.filter(skill => words.every(word => [skill.name, skill.description, skill.author, skill.toolType, skillCategories.find(c => c.slug === skill.category)?.name].join(" ").toLocaleLowerCase().includes(word)));
 const requestedCategory = new URL(Astro.request.url).searchParams.get("category") ?? "all";
 const requestedSource = new URL(Astro.request.url).searchParams.get("source") ?? "all";
 const activeCategory: SkillCategorySlug | "all" =
@@ -40,12 +40,12 @@ const sourceCounts = {
 const visibleSkills = sourceFilteredSkills.filter((skill) => activeSource === "all" || skill.source === activeSource);
 ---
 
-<PublicLayout title="Skill 工具箱" noIndex={!!query} description="杨振常用、创建和精选的 AI Skills。">
+<PublicLayout title="Skill 工具箱" noIndex={!!query} description="杨振创建、常用和精选的 Skill、MCP 与 AI 工具，涵盖 AI 编程、图像设计、视频、写作等用途。">
   <section class="container max-w-5xl py-10 lg:py-16">
     <div class="max-w-2xl">
       <h1 class="text-3xl font-semibold tracking-tight sm:text-5xl">好用的 Skill，值得留下</h1>
       <p class="mt-4 text-base leading-7 text-muted-foreground sm:text-lg">
-        按用途浏览 Skill，也可以筛选我创建的项目或他人作品。
+        收集我创建和常用的 Skill、MCP 与 AI 工具，按用途浏览。
       </p>
     </div>
 
@@ -123,6 +123,7 @@ const visibleSkills = sourceFilteredSkills.filter((skill) => activeSource === "a
               </span>
             </div>
             <p class="mt-4 text-base leading-7 text-muted-foreground">{skill.description}</p>
+            {skill.toolType && <p class="mt-3 text-sm text-muted-foreground">{skill.toolType}</p>}
             <span class="mt-5 inline-flex text-sm font-medium text-primary">{skill.linkLabel ?? "查看 GitHub 项目 ↗"}</span>
           </a>
           {caseForSkill[skill.name] && <a href={caseUrl(caseForSkill[skill.name])} class="mx-6 mb-5 block border-t border-border pt-4 text-sm font-medium text-primary hover:underline sm:mx-7">看使用示例 →</a>}

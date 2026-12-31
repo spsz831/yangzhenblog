@@ -22,6 +22,7 @@ export const skills: Array<{
   source: SkillSource;
   url: string;
   linkLabel?: string;
+  toolType?: string;
 }> = [
   {
     name: "ai-daily-digest",
@@ -126,6 +127,42 @@ export const skills: Array<{
     category: "coding",
     source: "others",
     url: "https://github.com/GoogleChrome/modern-web-guidance",
+  },
+  {
+    name: "Dembrandt",
+    author: "dembrandt",
+    description: "从参考网站提取颜色、字体、间距与组件样式，导出设计规范，辅助 AI 开发风格一致的网页。",
+    category: "coding",
+    source: "others",
+    toolType: "CLI / MCP",
+    url: "https://github.com/dembrandt/dembrandt",
+  },
+  {
+    name: "Craft Anything",
+    author: "storytold",
+    description: "分析网站、桌面应用与游戏的界面和行为，辅助编程助手重建功能与交互。目前处于早期开发阶段。",
+    category: "coding",
+    source: "others",
+    toolType: "桌面应用 / CLI / MCP",
+    url: "https://github.com/storytold/craft-anything",
+  },
+  {
+    name: "AI Website Cloner Template",
+    author: "JCodesMore",
+    description: "为编程助手提供网站参考与实现流程，涵盖页面分析、响应式布局、交互还原和截图对比。",
+    category: "coding",
+    source: "others",
+    toolType: "Skill / 项目模板",
+    url: "https://github.com/JCodesMore/ai-website-cloner-template",
+  },
+  {
+    name: "Open Lovable",
+    author: "firecrawl",
+    description: "通过对话和参考网址生成可编辑的 React 网站，结合网页抓取、模型与代码沙箱提供运行预览。",
+    category: "coding",
+    source: "others",
+    toolType: "Web 应用",
+    url: "https://github.com/firecrawl/open-lovable",
   },
   {
     name: "editable-design",
