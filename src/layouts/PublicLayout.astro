@@ -1,10 +1,16 @@
 ---
 import "@/styles/global.css";
+import "@/styles/site.css";
 import { ModeToggle } from "@/components/ModeToggle";
 import { Menu, Rss } from "lucide-react";
 import WebVitals from "@/components/WebVitals.astro";
 
+import { navItems, siteDescription } from "@/lib/site";
+
 interface Props {
+  canonicalPath?: string;
+  noIndex?: boolean;
+  article?: boolean;
   title: string;
   description?: string;
   image?: string;
@@ -14,17 +20,14 @@ interface Props {
 const {
   title,
   preview = false,
-  description = "杨振的个人博客，记录 AI 工具体验、AI 短视频创作、项目探索与生活观察。",
+  article = false,
+  noIndex = false,
+  canonicalPath = Astro.url.pathname,
+  description = siteDescription,
   image = new URL("/avatar.jpg", Astro.site).toString(),
 } = Astro.props;
-const navItems = [
-  { href: "/", label: "首页" },
-  { href: "/posts", label: "博客" },
-  { href: "/projects", label: "项目" },
-  { href: "/portfolio", label: "作品集" },
-  { href: "/skills", label: "Skill" },
-  { href: "/about", label: "关于" },
-];
+const canonical = new URL(canonicalPath, Astro.site);
+const robots = preview ? 'noindex, nofollow' : noIndex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
 const isCurrent = (href: string) => href === "/" ? Astro.url.pathname === "/" : Astro.url.pathname === href || Astro.url.pathname.startsWith(`${href}/`);
 ---
 
@@ -36,7 +39,7 @@ const isCurrent = (href: string) => href === "/" ? Astro.url.pathname === "/" : 
     <meta name="baidu-site-verification" content="codeva-PGmpZDM43W" />
     <meta name="generator" content={Astro.generator} />
     <meta name="description" content={description} />
-    {!preview && <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />}
+    {!preview && <link rel="canonical" href={canonical} />}
 
     
 
@@ -46,14 +49,12 @@ const isCurrent = (href: string) => href === "/" ? Astro.url.pathname === "/" : 
     <link rel="preload" as="image" href="/avatar.jpg" />
     
     <!-- SEO Meta Tags -->
-    <meta name="robots" content={preview ? "noindex, nofollow" : "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"} />
-    <meta name="googlebot" content={preview ? "noindex, nofollow" : "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"} />
-    <meta name="bingbot" content={preview ? "noindex, nofollow" : "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"} />
+    <meta name="robots" content={robots} />
     <meta http-equiv="Content-Language" content="zh-CN" />
     
     <!-- Mobile Optimization -->
-    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#020817" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#fafaf7" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#101a1b" media="(prefers-color-scheme: dark)" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="apple-mobile-web-app-title" content="杨振博客" />
@@ -102,15 +103,15 @@ const isCurrent = (href: string) => href === "/" ? Astro.url.pathname === "/" : 
     </>}
 
     <!-- Open Graph / Facebook -->
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content={Astro.url} />
+    <meta property="og:type" content={article ? "article" : "website"} />
+    <meta property="og:url" content={canonical} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={image} />
     
     <!-- Twitter -->
     <meta property="twitter:card" content="summary_large_image" />
-    <meta property="twitter:url" content={Astro.url} />
+    <meta property="twitter:url" content={canonical} />
     <meta property="twitter:title" content={title} />
     <meta property="twitter:description" content={description} />
     <meta property="twitter:image" content={image} />
@@ -134,9 +135,9 @@ const isCurrent = (href: string) => href === "/" ? Astro.url.pathname === "/" : 
 
     </script>
   </head>
-  <body class="flex flex-col min-h-screen bg-background text-foreground font-sans antialiased">
+  <body class="site flex flex-col min-h-screen bg-background text-foreground font-sans antialiased">
     <header data-site-header class="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur transition-transform duration-300 motion-reduce:transition-none supports-[backdrop-filter]:bg-background/60">
-      <div class="container flex h-16 items-center justify-between">
+      <div class="container max-w-6xl flex h-16 items-center justify-between">
         <div class="flex items-center gap-4">
             <a href="/" class="flex items-center gap-2">
                 <div class="h-8 w-8 rounded-full bg-muted overflow-hidden">
@@ -147,14 +148,14 @@ const isCurrent = (href: string) => href === "/" ? Astro.url.pathname === "/" : 
         </div>
         
         <div class="flex items-center gap-3 md:gap-6">
-            <nav class="hidden md:flex items-center gap-6 text-sm font-medium">
-                {navItems.map((item) => <a href={item.href} aria-current={isCurrent(item.href) ? "page" : undefined} class:list={["transition-colors hover:text-foreground", isCurrent(item.href) ? "text-foreground underline underline-offset-8 decoration-2" : "text-foreground/60"]}>{item.label}</a>)}
+            <nav aria-label="主导航" class="hidden md:flex items-center gap-6 text-sm font-medium">
+                {navItems.map((item) => <a href={item.href} aria-current={isCurrent(item.href) ? "page" : undefined} class:list={["transition-colors hover:text-foreground", isCurrent(item.href) ? "text-foreground underline underline-offset-8 decoration-2" : "text-muted-foreground"]}>{item.label}</a>)}
             </nav>
             <details class="relative md:hidden">
-                <summary class="flex h-11 w-11 cursor-pointer list-none items-center justify-center rounded-md transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" aria-label="打开导航菜单">
+                <summary class="flex h-11 w-11 cursor-pointer list-none items-center justify-center rounded-md transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" aria-label="导航菜单">
                     <Menu className="h-5 w-5" aria-hidden="true" />
                 </summary>
-                <nav aria-label="移动导航" class="absolute right-0 top-full z-50 mt-2 w-44 rounded-xl border border-border bg-popover p-2 text-sm shadow-lg">
+                <nav aria-label="移动导航" class="absolute right-0 top-full max-h-[calc(100dvh-5rem)] overflow-y-auto z-50 mt-2 w-44 rounded-xl border border-border bg-popover p-2 text-sm shadow-lg">
                     {navItems.map((item) => <a href={item.href} aria-current={isCurrent(item.href) ? "page" : undefined} class:list={["block rounded-lg px-3 py-3 transition-colors hover:bg-accent", isCurrent(item.href) && "bg-accent font-semibold text-accent-foreground"]}>{item.label}</a>)}
                 </nav>
             </details>
@@ -167,11 +168,11 @@ const isCurrent = (href: string) => href === "/" ? Astro.url.pathname === "/" : 
         </div>
       </div>
     </header>
-    <main class="flex-1 container px-0 py-6 md:px-8 md:py-10">
+    <main class="flex-1 container px-0 py-6 md:py-10">
       <slot />
     </main>
-    <footer class="mt-8 border-t border-border py-6 md:px-8">
-      <div class="container flex flex-col items-center justify-between gap-3 text-sm text-muted-foreground sm:flex-row">
+    <footer class="mt-8 border-t border-border py-6">
+      <div class="container max-w-6xl flex flex-col items-center justify-between gap-3 text-sm text-muted-foreground sm:flex-row">
         <p class="text-center leading-relaxed sm:text-left">© {new Date().getFullYear()} 杨振 · 记录 AI 实践、创作与生活</p>
         <nav aria-label="页脚导航" class="flex items-center gap-5">
           <a class="transition-colors hover:text-foreground" href="/rss.xml" target="_blank" rel="noopener noreferrer">RSS</a>
@@ -182,6 +183,18 @@ const isCurrent = (href: string) => href === "/" ? Astro.url.pathname === "/" : 
     </footer>
     <script is:inline>
       const siteHeader = document.querySelector('[data-site-header]');
+      const menu = siteHeader.querySelector('details');
+      document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && menu.open) {
+          menu.open = false;
+          menu.querySelector('summary').focus();
+        }
+      });
+      const closeOutside = event => {
+        if (menu.open && !menu.contains(event.target)) menu.open = false;
+      };
+      document.addEventListener('click', closeOutside);
+      document.addEventListener('focusin', closeOutside);
       let previousScrollY = window.scrollY;
 
       window.addEventListener('scroll', () => {

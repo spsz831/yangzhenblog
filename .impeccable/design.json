@@ -1,0 +1,320 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-31T17:04:39.4459994+08:00",
+  "title": "Design System: 杨振博客",
+  "extensions": {
+    "colorMeta": {
+      "background": {
+        "role": "neutral",
+        "displayName": "暖白纸色"
+      },
+      "foreground": {
+        "role": "neutral",
+        "displayName": "中文墨色"
+      },
+      "primary": {
+        "role": "primary",
+        "displayName": "深青"
+      },
+      "primary-foreground": {
+        "role": "primary",
+        "displayName": "主要操作前景"
+      },
+      "muted-foreground": {
+        "role": "neutral",
+        "displayName": "安静正文"
+      },
+      "accent": {
+        "role": "neutral",
+        "displayName": "浅青状态底色"
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "中性浅底"
+      },
+      "border": {
+        "role": "neutral",
+        "displayName": "柔和分隔线"
+      },
+      "card": {
+        "role": "neutral",
+        "displayName": "白色卡片"
+      },
+      "popover": {
+        "role": "neutral",
+        "displayName": "白色浮层"
+      },
+      "secondary-foreground": {
+        "role": "neutral",
+        "displayName": "继承的次级前景"
+      },
+      "accent-foreground": {
+        "role": "neutral",
+        "displayName": "继承的强调前景"
+      },
+      "dark-background": {
+        "role": "neutral",
+        "displayName": "深色页面"
+      },
+      "dark-foreground": {
+        "role": "neutral",
+        "displayName": "深色主题正文"
+      },
+      "dark-card": {
+        "role": "neutral",
+        "displayName": "深色卡片与浮层"
+      },
+      "dark-primary": {
+        "role": "primary",
+        "displayName": "深色主题浅青"
+      },
+      "dark-primary-foreground": {
+        "role": "primary",
+        "displayName": "浅青操作的深色文字"
+      },
+      "dark-muted-foreground": {
+        "role": "neutral",
+        "displayName": "深色主题辅助正文"
+      },
+      "dark-accent": {
+        "role": "neutral",
+        "displayName": "深色状态底色"
+      },
+      "dark-muted": {
+        "role": "neutral",
+        "displayName": "深色次级底色"
+      },
+      "dark-border": {
+        "role": "neutral",
+        "displayName": "深色分隔线"
+      },
+      "dark-secondary-foreground": {
+        "role": "neutral",
+        "displayName": "深色继承次级前景"
+      },
+      "dark-accent-foreground": {
+        "role": "neutral",
+        "displayName": "深色继承强调前景"
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "姓名展示标题",
+        "purpose": "首页姓名标题；其余公开页面沿用现有标题字号。"
+      },
+      "headline": {
+        "displayName": "首页区块标题",
+        "purpose": "首页分区标题，窄屏缩小。"
+      },
+      "title": {
+        "displayName": "条目标题",
+        "purpose": "首页短片、项目和原创 Skill 标题；字号来自上下文。"
+      },
+      "body": {
+        "displayName": "默认正文",
+        "purpose": "公开前台系统字体正文。"
+      },
+      "label": {
+        "displayName": "导航与控件文字",
+        "purpose": "导航、筛选、搜索框和元信息。"
+      }
+    },
+    "shadows": [
+      {
+        "name": "shadow-sm",
+        "value": "0 1px 2px 0 rgb(0 0 0 / 0.05)",
+        "purpose": "现有基础卡片和媒体。"
+      },
+      {
+        "name": "shadow-md",
+        "value": "0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1)",
+        "purpose": "部分集合卡片悬停。"
+      },
+      {
+        "name": "shadow-lg",
+        "value": "0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1)",
+        "purpose": "移动导航浮层。"
+      }
+    ],
+    "motion": [
+      {
+        "name": "home-link",
+        "value": "color .18s, opacity .18s",
+        "purpose": "首页链接状态变化。"
+      },
+      {
+        "name": "home-arrow",
+        "value": "transform .18s; translateX(3px)",
+        "purpose": "首页分区链接箭头悬停。"
+      },
+      {
+        "name": "home-film-cover",
+        "value": "transform .25s; scale(1.05)",
+        "purpose": "首页视频封面悬停。"
+      },
+      {
+        "name": "header",
+        "value": "transform 300ms cubic-bezier(0.4, 0, 0.2, 1)",
+        "purpose": "滚动时页头收起与返回。"
+      },
+      {
+        "name": "reduced-motion",
+        "value": "transition-duration: 0s; animation-duration: 0s",
+        "purpose": "prefers-reduced-motion: reduce 时的前台覆盖。"
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      },
+      {
+        "name": "xl",
+        "value": "1280px"
+      },
+      {
+        "name": "2xl",
+        "value": "1536px"
+      },
+      {
+        "name": "home-single-column-max",
+        "value": "840px"
+      },
+      {
+        "name": "home-interests-stack-max",
+        "value": "370px"
+      },
+      {
+        "name": "article-overflow-max",
+        "value": "639px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "首页主要阅读操作",
+      "kind": "button",
+      "refersTo": "home-read",
+      "description": "首页实心阅读链接；.95rem 与 550 字重来自实际首页覆盖。",
+      "html": "<a class=\"ds-home-read\" href=\"/posts\">阅读博客 <svg width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14m-6-6 6 6-6 6\"/></svg></a>",
+      "css": ".ds-home-read{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding-inline:20px;border-radius:8px;background:hsl(var(--primary,174 63% 24%));color:hsl(var(--primary-foreground,0 0% 100%));font-family:system-ui, \"PingFang SC\", \"Microsoft YaHei\", sans-serif;font-size:.95rem;font-weight:550;line-height:1.5;text-decoration:none;transition:color .18s,opacity .18s}.ds-home-read:hover{color:hsl(var(--primary-foreground,0 0% 100%));opacity:.9}.ds-home-read:focus-visible{outline:2px solid hsl(var(--ring,174 63% 24%));outline-offset:3px}@media(max-width:840px){.ds-home-read{padding-inline:14px;font-size:.9rem}}@media(prefers-reduced-motion:reduce){.ds-home-read{transition-duration:0s}}"
+    },
+    {
+      "name": "描边按钮",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "分页和文章操作使用的现有 outline 变体；示例为默认尺寸。",
+      "html": "<button class=\"ds-outline\" type=\"button\">下一页</button>",
+      "css": ".ds-outline{display:inline-flex;align-items:center;justify-content:center;font-family:system-ui, \"PingFang SC\", \"Microsoft YaHei\", sans-serif;font-size:.875rem;line-height:1.25rem;font-weight:500;border-radius:calc(var(--radius,.5rem) - 2px);text-decoration:none;transition:color .15s cubic-bezier(.4,0,.2,1),background-color .15s cubic-bezier(.4,0,.2,1);height:2.5rem;padding:8px 16px;border:1px solid hsl(var(--input,155 12% 86%));background:hsl(var(--background,55 23% 98%));color:hsl(var(--foreground,183 28% 13%))}.ds-outline:hover{background:hsl(var(--accent,165 24% 93%));color:hsl(var(--accent-foreground,222.2 47.4% 11.2%))}.ds-outline:focus-visible{outline:2px solid hsl(var(--ring,174 63% 24%));outline-offset:3px}.ds-outline:disabled{pointer-events:none;opacity:.5}@media(prefers-reduced-motion:reduce){.ds-outline{transition-duration:0s}}.ds-outline:focus-visible{box-shadow:0 0 0 2px hsl(var(--background,55 23% 98%)),0 0 0 4px hsl(var(--ring,174 63% 24%))}"
+    },
+    {
+      "name": "页头图标按钮",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "主题切换使用的 ghost 变体，实际页头覆盖为 44px 见方。",
+      "html": "<button class=\"ds-ghost\" type=\"button\" aria-label=\"切换明暗主题\"><svg width=\"19.2\" height=\"19.2\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42\"/></svg></button>",
+      "css": ".ds-ghost{display:inline-flex;align-items:center;justify-content:center;font-family:system-ui, \"PingFang SC\", \"Microsoft YaHei\", sans-serif;font-size:.875rem;line-height:1.25rem;font-weight:500;border-radius:calc(var(--radius,.5rem) - 2px);text-decoration:none;transition:color .15s cubic-bezier(.4,0,.2,1),background-color .15s cubic-bezier(.4,0,.2,1);width:44px;height:44px;padding:0;border:0;background:transparent;color:hsl(var(--foreground,183 28% 13%))}.ds-ghost:hover{background:hsl(var(--accent,165 24% 93%));color:hsl(var(--accent-foreground,222.2 47.4% 11.2%))}.ds-ghost:focus-visible{outline:2px solid hsl(var(--ring,174 63% 24%));outline-offset:3px}.ds-ghost:disabled{pointer-events:none;opacity:.5}@media(prefers-reduced-motion:reduce){.ds-ghost{transition-duration:0s}}.ds-ghost:focus-visible{box-shadow:0 0 0 2px hsl(var(--background,55 23% 98%)),0 0 0 4px hsl(var(--ring,174 63% 24%))}"
+    },
+    {
+      "name": "文章搜索",
+      "kind": "input",
+      "refersTo": "search-input",
+      "description": "真实搜索字段的静态预览，保留搜索图标、占位文字与响应式宽度。",
+      "html": "<div class=\"ds-search\"><svg class=\"ds-search-icon\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" aria-hidden=\"true\"><circle cx=\"11\" cy=\"11\" r=\"8\"/><path d=\"m21 21-4.35-4.35\"/></svg><input class=\"ds-search-input\" type=\"search\" aria-label=\"搜索文章\" placeholder=\"搜索文章...\"></div>",
+      "css": ".ds-search{position:relative;width:100%;color:hsl(var(--muted-foreground,185 10% 36%))}.ds-search-icon{position:absolute;left:10px;top:10px}.ds-search-input{display:flex;height:40px;width:100%;border:1px solid hsl(var(--input,155 12% 86%));border-radius:calc(var(--radius,.5rem) - 2px);background:hsl(var(--background,55 23% 98%));padding:8px 12px 8px 36px;color:hsl(var(--foreground,183 28% 13%));font-family:system-ui, \"PingFang SC\", \"Microsoft YaHei\", sans-serif;font-size:.875rem;line-height:1.25rem}.ds-search-input::placeholder{color:hsl(var(--muted-foreground,185 10% 36%))}.ds-search-input:focus-visible{outline:2px solid hsl(var(--ring,174 63% 24%));outline-offset:3px}.ds-search-input:disabled{cursor:not-allowed;opacity:.5}@media(min-width:768px){.ds-search{width:300px}}.ds-search-input:focus-visible{box-shadow:0 0 0 2px hsl(var(--background,55 23% 98%)),0 0 0 4px hsl(var(--ring,174 63% 24%))}"
+    },
+    {
+      "name": "桌面主导航",
+      "kind": "nav",
+      "description": "首页 / 博客 / 项目 / 作品集 / Skill / 关于；实际移动端采用原生 details 菜单。",
+      "html": "<nav class=\"ds-nav\" aria-label=\"主导航\"><a href=\"/\" aria-current=\"page\">首页</a><a href=\"/posts\">博客</a><a href=\"/projects\">项目</a><a href=\"/portfolio\">作品集</a><a href=\"/skills\">Skill</a><a href=\"/about\">关于</a></nav>",
+      "css": ".ds-nav{display:flex;align-items:center;gap:24px;font-family:system-ui, \"PingFang SC\", \"Microsoft YaHei\", sans-serif;font-size:.875rem;line-height:1.25rem;font-weight:500}.ds-nav a{color:hsl(var(--muted-foreground,185 10% 36%));text-decoration:none;transition:color .15s cubic-bezier(.4,0,.2,1)}.ds-nav a:hover{color:hsl(var(--foreground,183 28% 13%))}.ds-nav a[aria-current]{color:hsl(var(--primary,174 63% 24%));font-weight:650;text-decoration:underline;text-underline-offset:8px;text-decoration-thickness:2px}.ds-nav a:focus-visible{outline:2px solid hsl(var(--ring,174 63% 24%));outline-offset:3px}@media(prefers-reduced-motion:reduce){.ds-nav a{transition-duration:0s}}"
+    },
+    {
+      "name": "未选中分类",
+      "kind": "chip",
+      "refersTo": "filter-chip",
+      "description": "文章分类的未选中链接；允许跟随列表自然换行。",
+      "html": "<a class=\"ds-chip\" href=\"/posts?category=ai\">AI 实践</a>",
+      "css": ".ds-chip{display:inline-flex;align-items:center;gap:8px;border:1px solid hsl(var(--border,155 12% 86%));border-radius:9999px;padding:8px 16px;font-family:system-ui, \"PingFang SC\", \"Microsoft YaHei\", sans-serif;font-size:.875rem;line-height:1.25rem;color:hsl(var(--muted-foreground,185 10% 36%));text-decoration:none;transition:color .15s cubic-bezier(.4,0,.2,1),background-color .15s cubic-bezier(.4,0,.2,1)}.ds-chip:hover{background:hsl(var(--accent,165 24% 93%));color:hsl(var(--foreground,183 28% 13%))}.ds-chip:focus-visible{outline:2px solid hsl(var(--ring,174 63% 24%));outline-offset:3px}@media(prefers-reduced-motion:reduce){.ds-chip{transition-duration:0s}}"
+    },
+    {
+      "name": "选中分类",
+      "kind": "chip",
+      "refersTo": "filter-chip-selected",
+      "description": "文章分类选中状态；实心前景与 aria-current 一起表达选择。",
+      "html": "<a class=\"ds-chip-selected\" href=\"/posts\" aria-current=\"page\">全部 <span>24</span></a>",
+      "css": ".ds-chip-selected{display:inline-flex;align-items:center;gap:8px;border:1px solid hsl(var(--primary,174 63% 24%));border-radius:9999px;padding:8px 16px;background:hsl(var(--primary,174 63% 24%));color:hsl(var(--primary-foreground,0 0% 100%));font-family:system-ui, \"PingFang SC\", \"Microsoft YaHei\", sans-serif;font-size:.875rem;line-height:1.25rem;font-weight:500;text-decoration:none}.ds-chip-selected span{font-size:.75rem;line-height:1rem;opacity:.75}.ds-chip-selected:focus-visible{outline:2px solid hsl(var(--ring,174 63% 24%));outline-offset:3px}"
+    },
+    {
+      "name": "项目卡片",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "项目页卡片保留细边框和轻阴影，悬停描边与阴影提升。",
+      "html": "<article class=\"ds-card\"><h3>yangzhenblog</h3><p>个人博客与创作记录。</p><a href=\"/projects\">查看主页 <svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7 17 17 7M7 7h10v10\"/></svg></a></article>",
+      "css": ".ds-card{border:1px solid hsl(var(--muted-foreground,185 10% 36%) / .2);border-radius:var(--radius,.5rem);background:hsl(var(--card,0 0% 100%));color:hsl(var(--foreground,183 28% 13%));padding:24px;font-family:system-ui, \"PingFang SC\", \"Microsoft YaHei\", sans-serif;box-shadow:0 1px 2px 0 rgb(0 0 0 / .05);transition:border-color .15s cubic-bezier(.4,0,.2,1)}.ds-card:hover{border-color:hsl(var(--primary,174 63% 24%) / .5);box-shadow:0 4px 6px -1px rgb(0 0 0 / .1),0 2px 4px -2px rgb(0 0 0 / .1)}.ds-card h3{margin:0 0 16px;font-size:1.25rem;font-weight:700;line-height:1.4}.ds-card p{margin:0 0 24px;color:hsl(var(--muted-foreground,185 10% 36%));font-size:.875rem;line-height:1.625}.ds-card a{display:inline-flex;align-items:center;gap:5px;color:hsl(var(--primary,174 63% 24%));font-size:.875rem;font-weight:500;text-decoration:none}.ds-card a:hover{text-decoration:underline}.ds-card a:focus-visible{outline:2px solid hsl(var(--ring,174 63% 24%));outline-offset:3px}@media(prefers-reduced-motion:reduce){.ds-card{transition-duration:0s}}"
+    },
+    {
+      "name": "首页文章条目",
+      "kind": "custom",
+      "description": "首页日期与文章标题条目，保留细线、等宽日期与长标题折行。",
+      "html": "<a class=\"ds-entry\" href=\"/posts\"><time datetime=\"2026-12-31\">12.31</time><span>用 AI 把想法做出来</span></a>",
+      "css": ".ds-entry{display:flex;gap:24px;line-height:1.65;padding-block:18px;border-top:1px solid hsl(var(--border,155 12% 86%));color:hsl(var(--foreground,183 28% 13%));font-family:system-ui, \"PingFang SC\", \"Microsoft YaHei\", sans-serif;font-size:1.08rem;font-weight:550;overflow-wrap:anywhere;text-decoration:none;transition:color .18s,opacity .18s}.ds-entry time{flex:none;font-size:.875rem;color:hsl(var(--muted-foreground,185 10% 36%));font-weight:400;font-variant-numeric:tabular-nums;line-height:2}.ds-entry:hover{color:hsl(var(--primary,174 63% 24%))}.ds-entry:focus-visible{outline:2px solid hsl(var(--ring,174 63% 24%));outline-offset:3px}@media(max-width:840px){.ds-entry{gap:15px;font-size:1rem;padding-block:14px}}@media(prefers-reduced-motion:reduce){.ds-entry{transition-duration:0s}}"
+    },
+    {
+      "name": "首页项目与 Skill 条目",
+      "kind": "custom",
+      "description": "首页平面内容条目，由标题、外链箭头和一句说明组成。",
+      "html": "<a class=\"ds-tool\" href=\"/projects\"><h3>AgentDock <svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7 17 17 7M7 7h10v10\"/></svg></h3><p>整理和迁移 AI 编程环境。</p></a>",
+      "css": ".ds-tool{display:block;padding-block:14px;border-top:1px solid hsl(var(--border,155 12% 86%));font-family:system-ui, \"PingFang SC\", \"Microsoft YaHei\", sans-serif;color:hsl(var(--foreground,183 28% 13%));text-decoration:none;transition:color .18s,opacity .18s}.ds-tool h3{display:flex;align-items:center;gap:7px;margin:0;font-size:1rem;font-weight:650;line-height:1.5}.ds-tool svg{color:hsl(var(--muted-foreground,185 10% 36%))}.ds-tool p{margin:6px 0 0;font-size:.94rem;color:hsl(var(--muted-foreground,185 10% 36%));line-height:1.7}.ds-tool:hover{color:hsl(var(--primary,174 63% 24%))}.ds-tool:focus-visible{outline:2px solid hsl(var(--ring,174 63% 24%));outline-offset:3px}@media(prefers-reduced-motion:reduce){.ds-tool{transition-duration:0s}}"
+    }
+  ],
+  "narrative": {
+    "northStar": "个人创作工作室",
+    "overview": "这是杨振博客公开前台的设计规范。暖白纸色、中文墨色与深青操作构成简洁、克制的创作空间，让文章、短片与实际项目承载个性。杨振在上海，以 AI 辅助开发和创作；现有头像与视频封面是可复用的身份和作品素材。\n\n本规范从已实现的代码提取，适用于使用 PublicLayout 的公开页面。后台保留现有设计。首页的具体叙事与构图以 .impeccable/surfaces/src-pages-index-astro.md 为准；本文件记录跨页面可延续的视觉语言。",
+    "keyCharacteristics": [
+      "暖白与墨色保持长文阅读的安静感，深青集中用于链接、选中与主要操作。",
+      "标题、留白和细线建立层次，首页列表与集合页卡片各司其职。",
+      "使用系统中文无衬线字体现实，保留明暗主题、键盘反馈与减少动态偏好。",
+      "文案简短直接，让布局说明内容关系。"
+    ],
+    "rules": [
+      {
+        "name": "The Semantic Theme Rule",
+        "body": "新的公开页面沿用 .site 内的语义颜色及 .dark .site 覆盖；主题切换时同时切换背景、正文与操作前景。",
+        "section": "colors"
+      },
+      {
+        "name": "The System Font Rule",
+        "body": "延续现有中文系统字体与内容层级，不将未加载的字体名称当成现成品牌资产。",
+        "section": "typography"
+      },
+      {
+        "name": "The Content Depth Rule",
+        "body": "用细线和间距完成章节组织；仅在现有卡片、媒体和浮层语境中沿用对应阴影。",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** 复用 .site 的语义颜色、系统中文字体和既有响应式规则。",
+      "**Do** 先用标题、留白与分隔线说明内容关系，再选择现有卡片模式。",
+      "**Do** 保留浅色和深色主题、可见焦点、长内容折行与减少动态偏好。",
+      "**Do** 使用杨振现有头像、文章封面和视频封面，并保持媒体原始比例。",
+      "**Do** 保持文案简短直接，让作品和文章本身提供细节。"
+    ],
+    "donts": [
+      "**Don't** 把公开前台的新视觉规则套用到后台。",
+      "**Don't** 引入未加载的字体、未实现的色阶或额外装饰性图片作为现有规范。",
+      "**Don't** 把首页两列构图、全站集合页卡片或局部反馈色强制扩展为每个页面的统一方案。",
+      "**Don't** 删除当前导航状态、键盘反馈或移动端内容换行来换取更整齐的静态画面。"
+    ]
+  }
+}

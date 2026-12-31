@@ -1,47 +1,8 @@
 ---
 import PublicLayout from "@/layouts/PublicLayout.astro";
 import { Card, CardTitle, CardContent, CardFooter } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
+import { projects } from "@/lib/projects";
 
-const projects: Array<{ title: string; org: string; description: string; url: string; icon: string; homepage?: string; npm?: string }> = [
-  {
-    title: "AgentDock",
-    org: "spsz831",
-    description: "AI 编程环境诊断与迁移工具，帮助整理、打包和恢复 MCP、Skill 等配置，支持 Claude Code、Codex 等工具。",
-    url: "https://github.com/spsz831/AgentDock",
-    homepage: "https://spsz831.github.io/AgentDock/",
-    npm: "https://www.npmjs.com/package/agentdock-cli",
-    icon: "⚓"
-  },
-  {
-    title: "yangzhenblog",
-    org: "spsz831",
-    description: "基于 Astro 5 + Cloudflare D1 + React 构建的现代化个人博客系统。",
-    url: "https://github.com/spsz831/yangzhenblog",
-    icon: "🚀"
-  },
-  {
-    title: "HTMLShare",
-    org: "spsz831",
-    description: "一个简单的 HTML 代码分享工具。",
-    url: "https://github.com/spsz831/HTMLShare",
-    icon: "🌐"
-  },
-  {
-    title: "cloudflare-r2-image-bed",
-    org: "spsz831",
-    description: "基于 Cloudflare R2 和 Workers 构建的轻量级图床。",
-    url: "https://github.com/spsz831/cloudflare-r2-image-bed",
-    icon: "☁️"
-  },
-  {
-    title: "PersonalProfile",
-    org: "spsz831",
-    description: "我的个人简介页面。",
-    url: "https://github.com/spsz831/PersonalProfile",
-    icon: "👤"
-  }
-];
 ---
 
 <PublicLayout title="项目">
@@ -61,15 +22,8 @@ const projects: Array<{ title: string; org: string; description: string; url: st
     <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
       {projects.map((project) => (
         <Card className="group relative h-full flex flex-col overflow-hidden border-muted-foreground/20 p-6 transition-colors hover:border-primary/50 hover:shadow-md">
-          <a
-            href={project.homepage || project.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={`打开 ${project.title} 项目主页`}
-            class="absolute inset-0 z-10 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
-          ><span class="sr-only">打开 {project.title} 项目主页</span></a>
           <div class="flex justify-between items-start mb-4">
-            <div class="space-y-1">
+            <div class="min-w-0 space-y-1 [overflow-wrap:anywhere]">
               <CardTitle className="text-xl font-bold">
                 {project.title}
               </CardTitle>
@@ -88,22 +42,12 @@ const projects: Array<{ title: string; org: string; description: string; url: st
             </p>
           </CardContent>
           
-          <CardFooter className="relative z-20 flex flex-wrap gap-3 p-0">
-            <Button variant="outline" size="sm" className="h-9 px-4 border border-input bg-background shadow-sm hover:bg-accent hover:text-accent-foreground rounded-md" asChild>
-              <a href={project.homepage || project.url} target="_blank" rel="noopener noreferrer">
-                查看主页
-              </a>
-            </Button>
-            <Button variant="outline" size="sm" className="h-9 px-4 border border-input bg-background shadow-sm hover:bg-accent hover:text-accent-foreground rounded-md" asChild>
-              <a href={project.url} target="_blank" rel="noopener noreferrer">
-                GitHub
-              </a>
-            </Button>
-            {project.npm && (
-              <Button variant="outline" size="sm" className="h-9 px-4 border border-input bg-background shadow-sm hover:bg-accent hover:text-accent-foreground rounded-md" asChild>
-                <a href={project.npm} target="_blank" rel="noopener noreferrer">npm</a>
-              </Button>
-            )}
+          <CardFooter className="flex flex-wrap gap-5 p-0 text-sm font-medium text-primary">
+            <a href={project.homepage || project.url} target="_blank" rel="noopener noreferrer" class="after:absolute after:inset-0 hover:underline" aria-label={`打开 ${project.title} ${project.homepage ? '主页' : 'GitHub'}`}>
+              {project.homepage ? '查看主页' : 'GitHub'} ↗
+            </a>
+            {project.homepage && project.homepage !== project.url && <a href={project.url} class="relative hover:underline" target="_blank" rel="noopener noreferrer">GitHub ↗</a>}
+            {project.npm && <a href={project.npm} class="relative hover:underline" target="_blank" rel="noopener noreferrer">npm ↗</a>}
           </CardFooter>
         </Card>
       ))}

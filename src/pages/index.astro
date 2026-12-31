@@ -1,56 +1,171 @@
 ---
-import PublicLayout from "@/layouts/PublicLayout.astro";
-import TypewriterEffect from "@/components/TypewriterEffect";
+import PublicLayout from '@/layouts/PublicLayout.astro';
+import { getDb } from '@/db';
+import { posts } from '@/db/schema';
+import { desc } from 'drizzle-orm';
+import { createPublicPostVisibilityFilter } from '@/lib/publishing';
+import { projects } from '@/lib/projects';
+import { skills } from '@/lib/skills';
+import { portfolioVideos } from '@/lib/portfolio-videos';
+import { ArrowRight, ArrowUpRight, Play } from 'lucide-react';
+
+async function getRecentPosts() {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  try {
+    const query = getDb(Astro.locals.runtime.env.DB)
+      .select({ title: posts.title, slug: posts.slug, date: posts.publishedAt })
+      .from(posts).where(createPublicPostVisibilityFilter())
+      .orderBy(desc(posts.publishedAt), desc(posts.id)).limit(5).all();
+    return await Promise.race([query, new Promise<null>(resolve => {
+      timer = setTimeout(() => resolve(null), 1500);
+    })]);
+  } catch {
+    return null;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+const recent = await getRecentPosts();
+if (!recent) Astro.response.headers.set('Cache-Control', 'no-store');
+const dateLabel = new Intl.DateTimeFormat('zh-CN', { timeZone: 'Asia/Shanghai', month: '2-digit', day: '2-digit' });
+const featured = projects.filter(p => ['AgentDock', 'yangzhenblog'].includes(p.title));
+const picks = [
+  { name: 'ai-daily-digest', title: 'AI 日报', detail: '把订阅源里的 AI 新闻整理成日报或周报' },
+  { name: 'ai-people-tracker', title: 'AI 人物追踪', detail: '收集人物资料，更新我的 AI 人物追踪表' },
+  { name: 'anti-boring', title: '精简文稿', detail: '找出文章里重复、拖慢节奏的句子' },
+];
+const contact = [
+  ['GitHub', 'https://github.com/spsz831'],
+  ['微信', '/images/1764923526016-杨振个人微信.jpg'],
+  ['公众号', '/images/1764684680875-四知先生公众号二维码.jpg'],
+  ['X', 'https://x.com/spsz0831'],
+  ['邮件', 'mailto:yangzhen0806@gmail.com'],
+  ['请我喝咖啡', '/reward'],
+];
 ---
-
 <PublicLayout title="首页">
-  
-  <section class="container max-w-4xl py-20 lg:py-32">
-    <div class="flex flex-col gap-6">
-      <h1 class="text-3xl font-bold leading-tight tracking-tight md:text-5xl lg:text-6xl mb-2 animate-in fade-in slide-in-from-bottom-4 duration-500">
-        <span class="block">你好，我是</span>
-        <span class="mt-3 block text-4xl text-cyan-600 dark:text-cyan-400 sm:text-5xl md:text-7xl">杨振 <span class="text-blue-600 dark:text-blue-400">| spsz0831</span></span>
-      </h1>
-      <div class="text-2xl md:text-4xl font-semibold text-foreground mb-4 min-h-[1.5em] break-words animate-in fade-in slide-in-from-bottom-6 duration-700 delay-200">
-        <TypewriterEffect client:load />
-      </div>
-      <div class="flex flex-wrap gap-x-3 gap-y-1 text-lg md:text-2xl font-medium text-muted-foreground mb-4 animate-in fade-in slide-in-from-bottom-7 duration-700 delay-300">
-        <span class="whitespace-nowrap">AI 玩家</span><span aria-hidden="true">|</span><span class="whitespace-nowrap">自媒体作者</span><span aria-hidden="true">|</span><span class="whitespace-nowrap">电影爱好者</span><span aria-hidden="true">|</span><span class="whitespace-nowrap">自驾达人 🎭</span>
-      </div>
-      <p class="text-lg text-muted-foreground max-w-[700px] animate-in fade-in slide-in-from-bottom-8 duration-700 delay-500">
-        在这里记录我的日常、想法，故事和观点，做一个简单、更好的自己💪
-      </p>
-      
-      <div class="flex flex-wrap gap-4 mt-4 animate-in fade-in slide-in-from-bottom-9 duration-700 delay-700">
-        <a href="/posts" class="inline-flex items-center justify-center rounded-md bg-primary text-primary-foreground text-sm font-medium transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 h-10 px-4 py-2">
-          我的博客
-        </a>
-        <a href="/about" class="inline-flex items-center justify-center rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 border border-input bg-background hover:bg-accent hover:text-accent-foreground h-10 px-4 py-2">
-          关于我
-        </a>
-        <a href="/reward" target="_blank" class="inline-flex items-center justify-center rounded-md text-sm font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 h-10 px-4 py-2">
-          ☕ Buy me a coffee
-        </a>
-      </div>
-
-      <div class="flex gap-4 mt-4 animate-in fade-in slide-in-from-bottom-10 [animation-duration:800ms] [animation-delay:900ms]">
-        <a href="https://github.com/spsz831" target="_blank" class="flex items-center justify-center w-12 h-12 rounded-xl border border-input bg-background shadow-sm hover:bg-accent hover:text-accent-foreground transition-colors group">
-          <img src="https://image-bed-worker.yangzhen0806.workers.dev/api/file/mio460ow-53of5g5q3p" alt="GitHub" width="24" height="24" class="w-6 h-6 transition-transform group-hover:scale-110" loading="lazy" />
-        </a>
-        <a href="https://yangzhenai.top/images/1764923526016-杨振个人微信.jpg" target="_blank" class="flex items-center justify-center w-12 h-12 rounded-xl border border-input bg-background shadow-sm hover:bg-accent hover:text-accent-foreground transition-colors group">
-          <img src="https://image-bed-worker.yangzhen0806.workers.dev/api/file/mio42yct-3h2p2x5n5j6k" alt="WeChat" width="24" height="24" class="w-6 h-6 transition-transform group-hover:scale-110" loading="lazy" />
-        </a>
-        <a href="https://yangzhenai.top/images/1764684680875-四知先生公众号二维码.jpg" target="_blank" class="flex items-center justify-center w-12 h-12 rounded-xl border border-input bg-background shadow-sm hover:bg-accent hover:text-accent-foreground transition-colors group">
-          <img src="https://image-bed-worker.yangzhen0806.workers.dev/api/file/mio41xub-z7158441a5a" alt="Official Account" width="24" height="24" class="w-6 h-6 transition-transform group-hover:scale-110" loading="lazy" />
-        </a>
-        <a href="https://x.com/spsz0831" target="_blank" class="flex items-center justify-center w-12 h-12 rounded-xl border border-input bg-background shadow-sm hover:bg-accent hover:text-accent-foreground transition-colors group">
-          <img src="https://image-bed-worker.yangzhen0806.workers.dev/api/file/mio41nl8-6a75e4s4qn" alt="Twitter" width="24" height="24" class="w-6 h-6 transition-transform group-hover:scale-110" loading="lazy" />
-        </a>
-        <a href="mailto:yangzhen0806@gmail.com" class="flex items-center justify-center w-12 h-12 rounded-xl border border-input bg-background shadow-sm hover:bg-accent hover:text-accent-foreground transition-colors group">
-          <img src="https://image-bed-worker.yangzhen0806.workers.dev/api/file/mio427ef-2pw4s4v303p" alt="Email" width="24" height="24" class="w-6 h-6 transition-transform group-hover:scale-110" loading="lazy" />
-        </a>
-      </div>
+  <div class="home container max-w-6xl">
+    <div class="spread intro">
+      <section>
+        <h1>你好，我是<span>杨振</span>。</h1>
+        <p class="interests"><span>AI 玩家 · 自媒体作者</span><span>电影爱好者 · 自驾达人 🎭</span></p>
+        <p class="bio">我在上海，喜欢用 AI 把想法做出来。平时试工具、写文章、拍短片，偶尔也给自己做些小产品。</p>
+        <div class="actions">
+          <a class="read" href="/posts">阅读博客 <ArrowRight size={17} /></a>
+          <a href="/portfolio">看作品集</a>
+          <a href="/about">关于我</a>
+        </div>
+      </section>
+      <section class="now">
+        <h2>最近在做</h2>
+        <ul>
+          <li><a href="/portfolio?category=video">用 AI 做短片</a>，从产品概念片到第一部漫剧。</li>
+          <li>用 <a href="/projects">AgentDock</a> 整理和迁移 AI 编程环境。</li>
+          <li>宝宝成长记录网站已上线，正在开发一款八字命理 App。</li>
+        </ul>
+      </section>
     </div>
-  </section>
-  
+    <div class="spread work">
+      <section>
+        <div class="heading"><h2>最新文章</h2><a href="/posts">全部文章 <ArrowRight size={15} /></a></div>
+        {recent?.length ? <ol>{recent.map(post => (
+          <li><a class="entry" href={'/posts/' + post.slug}>
+            <time datetime={post.date?.toISOString()}>{post.date && dateLabel.format(post.date).replace('/', '.')}</time>
+            <span>{post.title}</span>
+          </a></li>
+        ))}</ol> : <p class="py-5 text-muted-foreground">{recent ? '暂时没有公开文章。' : '最新文章暂时无法加载，请稍后再试。'}</p>}
+      </section>
+      <section>
+        <div class="heading"><h2>精选短片</h2><a href="/portfolio?category=video">全部视频 <ArrowRight size={15} /></a></div>
+        <ul class="films">{portfolioVideos.map(video => (
+          <li><a class="film" href={'/portfolio?category=video#' + video.id}>
+            <div class="still"><img loading="lazy" src={video.poster} width="160" height="90" alt="" /></div>
+            <div><h3>{video.title}</h3><p><Play size={12} fill="currentColor" />{video.duration} · {video.kind}</p></div>
+          </a></li>
+        ))}</ul>
+      </section>
+    </div>
+    <div class="spread tools">
+      <section>
+        <div class="heading"><h2>代表项目</h2><a href="/projects">全部项目 <ArrowRight size={15} /></a></div>
+        {featured.map(project => (
+          <a class="tool" href={project.homepage || project.url} target="_blank" rel="noopener noreferrer">
+            <h3>{project.title} <ArrowUpRight size={16} /></h3><p>{project.description}</p>
+          </a>
+        ))}
+      </section>
+      <section>
+        <div class="heading"><h2>原创 Skill</h2><a href="/skills?source=mine">全部原创 <ArrowRight size={15} /></a></div>
+        {picks.map(pick => {
+          const skill = skills.find(item => item.name === pick.name && item.source === 'mine');
+          return skill && <a class="tool" href={skill.url} target="_blank" rel="noopener noreferrer">
+            <h3>{pick.title} <ArrowUpRight size={16} /></h3><p>{pick.detail}</p>
+          </a>;
+        })}
+      </section>
+    </div>
+    <nav aria-label="联系与支持" class="contact">
+      {contact.map(([label, url]) => <a href={url} target="_blank" rel="noopener noreferrer">{label}</a>)}
+    </nav>
+  </div>
 </PublicLayout>
+
+<style>
+  .home { --line: 1px solid hsl(var(--border)); --ink: hsl(var(--primary)); --quiet: hsl(var(--muted-foreground)); }
+  .spread { display: grid; grid-template-columns: minmax(0, 1.28fr) minmax(0, 1fr); gap: clamp(36px, 7vw, 104px); padding-block: 44px; border-bottom: var(--line); }
+  .intro { align-items: center; padding-block: 28px 56px; }
+  h1 { font-size: clamp(2.2rem, 4.1vw, 3.5rem); font-weight: 750; letter-spacing: -.03em; }
+  h1 span, .now a, .heading a, a:hover { color: var(--ink); }
+  h2 { font-size: 1.5rem; font-weight: 700; letter-spacing: -.02em; }
+  .interests { display: flex; flex-wrap: wrap; margin-top: 12px; font-size: .96rem; color: var(--quiet); }
+  .interests span + span::before { content: '·'; margin-inline: .4em; }
+  .bio { max-width: 28em; margin: 20px 0 26px; font-size: 1.125rem; line-height: 1.8; text-wrap: pretty; }
+  .actions, .actions a, h3, .heading, .heading a, .film p, .contact { display: flex; align-items: center; gap: 7px; }
+  .actions { gap: clamp(16px, 3vw, 32px); font-weight: 550; font-size: .95rem; }
+  .actions a, .contact a { min-height: 44px; }
+  .read { padding-inline: 20px; background: var(--ink); color: hsl(var(--primary-foreground)); border-radius: 8px; }
+  .read:hover { color: hsl(var(--primary-foreground)); opacity: .9; }
+  a { transition: color .18s, opacity .18s; }
+  .now { border-left: var(--line); padding-left: 36px; }
+  .now h2 { font-size: 1.125rem; }
+  .now li { line-height: 1.8; margin-top: 13px; text-wrap: pretty; }
+  .now a, .actions a:not(.read):hover, .contact a:hover { text-decoration: underline; text-underline-offset: 5px; text-decoration-color: hsl(var(--primary) / .5); }
+  .heading { justify-content: space-between; margin-bottom: 10px; }
+  .heading a { font-size: .9rem; min-height: 42px; }
+  .heading a :global(svg) { transition: transform .18s; }
+  .heading a:hover :global(svg) { transform: translateX(3px); }
+  .entry { display: flex; gap: 24px; line-height: 1.65; padding-block: 18px; font-size: 1.08rem; font-weight: 550; overflow-wrap: anywhere; }
+  ol li + li, .tool + .tool { border-top: var(--line); }
+  time { font-size: .875rem; color: var(--quiet); font-weight: 400; font-variant-numeric: tabular-nums; line-height: 2; flex: none; }
+  .films { display: grid; gap: 16px; padding-top: 8px; }
+  .film { display: grid; grid-template-columns: 33% 1fr; gap: 18px; align-items: center; }
+  .still { overflow: hidden; border-radius: 8px; border: var(--line); aspect-ratio: 16/9; background: hsl(var(--muted)); }
+  .still img { width: 100%; height: 100%; object-fit: cover; transition: transform .25s; }
+  .film:hover img { transform: scale(1.05); }
+  h3 { font-weight: 650; line-height: 1.5; }
+  .film p, .tool p { margin-top: 6px; font-size: .94rem; color: var(--quiet); line-height: 1.7; }
+  .film p { font-size: .82rem; }
+  .tool { display: block; padding-block: 14px; }
+  .tool h3 :global(svg) { color: var(--quiet); }
+  .contact { flex-wrap: wrap; gap: 0 24px; padding-top: 24px; color: var(--quiet); font-size: .9rem; }
+  .contact a { display: inline-flex; align-items: center; }
+  @media (max-width: 840px) {
+    .spread { grid-template-columns: minmax(0, 1fr); gap: 32px; padding-block: 30px; }
+    .intro { padding-top: 12px; }
+    .now { padding-left: 0; border: none; }
+    .now li { margin-top: 8px; }
+    .film { grid-template-columns: min(33%, 160px) 1fr; gap: 14px; }
+    h2 { font-size: 1.3rem; }
+    .entry { gap: 15px; font-size: 1rem; padding-block: 14px; }
+    .bio { font-size: 1.04rem; margin-block: 16px 20px; }
+    .read { padding-inline: 14px; }
+    .actions { font-size: .9rem; }
+    .interests { font-size: .875rem; }
+    .contact { gap: 0 16px; }
+  }
+  @media (max-width: 370px) {
+    .interests { flex-direction: column; }
+    .interests span + span::before { content: none; }
+    .actions { gap: 14px; }
+  }
+</style>

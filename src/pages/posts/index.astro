@@ -1,7 +1,7 @@
 ---
 import PublicLayout from "@/layouts/PublicLayout.astro";
 import { getDb } from "@/db";
-import { categories, posts, postsToCategories } from "@/db/schema";
+import { posts } from "@/db/schema";
 import { desc, and, like, or, sql } from "drizzle-orm";
 import { getPublicCategoryMap, getPublicTags } from "@/lib/public-posts";
 import { format } from "date-fns";
@@ -10,9 +10,8 @@ import { Badge } from "@/components/ui/badge";
 import { CalendarIcon, Search } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { tags, postsToTags } from "@/db/schema";
 import { createPublicPostVisibilityFilter } from "@/lib/publishing";
-import { getSuggestedPostCategorySlug, postCategories, type PostCategorySlug } from "@/lib/post-categories";
+import { postCategories } from "@/lib/post-categories";
 
 const db = getDb(Astro.locals.runtime.env.DB);
 const q = Astro.url.searchParams.get("q") || "";
@@ -58,7 +57,7 @@ const buildPostsUrl = (page: number, category?: string) => {
 };
 ---
 
-<PublicLayout title="博客" description="浏览 AI、生活、理财、学习与八字等主题文章。">
+<PublicLayout title={[activeCategory?.name, "博客", currentPage > 1 && `第 ${currentPage} 页`].filter(Boolean).join(" · ")} canonicalPath={buildPostsUrl(currentPage, activeCategory?.slug)} noIndex={!!q || !total} description="杨振的 AI 工具实测、创作笔记和生活记录。">
   <section class="container max-w-6xl py-6 lg:py-10">
     <div class="flex flex-col items-start gap-4 md:flex-row md:justify-between md:gap-8">
       <div class="flex-1 space-y-4">
@@ -70,7 +69,7 @@ const buildPostsUrl = (page: number, category?: string) => {
         </p>
       </div>
       <form action="/posts" method="GET" class="flex w-full items-center gap-2 md:w-auto">
-        <div class="relative">
+        <div class="relative w-full">
           <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
           <Input
             type="search"
@@ -95,7 +94,7 @@ const buildPostsUrl = (page: number, category?: string) => {
       >
         全部 <span class="text-xs opacity-75">{visibleIds.length}</span>
       </a>
-      {categoryCounts.map((category) => (
+      {categoryCounts.filter(category => category.count > 0 || category.slug === activeCategory?.slug).map((category) => (
         <a
           href={buildPostsUrl(1, category.slug)}
           aria-current={activeCategory?.slug === category.slug ? "page" : undefined}
@@ -106,6 +105,7 @@ const buildPostsUrl = (page: number, category?: string) => {
           {category.name} <span class="text-xs opacity-75">{category.count}</span>
         </a>
       ))}
+      {(q || activeCategory) && <a class="self-center p-2 text-sm text-primary hover:underline" href="/posts">清空筛选</a>}
     </nav>
 
     <div class="mb-5 flex items-center justify-between text-sm text-muted-foreground">

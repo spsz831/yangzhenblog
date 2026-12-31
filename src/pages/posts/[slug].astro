@@ -8,8 +8,6 @@ import { PostActions } from "@/components/PostActions";
 import { createPublicPostVisibilityFilter } from "@/lib/publishing";
 import { getPostCategory, getPublicTags, getRelatedPosts } from "@/lib/public-posts";
 
-// export const prerender = true;
-
 const { slug } = Astro.params;
 if (!slug) return Astro.redirect("/404");
 
@@ -44,6 +42,8 @@ const schema = {
 ---
 
 <PublicLayout
+  article
+  canonicalPath={`/posts/${post.slug}`}
   title={post.metaTitle || post.title}
   description={post.metaDescription || post.excerpt || undefined}
   image={post.coverImage || undefined}

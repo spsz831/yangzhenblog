@@ -1,0 +1,34 @@
+.site {
+  --background: 55 23% 98%;
+  --foreground: 183 28% 13%;
+  --card-foreground: var(--foreground);
+  --muted-foreground: 185 10% 36%;
+  --primary: 174 63% 24%;
+  --primary-foreground: 0 0% 100%;
+  --ring: var(--primary);
+  --accent: 165 24% 93%;
+  --muted: 150 12% 95%;
+  --secondary: var(--muted);
+  --border: 155 12% 86%;
+  --input: var(--border);
+  font-family: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+.dark .site {
+  --background: 185 24% 8%;
+  --foreground: 150 15% 93%;
+  --card: 186 20% 11%;
+  --popover: var(--card);
+  --muted-foreground: 169 10% 70%;
+  --primary: 168 48% 69%;
+  --primary-foreground: 180 40% 10%;
+  --accent: 175 24% 18%;
+  --muted: 175 16% 15%;
+  --border: 176 13% 23%;
+}
+.site :focus-visible { outline: 2px solid hsl(var(--ring)); outline-offset: 3px; }
+.site header [aria-current] { color: hsl(var(--primary)); font-weight: 650; }
+.site main h1 { text-wrap: pretty; line-height: 1.28; overflow-wrap: anywhere; }
+.site .post-content { --tw-prose-body: hsl(var(--foreground)); --tw-prose-links: hsl(var(--primary)); }
+@media (prefers-reduced-motion: reduce) {
+  .site *, .site *::before, .site *::after { transition-duration: 0s !important; animation-duration: 0s !important; }
+}

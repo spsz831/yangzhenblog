@@ -9,7 +9,6 @@ import { desc } from "drizzle-orm";
 const categories = [
   { slug: "all", name: "全部" },
   { slug: "video", name: "视频" },
-  { slug: "image", name: "图片" },
   { slug: "article", name: "文章" },
   { slug: "project", name: "项目" },
 ] as const;
@@ -71,7 +70,7 @@ const videos = portfolioVideos;
     <header class="max-w-2xl">
       <h1 class="text-4xl font-semibold tracking-tight sm:text-5xl">作品集</h1>
       <p class="mt-4 text-base leading-7 text-muted-foreground sm:text-lg">
-        视频、图片、文章和项目，记录我借助 AI 把想法做出来的过程。
+        视频、文章和项目，记录我借助 AI 把想法做出来的过程。
       </p>
     </header>
 
@@ -123,7 +122,7 @@ const videos = portfolioVideos;
 
       <div class="grid gap-6 md:grid-cols-2">
         {videos.map((video) => (
-          <article class="overflow-hidden rounded-2xl border border-border bg-card shadow-sm">
+          <article id={video.id} class="scroll-mt-24 overflow-hidden rounded-2xl border border-border bg-card shadow-sm target:border-primary">
             <div class="flex h-64 items-center justify-center bg-black sm:h-80">
               <video
                 class="h-full max-h-full max-w-full object-contain"
@@ -168,11 +167,6 @@ const videos = portfolioVideos;
         ))}
       </div>
     </section>
-    </section>}
-
-    {show("image") && <section class="mt-16 border-t border-border pt-10" aria-labelledby="images-title">
-      <h2 id="images-title" class="text-2xl font-semibold tracking-tight">图片作品</h2>
-      <p class="mt-4 text-base leading-7 text-muted-foreground">图片作品正在整理中。</p>
     </section>}
 
     {show("article") && <section class="mt-16 border-t border-border pt-10" aria-labelledby="articles-title">

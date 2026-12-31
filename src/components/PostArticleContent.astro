@@ -1,5 +1,5 @@
 ---
-import { marked } from "marked";
+import { renderArticle } from "@/lib/article-content";
 import { format } from "date-fns";
 import { Badge } from "@/components/ui/badge";
 interface Props {
@@ -7,29 +7,7 @@ interface Props {
   postTags: { name: string }[];
 }
 const { post, postTags } = Astro.props;
-const toc: { id: string; title: string; level: number }[] = [];
-const slugOccurrences = new Map<string, number>();
-const parsedContent = marked.parse(post.content, { async: false });
-const content = parsedContent.replace(/<h([23])>([\s\S]*?)<\/h\1>/g, (_match: string, level: string, headingHtml: string) => {
-  const title = headingHtml
-    .replace(/<[^>]*>/g, "")
-    .replace(/&amp;/g, "&")
-    .replace(/&lt;/g, "<")
-    .replace(/&gt;/g, ">")
-    .replace(/&quot;/g, '"')
-    .replace(/&#39;/g, "'")
-    .trim();
-  const baseId = title
-    .toLocaleLowerCase()
-    .replace(/[^\w\u4e00-\u9fff]+/g, "-")
-    .replace(/^-+|-+$/g, "") || `section-${toc.length + 1}`;
-  const occurrence = slugOccurrences.get(baseId) ?? 0;
-  slugOccurrences.set(baseId, occurrence + 1);
-  const id = occurrence === 0 ? baseId : `${baseId}-${occurrence + 1}`;
-
-  toc.push({ id, title, level: Number(level) });
-  return `<h${level} id="${id}" style="scroll-margin-top: 6rem">${headingHtml}</h${level}>`;
-});
+const { content, toc } = renderArticle(post.content, post.title);
 const readingText = post.content
   .replace(/```[\s\S]*?```/g, "")
   .replace(/!\[[^\]]*\]\([^)]*\)/g, "")
@@ -61,7 +39,7 @@ const estimatedReadingMinutes = Math.max(1, Math.ceil(readingText.length / 400))
         </h1>
         {post.coverImage && (
           <img
-            src={post.coverImage}
+            src={post.coverImage} fetchpriority="high"
             alt={post.title}
             class="mt-4 w-full rounded-2xl border object-cover shadow-sm"
           />
@@ -85,7 +63,48 @@ const estimatedReadingMinutes = Math.max(1, Math.ceil(readingText.length / 400))
     )}
     <div class="post-content prose prose-stone dark:prose-invert max-w-none py-10" set:html={content} />
     
+  <dialog data-viewer aria-label="查看大图" class="fixed m-auto max-h-[100dvh] max-w-full bg-transparent p-0 backdrop:bg-black/90">
+    <button aria-label="关闭大图" type="button" class="fixed right-4 top-4 z-10 h-11 w-11 rounded-full bg-black/80 text-2xl text-white">×</button>
+  </dialog>
+  <script>
+    const viewer = document.querySelector<HTMLDialogElement>('dialog[data-viewer]');
+    if (viewer) {
+      const full = new Image();
+      full.className = 'max-h-[92dvh] max-w-[96vw] object-contain';
+      let opener: HTMLImageElement | undefined;
+      viewer.addEventListener('click', () => viewer.close());
+      viewer.addEventListener('close', () => {
+        full.remove();
+        full.removeAttribute('src');
+        opener?.focus({ preventScroll: true });
+      });
+      document.querySelectorAll<HTMLImageElement>('.post-content img').forEach(image => {
+        if (image.closest('a, button, pre, code, video, [role="button"]')) return;
+        image.dataset.zoom = '';
+        image.tabIndex = 0;
+        image.setAttribute('role', 'button');
+        image.setAttribute('aria-label', '放大图片 ' + image.alt);
+        const open = () => {
+          opener = image;
+          full.src = image.src || image.currentSrc;
+          full.alt = image.alt;
+          viewer.appendChild(full);
+          viewer.showModal();
+        };
+        image.addEventListener('click', open);
+        image.addEventListener('keydown', event => {
+          if (event.key !== 'Enter' && event.key !== ' ') return;
+          event.preventDefault();
+          open();
+        });
+      });
+    }
+  </script>
   <style>
+    .post-content :global(img) { max-width: 100%; height: auto; }
+    .post-content :global([data-zoom]) { cursor: zoom-in; }
+    .post-content :global(:is(h2,h3)) { scroll-margin-top: 6rem; }
+    :global(html:has(dialog[data-viewer][open])) { overflow: hidden; }
     @media (max-width: 639px) {
       .post-content {
         min-width: 0;
@@ -98,7 +117,6 @@ const estimatedReadingMinutes = Math.max(1, Math.ceil(readingText.length / 400))
         overflow-x: auto;
       }
 
-      .post-content :global(img),
       .post-content :global(video),
       .post-content :global(iframe) {
         max-width: 100%;
