@@ -1,140 +1,167 @@
 ---
 import PublicLayout from "@/layouts/PublicLayout.astro";
-
 import { caseForSkill, caseUrl } from "@/lib/work-cases";
-import { skillCategories, skills, type SkillCategorySlug, type SkillSource } from "@/lib/skills";
+import { skillCategories, skillKinds, skills, type SkillCategorySlug, type SkillKind, type SkillSource } from "@/lib/skills";
 
-const query = (Astro.url.searchParams.get("q") ?? "").trim().slice(0, 120);
+const params = Astro.url.searchParams;
+const query = (params.get("q") ?? "").trim().slice(0, 120);
 const words = query.toLocaleLowerCase().split(/\s+/).filter(Boolean);
-const searchedSkills = skills.filter(skill => words.every(word => [skill.name, skill.description, skill.author, skill.toolType, skillCategories.find(c => c.slug === skill.category)?.name].join(" ").toLocaleLowerCase().includes(word)));
-const requestedCategory = new URL(Astro.request.url).searchParams.get("category") ?? "all";
-const requestedSource = new URL(Astro.request.url).searchParams.get("source") ?? "all";
-const activeCategory: SkillCategorySlug | "all" =
-  skillCategories.some((category) => category.slug === requestedCategory)
-    ? requestedCategory as SkillCategorySlug
-    : "all";
-const activeSource: SkillSource | "all" = requestedSource === "mine" || requestedSource === "others"
-  ? requestedSource
-  : "all";
-
-const buildSkillsUrl = (category: SkillCategorySlug | "all", source: SkillSource | "all") => {
-  const params = new URLSearchParams();
-  if (query) params.set("q", query);
-  if (category !== "all") params.set("category", category);
-  if (source !== "all") params.set("source", source);
-  const search = params.toString();
-  return search ? `/skills?${search}` : "/skills";
-};
-
-const categorySkills = searchedSkills.filter((skill) => activeSource === "all" || skill.source === activeSource);
-const categoryCounts = skillCategories.map((category) => ({
-  ...category,
-  count: categorySkills.filter((skill) => skill.category === category.slug).length,
-}));
-const sourceFilteredSkills = searchedSkills.filter((skill) => activeCategory === "all" || skill.category === activeCategory);
-const sourceCounts = {
-  all: sourceFilteredSkills.length,
-  mine: sourceFilteredSkills.filter((skill) => skill.source === "mine").length,
-  others: sourceFilteredSkills.filter((skill) => skill.source === "others").length,
-};
-const visibleSkills = sourceFilteredSkills.filter((skill) => activeSource === "all" || skill.source === activeSource);
+const activeCategory: SkillCategorySlug | "all" = skillCategories.find(c => c.slug === params.get("category"))?.slug ?? "all";
+const activeSource: SkillSource | "all" = params.get("source") === "mine" ? "mine" : params.get("source") === "others" ? "others" : "all";
+const activeKind: SkillKind | "all" = skillKinds.find(k => k.slug === params.get("type"))?.slug ?? "all";
+const availableSubcategories = new Set(skills.filter(s => activeCategory === "all" || s.category === activeCategory).map(s => s.subcategory));
+const requestedSubcategory = params.get("use") ?? "all";
+const activeSubcategory = availableSubcategories.has(requestedSubcategory) ? requestedSubcategory : "all";
+const searched = skills.filter(s => words.every(word => [s.name, s.author, s.description, s.subcategory, s.toolType,
+  skillCategories.find(c => c.slug === s.category)?.name, ...s.kinds.map(k => skillKinds.find(t => t.slug === k)?.name)]
+  .join(" ").toLocaleLowerCase().includes(word)));
+const matchesCategory = (s: typeof skills[number]) => activeCategory === "all" || s.category === activeCategory;
+const matchesSource = (s: typeof skills[number]) => activeSource === "all" || s.source === activeSource;
+const matchesKind = (s: typeof skills[number]) => activeKind === "all" || s.kinds.includes(activeKind);
+const matchesUse = (s: typeof skills[number]) => activeSubcategory === "all" || s.subcategory === activeSubcategory;
+const categoryBase = searched.filter(s => matchesSource(s) && matchesKind(s));
+const categoryCounts = skillCategories.map(c => ({ ...c, count: categoryBase.filter(s => s.category === c.slug).length }))
+  .filter(c => c.count > 0 || c.slug === activeCategory);
+const sourceBase = searched.filter(s => matchesCategory(s) && matchesKind(s) && matchesUse(s));
+const sourceOptions = [
+  { slug: "all", name: "全部来源", count: sourceBase.length },
+  { slug: "mine", name: "我创建的", count: sourceBase.filter(s => s.source === "mine").length },
+  { slug: "others", name: "他人精选", count: sourceBase.filter(s => s.source === "others").length },
+] as const;
+const typeBase = searched.filter(s => matchesCategory(s) && matchesSource(s) && matchesUse(s));
+const kindCounts = skillKinds.map(k => ({ ...k, count: typeBase.filter(s => s.kinds.includes(k.slug)).length }));
+const useBase = searched.filter(s => matchesCategory(s) && matchesSource(s) && matchesKind(s));
+const subcategoryCounts = [...availableSubcategories].map(name => ({ name, count: useBase.filter(s => s.subcategory === name).length }))
+  .filter(s => s.count > 0 || s.name === activeSubcategory).sort((a,b) => a.name.localeCompare(b.name, "zh-CN"));
+const filtered = searched.filter(s => matchesCategory(s) && matchesSource(s) && matchesKind(s) && matchesUse(s));
+const pageSize = 24;
+const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize));
+const requestedPage = Number(params.get("page") ?? 1);
+const currentPage = Number.isSafeInteger(requestedPage) ? Math.min(Math.max(requestedPage, 1), totalPages) : 1;
+const pageSkills = filtered.slice((currentPage - 1) * pageSize, currentPage * pageSize);
+const filteredState = !!query || activeCategory !== "all" || activeSource !== "all" || activeKind !== "all" || activeSubcategory !== "all";
+function buildUrl(changes: Partial<{ category: string; source: string; type: string; use: string; page: number }> = {}, anchor = "") {
+  const values = { category: activeCategory, source: activeSource, type: activeKind, use: activeSubcategory, page: 1, ...changes };
+  const next = new URLSearchParams();
+  if (query) next.set("q", query);
+  for (const key of ["category", "source", "type", "use"] as const) if (values[key] !== "all") next.set(key, values[key]);
+  if (values.page > 1) next.set("page", String(values.page));
+  return "/skills" + (next.size ? "?" + next : "") + anchor;
+}
+const pagination = [...new Set([1, currentPage - 1, currentPage, currentPage + 1, totalPages])].filter(p => p > 0 && p <= totalPages).sort((a,b) => a-b);
+const activeCategoryName = skillCategories.find(c => c.slug === activeCategory)?.name;
+const pillClass = (active: boolean) => active
+  ? "filter-link border-primary bg-primary text-primary-foreground"
+  : "filter-link border-border text-muted-foreground hover:bg-accent hover:text-foreground";
 ---
 
-<PublicLayout title="Skill 工具箱" noIndex={!!query} description="杨振创建、常用和精选的 Skill、MCP 与 AI 工具，涵盖 AI 编程、图像设计、视频、写作等用途。">
+<PublicLayout title={[activeCategoryName, "Skill 工具箱", currentPage > 1 && "第 " + currentPage + " 页"].filter(Boolean).join(" · ")}
+  canonicalPath={buildUrl({ page: currentPage })} noIndex={!!query || activeSource !== "all" || activeKind !== "all" || activeSubcategory !== "all" || !filtered.length}
+  description="杨振创建与收藏的 Skill、MCP、GitHub 项目和创作工具，按视频、图像、音频、写作、编程等用途分类浏览。">
   <section class="container max-w-5xl py-10 lg:py-16">
-    <div class="max-w-2xl">
-      <h1 class="text-3xl font-semibold tracking-tight sm:text-5xl">好用的 Skill，值得留下</h1>
-      <p class="mt-4 text-base leading-7 text-muted-foreground sm:text-lg">
-        收集我创建和常用的 Skill、MCP 与 AI 工具，按用途浏览。
-      </p>
+    <div class="max-w-3xl">
+      <h1 class="text-balance text-3xl font-semibold leading-tight tracking-tight sm:text-5xl">好用的 Skill 和工具，值得留下</h1>
+      <p class="mt-4 text-base leading-7 text-muted-foreground sm:text-lg">我的原创 Skill 与工具收藏，按用途查找，也可筛选类型与来源。</p>
     </div>
 
-    <form action="/skills" method="GET" role="search" class="mt-7 flex max-w-xl gap-2">
-      <label class="sr-only" for="skill-search">搜索 Skill 名称、作者或用途</label>
-      <input id="skill-search" name="q" type="search" maxlength="120" value={query} placeholder="搜索名称、作者或用途" class="min-h-11 min-w-0 flex-1 rounded-lg border border-input bg-background px-3 text-base" />
-      {activeCategory !== "all" && <input name="category" type="hidden" value={activeCategory} />}
-      {activeSource !== "all" && <input name="source" type="hidden" value={activeSource} />}
-      <button class="rounded-lg bg-primary px-4 text-sm font-medium text-primary-foreground">搜索</button>
+    <form action="/skills" method="GET" role="search" class="mt-8">
+      <label class="sr-only" for="skill-search">搜索名称、作者或用途</label>
+      <div class="flex max-w-2xl gap-2">
+        <input id="skill-search" name="q" type="search" maxlength="120" value={query} placeholder="搜索名称、作者或用途" class="filter-input min-w-0 flex-1" />
+        <button type="submit" class="min-h-11 shrink-0 rounded-lg bg-primary px-5 text-sm font-medium text-primary-foreground">搜索</button>
+      </div>
+      <div class="mt-5 grid grid-cols-2 gap-3 sm:flex sm:flex-wrap sm:items-end">
+        <label class="filter-field mobile-category"><span>分类</span>
+          <select name="category" class="filter-input" aria-label="分类">
+            <option value="all" selected={activeCategory === "all"}>全部分类（{categoryBase.length}）</option>
+            {categoryCounts.map(c => <option value={c.slug} selected={activeCategory === c.slug}>{c.name}（{c.count}）</option>)}
+          </select>
+        </label>
+        <label class="filter-field"><span>类型</span>
+          <select name="type" class="filter-input" aria-label="类型">
+            <option value="all" selected={activeKind === "all"}>全部类型（{typeBase.length}）</option>
+            {kindCounts.filter(k => k.count || k.slug === activeKind).map(k => <option value={k.slug} selected={activeKind === k.slug}>{k.name}（{k.count}）</option>)}
+          </select>
+        </label>
+        {activeCategory !== "all" && <label class="filter-field"><span>细分用途</span>
+          <select name="use" class="filter-input" aria-label="细分用途">
+            <option value="all" selected={activeSubcategory === "all"}>全部用途（{useBase.length}）</option>
+            {subcategoryCounts.map(s => <option value={s.name} selected={activeSubcategory === s.name}>{s.name}（{s.count}）</option>)}
+          </select>
+        </label>}
+        <label class="filter-field"><span>来源</span>
+          <select name="source" class="filter-input" aria-label="来源">
+            {sourceOptions.map(s => <option value={s.slug} selected={activeSource === s.slug}>{s.name}（{s.count}）</option>)}
+          </select>
+        </label>
+        <button type="submit" class="min-h-11 self-end rounded-lg border border-input px-4 text-sm font-medium hover:bg-accent">应用筛选</button>
+        {filteredState && <a href="/skills" class="inline-flex min-h-11 items-center px-2 text-sm text-primary hover:underline">清空筛选</a>}
+      </div>
     </form>
-    {(query || activeCategory !== "all" || activeSource !== "all") && <div class="mt-3 flex flex-wrap items-center gap-4 text-sm text-muted-foreground">{query && <span>搜索“{query}”</span>}<a href="/skills" class="py-2 text-primary hover:underline">清空筛选</a></div>}
-    <section class="mt-9" aria-labelledby="skill-categories-title">
-      <h2 id="skill-categories-title" class="mb-3 text-sm font-medium text-muted-foreground">分类</h2>
-      <nav aria-label="Skill 分类" class="flex flex-wrap gap-2">
-        <a
-          href={buildSkillsUrl("all", activeSource)}
-          aria-current={activeCategory === "all" ? "page" : undefined}
-          class={activeCategory === "all"
-            ? "rounded-full border border-primary bg-primary px-3 py-2 text-sm font-medium text-primary-foreground"
-            : "rounded-full border border-border px-3 py-2 text-sm text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"}
-        >全部 <span class="ml-1 text-xs opacity-75">{categorySkills.length}</span></a>
-        {categoryCounts.filter(category => category.count > 0 || category.slug === activeCategory).map((category) => (
-          <a
-            href={buildSkillsUrl(category.slug, activeSource)}
-            aria-current={activeCategory === category.slug ? "page" : undefined}
-            class={activeCategory === category.slug
-              ? "rounded-full border border-primary bg-primary px-3 py-2 text-sm font-medium text-primary-foreground"
-              : "rounded-full border border-border px-3 py-2 text-sm text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"}
-          >{category.name} <span class="ml-1 text-xs opacity-75">{category.count}</span></a>
-        ))}
-      </nav>
-    </section>
 
-    <section class="mt-6" aria-labelledby="skill-sources-title">
-      <h2 id="skill-sources-title" class="mb-3 text-sm font-medium text-muted-foreground">来源</h2>
-      <nav aria-label="Skill 来源" class="flex flex-wrap gap-2">
-        {([
-          { slug: "all", name: "全部来源", count: sourceCounts.all },
-          { slug: "mine", name: "我创建的", count: sourceCounts.mine },
-          { slug: "others", name: "他人精选", count: sourceCounts.others },
-        ] as const).filter(source => source.count > 0 || source.slug === activeSource || source.slug === "all").map((source) => (
-          <a
-            href={buildSkillsUrl(activeCategory, source.slug)}
-            aria-current={activeSource === source.slug ? "page" : undefined}
-            class={activeSource === source.slug
-              ? "rounded-full bg-secondary px-3 py-1.5 text-sm font-medium text-secondary-foreground"
-              : "rounded-full px-3 py-1.5 text-sm text-muted-foreground transition-colors hover:bg-muted"}
-          >{source.name} <span class="ml-1 text-xs opacity-75">{source.count}</span></a>
-        ))}
-      </nav>
-    </section>
+    <nav aria-label="工具用途分类" class="mt-7 hidden flex-wrap gap-2 sm:flex">
+      <a href={buildUrl({ category: "all", use: "all" })} class={pillClass(activeCategory === "all")} aria-current={activeCategory === "all" ? "page" : undefined}>全部 <span class="text-xs opacity-75">{categoryBase.length}</span></a>
+      {categoryCounts.map(c => <a href={buildUrl({ category: c.slug, use: "all" })} class={pillClass(activeCategory === c.slug)} aria-current={activeCategory === c.slug ? "page" : undefined}>{c.name} <span class="text-xs opacity-75">{c.count}</span></a>)}
+    </nav>
 
-    <div class="mb-4 mt-8 flex items-center justify-between border-b border-border pb-3 text-sm text-muted-foreground">
-      <p>{visibleSkills.length} 个 Skill</p>
-      {activeCategory !== "all" && <p>{skillCategories.find((category) => category.slug === activeCategory)?.name}</p>}
+    <div id="tool-results" class="mb-1 mt-8 scroll-mt-24 border-b border-border pb-4">
+      <div class="flex flex-wrap items-baseline justify-between gap-2">
+        <h2 class="text-lg font-medium">{activeCategoryName ?? "全部工具"} <span class="ml-2 text-sm font-normal text-muted-foreground">{filtered.length} 项</span></h2>
+        {filtered.length > 0 && <p class="text-sm text-muted-foreground">{(currentPage - 1) * pageSize + 1}–{Math.min(currentPage * pageSize, filtered.length)} / {filtered.length}</p>}
+      </div>
+      {query && <p class="mt-2 break-words text-sm text-muted-foreground">搜索“{query}”</p>}
     </div>
 
-    {visibleSkills.length > 0 ? (
-      <div class="grid gap-4 md:grid-cols-2">
-        {visibleSkills.map((skill) => (
-          <article class="flex flex-col rounded-xl border border-border transition-colors hover:border-primary/50">
-          <a
-            href={skill.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="group block flex-1 rounded-xl p-6 transition-colors hover:bg-muted/20 sm:p-7"
-          >
-            <div class="flex flex-wrap items-start justify-between gap-3">
-              <div class="min-w-0">
-                <h3 class="break-words text-lg font-semibold group-hover:text-primary">{skill.name}</h3>
-                <p class="mt-1 text-sm text-muted-foreground">作者：{skill.author}</p>
-              </div>
-              <span class="shrink-0 rounded-full bg-secondary px-3 py-1 text-xs text-secondary-foreground">
-                {skillCategories.find((category) => category.slug === skill.category)?.name}
-              </span>
-            </div>
-            <p class="mt-4 text-base leading-7 text-muted-foreground">{skill.description}</p>
-            {skill.toolType && <p class="mt-3 text-sm text-muted-foreground">{skill.toolType}</p>}
-            <span class="mt-5 inline-flex text-sm font-medium text-primary">{skill.linkLabel ?? "查看 GitHub 项目 ↗"}</span>
-          </a>
-          {caseForSkill[skill.name] && <a href={caseUrl(caseForSkill[skill.name])} class="mx-6 mb-5 block border-t border-border pt-4 text-sm font-medium text-primary hover:underline sm:mx-7">看使用示例 →</a>}
-          </article>
-        ))}
-      </div>
-    ) : (
-      <div class="rounded-2xl border border-dashed border-border bg-muted/20 px-6 py-12 text-center">
-        <h3 class="text-base font-medium">这个筛选下暂时没有 Skill</h3>
-        <p class="mt-2 text-sm text-muted-foreground"><a href="/skills" class="underline">清空筛选</a></p>
-      </div>
-    )}
+    {pageSkills.length ? <div class="grid gap-x-8 md:grid-cols-2">
+      {pageSkills.map(skill => <article class="flex min-w-0 flex-col border-b border-border py-6">
+        <a href={skill.url} target="_blank" rel="noopener noreferrer" class="group block flex-1 rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary">
+          <h3 class="break-words text-lg font-semibold group-hover:text-primary">{skill.name}</h3>
+          <p class="mt-2 text-sm text-muted-foreground">{skill.subcategory}</p>
+          <p class="mt-2 break-words text-sm text-muted-foreground">{skill.author}{skill.source === "mine" && <span class="ml-2 text-primary">我创建的</span>}</p>
+          <p class="mt-3 break-words text-base leading-7 text-muted-foreground">{skill.description}</p>
+          <div class="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2 text-xs text-muted-foreground">{skill.kinds.map(k => <span>{skillKinds.find(t => t.slug === k)?.name}</span>)}</div>
+          <span class="mt-4 inline-flex min-h-11 items-center text-sm font-medium text-primary">{skill.linkLabel ?? "查看 GitHub 项目 ↗"}</span>
+        </a>
+        {caseForSkill[skill.name] && <a href={caseUrl(caseForSkill[skill.name])} class="mt-2 inline-flex min-h-11 items-center text-sm font-medium text-primary hover:underline">看使用示例 →</a>}
+      </article>)}
+    </div> : <div class="py-14 text-center">
+      <h3 class="text-lg font-medium">没有找到符合条件的工具</h3>
+      <p class="mt-3 text-sm text-muted-foreground">试试其他关键词，或<a href="/skills" class="text-primary underline underline-offset-4">清空筛选</a>。</p>
+    </div>}
+
+    {totalPages > 1 && <nav aria-label="工具分页" class="mt-8 flex flex-wrap items-center justify-center gap-2">
+      {currentPage > 1 && <a rel="prev" class="page-link" href={buildUrl({ page: currentPage - 1 }, "#tool-results")}>上一页</a>}
+      {pagination.map((page, i) => <>
+        {i > 0 && page - pagination[i - 1] > 1 && <span class="px-1 text-muted-foreground">…</span>}
+        <a href={buildUrl({ page }, "#tool-results")} class:list={["page-link", { "bg-primary text-primary-foreground border-primary": page === currentPage }]} aria-current={page === currentPage ? "page" : undefined} aria-label={"第 " + page + " 页"}>{page}</a>
+      </>)}
+      {currentPage < totalPages && <a rel="next" class="page-link" href={buildUrl({ page: currentPage + 1 }, "#tool-results")}>下一页</a>}
+    </nav>}
+    <p class="mt-8 text-sm leading-6 text-muted-foreground">收藏资料仅供参考，功能、价格和可用性以项目当前说明为准。</p>
   </section>
 </PublicLayout>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('form[role="search"]');
+  form?.addEventListener("change", event => {
+    const target = event.target;
+    if (!(target instanceof HTMLSelectElement)) return;
+    if (target.name === "category") {
+      const use = form.elements.namedItem("use");
+      if (use instanceof HTMLSelectElement) use.value = "all";
+    }
+    form.requestSubmit();
+  });
+</script>
+
+<style>
+  .filter-input { display: block; width: 100%; min-height: 44px; border: 1px solid hsl(var(--input)); border-radius: 8px; background: hsl(var(--background)); padding: 0.625rem 0.75rem; font-size: 1rem; }
+  .filter-field { display: flex; min-width: 0; flex-direction: column; gap: 0.5rem; color: hsl(var(--muted-foreground)); font-size: 0.875rem; }
+  .filter-field select { color: hsl(var(--foreground)); }
+  .filter-input::placeholder { color: hsl(var(--muted-foreground)); opacity: 1; }
+  .filter-link { display: inline-flex; min-height: 44px; align-items: center; gap: 0.5rem; border-width: 1px; border-radius: 9999px; padding: 0.5rem 0.875rem; font-size: 0.875rem; transition: color 150ms, background-color 150ms; }
+  .page-link { display: inline-flex; min-height: 44px; min-width: 44px; align-items: center; justify-content: center; border: 1px solid hsl(var(--border)); border-radius: 8px; padding: 0.5rem 0.75rem; font-size: 0.875rem; }
+  .page-link[aria-current="page"] { border-color: hsl(var(--primary)); }
+  .page-link:hover:not([aria-current="page"]) { background: hsl(var(--accent)); }
+  @media (min-width: 640px) { .filter-field { max-width: 16rem; } .mobile-category { display: none; } }
+</style>

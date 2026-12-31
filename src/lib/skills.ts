@@ -1,20 +1,48 @@
+import bookmarkTools from "@/data/bookmark-tools.json";
+
 export const skillCategories = [
-  { slug: "video", name: "视频 Skill" },
+  { slug: "video", name: "视频创作" },
   { slug: "music", name: "音乐与音频" },
   { slug: "coding", name: "AI 编程" },
   { slug: "design", name: "图像与设计" },
-  { slug: "dataviz", name: "数据可视化" },
+  { slug: "assets", name: "设计素材" },
+  { slug: "dataviz", name: "图表与演示" },
   { slug: "writing", name: "写作与内容" },
+  { slug: "prompts", name: "提示词" },
   { slug: "office", name: "办公效率" },
   { slug: "research", name: "搜索与研究" },
+  { slug: "chat", name: "AI 对话与模型" },
+  { slug: "agents", name: "Agent 与技能生态" },
+  { slug: "publishing", name: "自媒体运营" },
   { slug: "bazi", name: "八字命理" },
   { slug: "other", name: "其他" },
 ] as const;
 
 export type SkillCategorySlug = (typeof skillCategories)[number]["slug"];
 export type SkillSource = "mine" | "others";
+export const skillKinds = [
+  { slug: "skill", name: "Skill" },
+  { slug: "mcp", name: "MCP" },
+  { slug: "repo", name: "GitHub 项目" },
+  { slug: "web", name: "在线工具" },
+  { slug: "app", name: "应用软件" },
+  { slug: "resource", name: "资源与教程" },
+] as const;
+export type SkillKind = (typeof skillKinds)[number]["slug"];
+export interface Skill {
+  name: string;
+  author: string;
+  description: string;
+  category: SkillCategorySlug;
+  source: SkillSource;
+  url: string;
+  linkLabel?: string;
+  toolType?: string;
+  subcategory: string;
+  kinds: SkillKind[];
+}
 
-export const skills: Array<{
+const curatedSkills: Array<{
   name: string;
   author: string;
   description: string;
@@ -266,7 +294,7 @@ export const skills: Array<{
     description: "GPT Image 生图 Skill 合集，包含照片转动态表情包、电影海报设计和书籍电影感海报玩法。",
     category: "design",
     source: "others",
-    url: "https://github.com/search?q=vane-gpt-image-skills&type=repositories",
+    url: "https://github.com/VaneAi888/vane-gpt-image-skills",
   },
   {
     name: "Agent-Reach",
@@ -286,3 +314,50 @@ export const skills: Array<{
     linkLabel: "访问官网与下载资源 ↗",
   },
 ];
+
+const defaultSubcategories: Record<SkillCategorySlug, string> = {
+  video: "代码视频与动画", music: "开源语音与音乐模型", coding: "开发工具与代码审查",
+  design: "设计技能与工具", assets: "设计素材", dataviz: "数据图表与可视化",
+  writing: "写作技能", prompts: "提示词库与社区", office: "文档与办公",
+  research: "搜索与查询", chat: "AI 对话助手", agents: "Agent 框架与工具",
+  publishing: "内容抓取与整理", bazi: "八字分析", other: "其他工具",
+};
+
+// Keep separate skills within a repository, while merging root and README entry pages.
+export function toolIdentity(raw: string): string {
+  const url = new URL(raw);
+  const host = url.hostname.toLowerCase().replace(/^www\./, "");
+  let path = decodeURIComponent(url.pathname).replace(/\/+$/, "");
+  if (host === "github.com") {
+    path = path.toLowerCase().replace(/\/(?:tree|blob)\/(?:main|master)(?:\/readme(?:[._-][\w-]+)?\.md)?$/, "");
+    if (path === "/yejy53/editable-design/tree/main/skills/editable-design") path = "/yejy53/editable-design";
+  }
+  return `${host}${path}${url.search}`;
+}
+
+const importedSkills: Skill[] = bookmarkTools.map((tool) => ({
+  ...tool,
+  category: tool.category as SkillCategorySlug,
+  source: "others",
+  kinds: tool.kinds as SkillKind[],
+  linkLabel: tool.kinds.includes("repo") ? "查看 GitHub 项目 ↗" : "访问资源 ↗",
+}));
+const importedByUrl = new Map(importedSkills.map((tool) => [toolIdentity(tool.url), tool]));
+const appProjects = new Set(["VoiceStudio"]);
+const repositoryProjects = new Set(["ACE-Step 1.5", "Agent-Reach", "Craft Anything", "Open Lovable", "Dembrandt"]);
+const explicitKinds: Record<string, SkillKind[]> = {
+  Dembrandt: ["repo", "mcp"], "Craft Anything": ["repo", "app", "mcp"],
+  "Open Lovable": ["repo", "web"], "AI Website Cloner Template": ["skill", "repo"],
+  Minicharts: ["skill", "web"],
+};
+
+const curated: Skill[] = curatedSkills.map((tool) => {
+  const imported = importedByUrl.get(toolIdentity(tool.url));
+  const kinds: SkillKind[] = explicitKinds[tool.name] ?? (tool.source === "mine"
+    ? ["skill", "repo"]
+    : appProjects.has(tool.name) ? ["repo", "app"]
+    : repositoryProjects.has(tool.name) ? ["repo"] : ["skill", "repo"]);
+  return { ...tool, subcategory: imported?.subcategory ?? defaultSubcategories[tool.category], kinds };
+});
+const curatedUrls = new Set(curated.map((tool) => toolIdentity(tool.url)));
+export const skills: Skill[] = [...curated, ...importedSkills.filter((tool) => !curatedUrls.has(toolIdentity(tool.url)))];

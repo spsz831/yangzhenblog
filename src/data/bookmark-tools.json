@@ -1,0 +1,7758 @@
+[
+  {
+    "name": "automate-faceless-content",
+    "author": "cporter202",
+    "description": "自动化生成无人出镜短视频，YouTube/TikTok 一键发布",
+    "category": "video",
+    "source": "others",
+    "url": "https://github.com/cporter202/automate-faceless-content",
+    "subcategory": "视频工作流与自动化",
+    "kinds": [
+      "repo"
+    ]
+  },
+  {
+    "name": "short-video-factory",
+    "author": "YILS-LIN",
+    "description": "一键生成产品营销与泛内容短视频，AI 批量自动剪辑",
+    "category": "video",
+    "source": "others",
+    "url": "https://github.com/YILS-LIN/short-video-factory",
+    "subcategory": "视频工作流与自动化",
+    "kinds": [
+      "repo"
+    ]
+  },
+  {
+    "name": "tiktok-gen - 袋鼠帝数字人",
+    "author": "kangarooking",
+    "description": "袋鼠帝开源数字人项目（tiktok-gen）",
+    "category": "video",
+    "source": "others",
+    "url": "https://github.com/kangarooking/tiktok-gen",
+    "subcategory": "数字人与口播",
+    "kinds": [
+      "repo"
+    ]
+  },
+  {
+    "name": "boring-video-studio",
+    "author": "sugarforever",
+    "description": "小木头的个人视频流水线 Agent Skill（VerySmallWoods Video）",
+    "category": "video",
+    "source": "others",
+    "url": "https://github.com/sugarforever/boring-video-studio",
+    "subcategory": "视频工作流与自动化",
+    "kinds": [
+      "repo",
+      "skill"
+    ]
+  },
+  {
+    "name": "video-shotcraft",
+    "author": "Vincentwei1021",
+    "description": "视频剪辑 Skill：面向 Claude Code 和 Codex，含 106 张镜头配方卡、161 个动态预览，用 Remotion 制作电影级产品视频",
+    "category": "video",
+    "source": "others",
+    "url": "https://github.com/Vincentwei1021/video-shotcraft",
+    "subcategory": "代码视频与动画",
+    "kinds": [
+      "repo",
+      "skill"
+    ]
+  },
+  {
+    "name": "auto-editor",
+    "author": "WyattBlue",
+    "description": "口播视频自动剪辑 Skill，自动处理节奏、字幕、卡点",
+    "category": "video",
+    "source": "others",
+    "url": "https://github.com/WyattBlue/auto-editor",
+    "subcategory": "剪辑与字幕",
+    "kinds": [
+      "repo",
+      "skill"
+    ]
+  },
+  {
+    "name": "chengfeng-videocut-skills",
+    "author": "Agentchengfeng",
+    "description": "成峰出品的视频剪辑 Skill（Agentchengfeng 版）",
+    "category": "video",
+    "source": "others",
+    "url": "https://github.com/Agentchengfeng/chengfeng-videocut-skills",
+    "subcategory": "剪辑与字幕",
+    "kinds": [
+      "repo",
+      "skill"
+    ]
+  },
+  {
+    "name": "hyperframes",
+    "author": "heygen-com",
+    "description": "HeyGen 出品：HyperFrames 视频剪辑 Skill",
+    "category": "video",
+    "source": "others",
+    "url": "https://github.com/heygen-com/hyperframes",
+    "subcategory": "代码视频与动画",
+    "kinds": [
+      "repo",
+      "skill"
+    ]
+  },
+  {
+    "name": "muyang-flat-animation",
+    "author": "yokel1121",
+    "description": "沐阳 X Skill + Gemini 扁平动画生成，产出扁平风格动画",
+    "category": "video",
+    "source": "others",
+    "url": "https://github.com/yokel1121/muyang-flat-animation",
+    "subcategory": "代码视频与动画",
+    "kinds": [
+      "repo",
+      "skill"
+    ]
+  },
+  {
+    "name": "video-use",
+    "author": "browser-use",
+    "description": "Browser Use 出品的视频剪辑 Skill",
+    "category": "video",
+    "source": "others",
+    "url": "https://github.com/browser-use/video-use",
+    "subcategory": "代码视频与动画",
+    "kinds": [
+      "repo",
+      "skill"
+    ]
+  },
+  {
+    "name": "explainer-video",
+    "author": "SpeedPainterOrg",
+    "description": "把文字、网页和文档直接变成带配音与字幕的手绘解释视频",
+    "category": "video",
+    "source": "others",
+    "url": "https://github.com/SpeedPainterOrg/explainer-video/blob/main/docs/README.zh-CN.md",
+    "subcategory": "代码视频与动画",
+    "kinds": [
+      "repo"
+    ]
+  },
+  {
+    "name": "lecture-clipper（小耳）",
+    "author": "Jane-xiaoer",
+    "description": "小耳直播讲座自动切片工具，自动提取讲座精彩片段",
+    "category": "video",
+    "source": "others",
+    "url": "https://github.com/Jane-xiaoer/lecture-clipper",
+    "subcategory": "剪辑与字幕",
+    "kinds": [
+      "repo"
+    ]
+  },
+  {
+    "name": "hypit",
+    "author": "hypit-ai",
+    "description": "Hypit：用AI Agent自动制作和批量改编短视频的开源项目",
+    "category": "video",
+    "source": "others",
+    "url": "https://github.com/hypit-ai/hypit",
+    "subcategory": "视频工作流与自动化",
+    "kinds": [
+      "repo"
+    ]
+  },
+  {
+    "name": "seedance2-skill",
+    "author": "dexhunter",
+    "description": "seedance2 视频生成 Skill",
+    "category": "video",
+    "source": "others",
+    "url": "https://github.com/dexhunter/seedance2-skill",
+    "subcategory": "视频工作流与自动化",
+    "kinds": [
+      "repo",
+      "skill"
+    ]
+  },
+  {
+    "name": "videocut-skills（Ceeon）",
+    "author": "Ceeon",
+    "description": "用 Claude Code 技能做的视频剪辑 Agent（成峰版）",
+    "category": "video",
+    "source": "others",
+    "url": "https://github.com/Ceeon/videocut-skills",
+    "subcategory": "剪辑与字幕",
+    "kinds": [
+      "repo",
+      "skill"
+    ]
+  },
+  {
+    "name": "Remotion Skills",
+    "author": "remotion-dev",
+    "description": "Remotion Agent Skills 仓库：Remotion 官方发布的视频制作相关 Agent 技能",
+    "category": "video",
+    "source": "others",
+    "url": "https://github.com/remotion-dev/skills",
+    "subcategory": "代码视频与动画",
+    "kinds": [
+      "repo",
+      "skill"
+    ]
+  },
+  {
+    "name": "ai_media_assistant",
+    "author": "alexchan197611",
+    "description": "Windows 应用：生成大字报式中文短视频，支持关键词高亮、字幕动效、本地 TTS 配音和语音克隆",
+    "category": "video",
+    "source": "others",
+    "url": "https://github.com/alexchan197611/ai_media_assistant",
+    "subcategory": "视频工作流与自动化",
+    "kinds": [
+      "repo",
+      "app"
+    ]
+  },
+  {
+    "name": "digital-human-koubo",
+    "author": "andyhuo520",
+    "description": "digital-human-koubo - 数字人口播视频开源项目",
+    "category": "video",
+    "source": "others",
+    "url": "https://github.com/andyhuo520/digital-human-koubo",
+    "subcategory": "数字人与口播",
+    "kinds": [
+      "repo"
+    ]
+  },
+  {
+    "name": "benjitaylor / skills",
+    "author": "benjitaylor",
+    "description": "Stageshow：用于制作逼真的产品界面展示图和带交互动画的产品演示",
+    "category": "video",
+    "source": "others",
+    "url": "https://github.com/benjitaylor/skills",
+    "subcategory": "代码视频与动画",
+    "kinds": [
+      "repo",
+      "skill"
+    ]
+  },
+  {
+    "name": "OpenMontage - 开源智能体视频制作系统",
+    "author": "OpenMontageInc",
+    "description": "开源智能体视频制作系统，用自然语言驱动 AI 编程助手完成调研、剧本、素材生成、配音、剪辑、字幕与渲染，支持参考视频分析和实时分镜审批。",
+    "category": "video",
+    "source": "others",
+    "url": "https://github.com/OpenMontageInc/OpenMontage",
+    "subcategory": "短剧与分镜",
+    "kinds": [
+      "repo"
+    ]
+  },
+  {
+    "name": "Remotion (GitHub org)",
+    "author": "remotion-dev",
+    "description": "Remotion 官方 GitHub 组织页，旗下含 remotion、our-recorder、skills 等仓库",
+    "category": "video",
+    "source": "others",
+    "url": "https://github.com/remotion-dev",
+    "subcategory": "代码视频与动画",
+    "kinds": [
+      "resource"
+    ]
+  },
+  {
+    "name": "our-recorder",
+    "author": "remotion-dev",
+    "description": "Remotion 社交媒体视频录制仓库，用于程序化生成视频",
+    "category": "video",
+    "source": "others",
+    "url": "https://github.com/remotion-dev/our-recorder",
+    "subcategory": "代码视频与动画",
+    "kinds": [
+      "repo"
+    ]
+  },
+  {
+    "name": "remotion",
+    "author": "remotion-dev",
+    "description": "用 React 编程式制作视频的库，是 AI 视频剪辑底层方案",
+    "category": "video",
+    "source": "others",
+    "url": "https://github.com/remotion-dev/remotion",
+    "subcategory": "代码视频与动画",
+    "kinds": [
+      "repo"
+    ]
+  },
+  {
+    "name": "Pixelle-Video",
+    "author": "AIDC-AI",
+    "description": "AI全自动短视频引擎，一键生成高清短视频",
+    "category": "video",
+    "source": "others",
+    "url": "https://github.com/AIDC-AI/Pixelle-Video",
+    "subcategory": "视频工作流与自动化",
+    "kinds": [
+      "repo"
+    ]
+  },
+  {
+    "name": "MoneyPrinterTurbo",
+    "author": "harry0703",
+    "description": "利用AI大模型一键生成高清短视频的工具仓库",
+    "category": "video",
+    "source": "others",
+    "url": "https://github.com/harry0703/MoneyPrinterTurbo",
+    "subcategory": "视频工作流与自动化",
+    "kinds": [
+      "repo"
+    ]
+  },
+  {
+    "name": "lemo-opuscar",
+    "author": "lemomo-ai",
+    "description": "99种代码生成电影风格库，供Claude Code/Codex等Agent调用，每种风格含代码演示短片/CC BY-NC 4.0",
+    "category": "video",
+    "source": "others",
+    "url": "https://github.com/lemomo-ai/lemo-opuscar",
+    "subcategory": "代码视频与动画",
+    "kinds": [
+      "repo"
+    ]
+  },
+  {
+    "name": "rea-video",
+    "author": "JuneYaooo",
+    "description": "rea-video - 逐镜头逆向分析视频来源(实拍/AI/代码UI)并生成复刻计划，支持Claude Code/Codex等Agent，Python3.10+ffmpeg，输出HTML报告含分镜帧/证据/prompt",
+    "category": "video",
+    "source": "others",
+    "url": "https://github.com/JuneYaooo/rea-video",
+    "subcategory": "视频分析与拆解",
+    "kinds": [
+      "repo"
+    ]
+  },
+  {
+    "name": "Jellyfish - AI短剧制作工作台",
+    "author": "Forget-C",
+    "description": "开源 AI 短剧制作工作台：将剧本拆分为场景并生成可编辑分镜，管理角色/地点/道具素材，支持画面生成比较、图生视频与 MCP 接入。",
+    "category": "video",
+    "source": "others",
+    "url": "https://github.com/Forget-C/Jellyfish",
+    "subcategory": "短剧与分镜",
+    "kinds": [
+      "repo",
+      "mcp"
+    ]
+  },
+  {
+    "name": "ViMax - Agent 视频生成系统",
+    "author": "HKUDS",
+    "description": "AI Agent 驱动的视频创作系统，可将创意、剧本或小说转为连贯多镜头视频，自动规划故事与分镜，并保持角色/场景视觉一致；支持代码渲染、素材及图像/视频生成。",
+    "category": "video",
+    "source": "others",
+    "url": "https://github.com/HKUDS/ViMax",
+    "subcategory": "短剧与分镜",
+    "kinds": [
+      "repo"
+    ]
+  },
+  {
+    "name": "ai-3d-director-desk",
+    "author": "femnn",
+    "description": "Local-first AI 3D 导演桌：多手机虚拟机位、角色动画、AI 场景构建、MP4 导出",
+    "category": "video",
+    "source": "others",
+    "url": "https://github.com/femnn/ai-3d-director-desk",
+    "subcategory": "短剧与分镜",
+    "kinds": [
+      "repo"
+    ]
+  },
+  {
+    "name": "Toonflow - AI短剧与漫剧创作平台",
+    "author": "HBAI-Ltd",
+    "description": "开源 AI 短剧、漫剧与视频创作平台，提供无限画布、剧本分镜、3D 白模预演、角色/场景资产管理及按镜头生成视频，支持本地部署、自选模型和插件扩展。",
+    "category": "video",
+    "source": "others",
+    "url": "https://github.com/HBAI-Ltd/Toonflow-app",
+    "subcategory": "短剧与分镜",
+    "kinds": [
+      "repo"
+    ]
+  },
+  {
+    "name": "ffmpeg-skill",
+    "author": "kajisho5",
+    "description": "AI Agent 视频剪辑技能：一句话完成剪口播、竖屏、字幕、响度处理与校验",
+    "category": "video",
+    "source": "others",
+    "url": "https://github.com/kajisho5/ffmpeg-skill",
+    "subcategory": "剪辑与字幕",
+    "kinds": [
+      "repo",
+      "skill"
+    ]
+  },
+  {
+    "name": "Flow - Google Labs",
+    "author": "labs.google",
+    "description": "Google Flow AI 视频生成工具",
+    "category": "video",
+    "source": "others",
+    "url": "https://labs.google/fx/zh/tools/flow",
+    "subcategory": "AI 视频生成平台",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "Medeo - 聊天创作视频",
+    "author": "medeo.app",
+    "description": "聊天就能创作视频（Medeo）",
+    "category": "video",
+    "source": "others",
+    "url": "https://medeo.app/create",
+    "subcategory": "AI 视频生成平台",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "Flova.ai - AI视频创作",
+    "author": "flova.ai",
+    "description": "AI 视频创作智能体平台",
+    "category": "video",
+    "source": "others",
+    "url": "https://www.flova.ai/zh-CN/",
+    "subcategory": "AI 视频生成平台",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "Vibess - AI视频和图像生成",
+    "author": "vibess.app",
+    "description": "无限画布上的 AI 视频和图像生成",
+    "category": "video",
+    "source": "others",
+    "url": "https://www.vibess.app/zh/home",
+    "subcategory": "AI 视频生成平台",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "Flow - Google Labs",
+    "author": "labs.google",
+    "description": "Google Flow AI 视频工具",
+    "category": "video",
+    "source": "others",
+    "url": "https://labs.google/flow/about",
+    "subcategory": "AI 视频生成平台",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "即梦AI - 一站式AI创作平台",
+    "author": "jimeng.jianying.com",
+    "description": "字节跳动一站式 AI 创作平台",
+    "category": "video",
+    "source": "others",
+    "url": "https://jimeng.jianying.com/ai-tool/home",
+    "subcategory": "AI 视频生成平台",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "可灵 AI",
+    "author": "klingai.kuaishou.com",
+    "description": "快手新一代 AI 创意生产力平台",
+    "category": "video",
+    "source": "others",
+    "url": "https://klingai.kuaishou.com/",
+    "subcategory": "AI 视频生成平台",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "智谱清言",
+    "author": "chatglm.cn",
+    "description": "智谱 AI 视频生成功能",
+    "category": "video",
+    "source": "others",
+    "url": "https://chatglm.cn/video?lang=zh",
+    "subcategory": "AI 视频生成平台",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "拍我AI - PixVerse",
+    "author": "pai.video",
+    "description": "PixVerse 国内正版，热门 AI 特效",
+    "category": "video",
+    "source": "others",
+    "url": "https://pai.video/home",
+    "subcategory": "AI 视频生成平台",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "海螺视频",
+    "author": "hailuoai.com",
+    "description": "海螺 AI 视频生成平台",
+    "category": "video",
+    "source": "others",
+    "url": "https://hailuoai.com/",
+    "subcategory": "AI 视频生成平台",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "通义万相",
+    "author": "tongyi.aliyun.com",
+    "description": "阿里云 AI 视频与图像生成模型（万相）",
+    "category": "video",
+    "source": "others",
+    "url": "https://tongyi.aliyun.com/wan/generate/video/generate?model=wan2.6",
+    "subcategory": "AI 视频生成平台",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "芒果灵创",
+    "author": "aigc.mgtv.com",
+    "description": "芒果 TV 专业级 AI 影视创作平台",
+    "category": "video",
+    "source": "others",
+    "url": "https://aigc.mgtv.com/dashboard",
+    "subcategory": "AI 视频生成平台",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "LiblibTV",
+    "author": "liblib.tv",
+    "description": "LiblibAI 视频创作工具平台",
+    "category": "video",
+    "source": "others",
+    "url": "https://www.liblib.tv/",
+    "subcategory": "AI 视频生成平台",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "TapNow - 智能体创意画布",
+    "author": "tapnow.ai",
+    "description": "智能体创意画布（TapNow）",
+    "category": "video",
+    "source": "others",
+    "url": "https://www.tapnow.ai/zh",
+    "subcategory": "AI 视频生成平台",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "AI漫剧时代 - Seedance 2.0",
+    "author": "oreateai.com",
+    "description": "免费 Seedance 2.0 模型，AI 漫剧生成",
+    "category": "video",
+    "source": "others",
+    "url": "https://www.oreateai.com/home/file/zh",
+    "subcategory": "AI 视频生成平台",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "HeyGen - AI视频生成器",
+    "author": "heygen.com",
+    "description": "G2 2025 百强榜单第一的 AI 视频生成器",
+    "category": "video",
+    "source": "others",
+    "url": "https://www.heygen.com/",
+    "subcategory": "AI 视频生成平台",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "AI Short Video Factory",
+    "author": "short-video-factory.yils.blog",
+    "description": "短视频工厂，AI 批量自动生成",
+    "category": "video",
+    "source": "others",
+    "url": "https://short-video-factory.yils.blog/",
+    "subcategory": "AI 视频生成平台",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "Pika",
+    "author": "pika.art",
+    "description": "Pika AI 视频生成平台",
+    "category": "video",
+    "source": "others",
+    "url": "https://pika.art/",
+    "subcategory": "AI 视频生成平台",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "AI Sora 视频创作",
+    "author": "asspcz.wyyqh.cn",
+    "description": "AI Sora 视频创作工具",
+    "category": "video",
+    "source": "others",
+    "url": "https://asspcz.wyyqh.cn/h5/sora/i.html",
+    "subcategory": "AI 视频生成平台",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "Pavo",
+    "author": "app.pavo-ai.work",
+    "description": "AI 视频创作工具",
+    "category": "video",
+    "source": "others",
+    "url": "https://app.pavo-ai.work/",
+    "subcategory": "AI 视频生成平台",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "Photo to Video - AI图片转视频",
+    "author": "phototo.video",
+    "description": "免费 AI 图片转视频生成器",
+    "category": "video",
+    "source": "others",
+    "url": "https://phototo.video/",
+    "subcategory": "AI 视频生成平台",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "VidPic - 在线图片合成视频",
+    "author": "vidpic.co",
+    "description": "免费在线图片合成视频工具，无需登录",
+    "category": "video",
+    "source": "others",
+    "url": "https://www.vidpic.co/zh-Hans",
+    "subcategory": "AI 视频生成平台",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "Medeo - 创建",
+    "author": "ai.medeo.app",
+    "description": "AI 视频创作工具（Medeo）",
+    "category": "video",
+    "source": "others",
+    "url": "https://ai.medeo.app/create",
+    "subcategory": "AI 视频生成平台",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "Grok Imagine",
+    "author": "grok.com",
+    "description": "xAI 的文本生成视频工具",
+    "category": "video",
+    "source": "others",
+    "url": "https://grok.com/imagine",
+    "subcategory": "AI 视频生成平台",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "NeoBund.ai - TikTok AI视频智能体",
+    "author": "neobund.ai",
+    "description": "TikTok AI视频智能体，为转化而生越用越聪明",
+    "category": "video",
+    "source": "others",
+    "url": "https://neobund.ai/zh",
+    "subcategory": "AI 视频生成平台",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "LKLK AI",
+    "author": "lklkai.cn",
+    "description": "LKLK AI - 面向设计师和创作者的AI视觉内容生成平台（One's Vibe），画布式编辑+AI图片生成，早期产品",
+    "category": "design",
+    "source": "others",
+    "url": "https://lklkai.cn",
+    "subcategory": "AI 生图与画布",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "Pixelle-Video",
+    "author": "aidc-ai.github.io",
+    "description": "AI 视频生成项目（Pixelle-Video）",
+    "category": "video",
+    "source": "others",
+    "url": "https://aidc-ai.github.io/Pixelle-Video/zh/",
+    "subcategory": "AI 视频生成平台",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "Seko - 世界级AI视频生成",
+    "author": "seko.sensetime.com",
+    "description": "商汤科技 Seko AI 视频生成平台",
+    "category": "video",
+    "source": "others",
+    "url": "https://seko.sensetime.com/explore",
+    "subcategory": "AI 视频生成平台",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "Decart AI视频",
+    "author": "decart.ai",
+    "description": "Decart 实时生成式 AI 视频平台",
+    "category": "video",
+    "source": "others",
+    "url": "https://decart.ai/",
+    "subcategory": "AI 视频生成平台",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "OiiOii.ai AI动画",
+    "author": "oiioii.ai",
+    "description": "OiiOii AI 动画智能体平台",
+    "category": "video",
+    "source": "others",
+    "url": "https://www.oiioii.ai/home",
+    "subcategory": "AI 视频生成平台",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "词咕咕Cugo - 在线提词器",
+    "author": "cugo.toolooz.com",
+    "description": "专业智能在线提词器",
+    "category": "video",
+    "source": "others",
+    "url": "https://cugo.toolooz.com/",
+    "subcategory": "视频剪辑与编辑",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "LongCut - 从长视频学习",
+    "author": "longcut.ai",
+    "description": "从长视频中智能提取精彩片段",
+    "category": "video",
+    "source": "others",
+    "url": "https://www.longcut.ai/",
+    "subcategory": "视频剪辑与编辑",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "Topaz Labs",
+    "author": "app.topazlabs.com",
+    "description": "视频画质增强、分辨率提升工具",
+    "category": "video",
+    "source": "others",
+    "url": "https://app.topazlabs.com/",
+    "subcategory": "视频剪辑与编辑",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "Opus",
+    "author": "opus.pro",
+    "description": "Opus - 长视频自动切片，AI 找高光片段/加字幕/竖屏化，播客直播转短视频",
+    "category": "video",
+    "source": "others",
+    "url": "https://opus.pro",
+    "subcategory": "视频剪辑与编辑",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "Runway",
+    "author": "runwayml.com",
+    "description": "Runway - AI 视频生成头部，Gen-4 文/图生视频、视频内编辑去物改风格",
+    "category": "video",
+    "source": "others",
+    "url": "https://runwayml.com",
+    "subcategory": "视频剪辑与编辑",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "Fotor Agent",
+    "author": "fotor.com.cn",
+    "description": "Fotor Agent - AI视频创作Agent，对话生成商用/自媒体视频，支持4K MG动画/长叙事视频/多轨编辑/智能剪辑/代码生成MG动画，可深度编辑/智能剪辑",
+    "category": "video",
+    "source": "others",
+    "url": "https://www.fotor.com.cn/agent",
+    "subcategory": "视频剪辑与编辑",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "ComeCut - 轻量视频编辑器",
+    "author": "juntaosun.github.io",
+    "description": "轻量级视频编辑器（ComeCut）",
+    "category": "video",
+    "source": "others",
+    "url": "https://juntaosun.github.io/ComeCut/#/",
+    "subcategory": "视频剪辑与编辑",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "ChatCut",
+    "author": "chatcut.io",
+    "description": "AI 视频剪辑工具（ChatCut）",
+    "category": "video",
+    "source": "others",
+    "url": "https://www.chatcut.io/",
+    "subcategory": "视频剪辑与编辑",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "AIPAI",
+    "author": "aipai.ai",
+    "description": "AI视频生成平台，支持文本转视频、智能剪辑等功能",
+    "category": "video",
+    "source": "others",
+    "url": "https://aipai.ai",
+    "subcategory": "视频剪辑与编辑",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "TranscriptGenerate - 视频文案提取",
+    "author": "transcriptgenerate.com",
+    "description": "一键提取抖音视频等全平台视频文案，支持50+平台",
+    "category": "video",
+    "source": "others",
+    "url": "https://www.transcriptgenerate.com/zh-CN",
+    "subcategory": "视频剪辑与编辑",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "AnyToCopy - 免费在线视频文案提取",
+    "author": "anytocopy.com",
+    "description": "免费在线视频文案提取，支持50+平台和音频提取",
+    "category": "video",
+    "source": "others",
+    "url": "https://www.anytocopy.com/",
+    "subcategory": "视频剪辑与编辑",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "[官方]Bandicam（班迪录屏）高清电脑屏幕录制软件",
+    "author": "bandicam.cn",
+    "description": "Bandicam 官方高清录屏软件",
+    "category": "video",
+    "source": "others",
+    "url": "https://www.bandicam.cn/",
+    "subcategory": "录屏工具",
+    "kinds": [
+      "web",
+      "app"
+    ]
+  },
+  {
+    "name": "Screen Studio — macOS 的专业屏幕录像机",
+    "author": "screen.studio",
+    "description": "macOS 专业屏幕录制（自动缩放、光标动效）",
+    "category": "video",
+    "source": "others",
+    "url": "https://screen.studio/",
+    "subcategory": "录屏工具",
+    "kinds": [
+      "web",
+      "app"
+    ]
+  },
+  {
+    "name": "openscreen-chinese",
+    "author": "yzz05220-rgb",
+    "description": "OpenScreen 录屏汉化版",
+    "category": "video",
+    "source": "others",
+    "url": "https://github.com/yzz05220-rgb/openscreen-chinese",
+    "subcategory": "录屏工具",
+    "kinds": [
+      "repo"
+    ]
+  },
+  {
+    "name": "QuickRecorder for Mac",
+    "author": "lihaoyun6.github.io",
+    "description": "QuickRecorder 开源录屏（Mac）",
+    "category": "video",
+    "source": "others",
+    "url": "https://lihaoyun6.github.io/quickrecorder/",
+    "subcategory": "录屏工具",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "Recordly - 一款用于录制精彩屏幕视频的开源应用程序。",
+    "author": "recordly.dev",
+    "description": "开源屏幕视频录制工具",
+    "category": "video",
+    "source": "others",
+    "url": "https://recordly.dev/",
+    "subcategory": "录屏工具",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "Cursorful - 免费创建引人入胜的屏幕录制视频",
+    "author": "cursorful.com",
+    "description": "屏幕录制视频制作",
+    "category": "video",
+    "source": "others",
+    "url": "https://cursorful.com/",
+    "subcategory": "录屏工具",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "SadTalker",
+    "author": "sadtalker.ai",
+    "description": "SadTalker - 开源项目：静态照片+人声生成对口型说话视频，免费但画质粗糙",
+    "category": "video",
+    "source": "others",
+    "url": "https://sadtalker.ai",
+    "subcategory": "数字人与口播",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "闪剪-AI数字人视频",
+    "author": "shanjian.tv",
+    "description": "AI 数字人视频在线创作平台，AI 一键成片",
+    "category": "video",
+    "source": "others",
+    "url": "https://shanjian.tv/",
+    "subcategory": "数字人与口播",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "Neowow新境AI",
+    "author": "neodomain.cn",
+    "description": "Neowow新境AI(上海智灵新境科技) - AI漫剧/短视频工业化创作平台，一张画布集成文图视音多模态+多人协作，接入Seedance 2.5/Seedream 5.0 Pro，角色定制/对口型/动作迁移/数字人，Token+会员制",
+    "category": "video",
+    "source": "others",
+    "url": "https://neodomain.cn/neo-tv",
+    "subcategory": "数字人与口播",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "Whisk - Google Labs",
+    "author": "labs.google",
+    "description": "Google Labs 图像工具",
+    "category": "design",
+    "source": "others",
+    "url": "https://labs.google/fx/zh/tools/whisk",
+    "subcategory": "AI 生图与画布",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "Lovart - 全球首个设计智能体",
+    "author": "lovart.ai",
+    "description": "设计智能体",
+    "category": "design",
+    "source": "others",
+    "url": "https://www.lovart.ai/zh",
+    "subcategory": "AI 生图与画布",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "Vega AI 创作平台",
+    "author": "vegaai.art",
+    "description": "Vega AI 图像创作平台",
+    "category": "design",
+    "source": "others",
+    "url": "https://vegaai.art/",
+    "subcategory": "AI 生图与画布",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "LiblibAI - 哩布哩布AI",
+    "author": "liblib.art",
+    "description": "AI 创作平台",
+    "category": "design",
+    "source": "others",
+    "url": "https://www.liblib.art/",
+    "subcategory": "AI 生图与画布",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "AI艺术TOP - AI对话",
+    "author": "aiarttop.com",
+    "description": "AI 艺术对话平台",
+    "category": "design",
+    "source": "others",
+    "url": "https://aiarttop.com/chat",
+    "subcategory": "AI 生图与画布",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "色彩缪斯",
+    "author": "color-muse.tbonesoft.com",
+    "description": "AI 色彩搭配工具",
+    "category": "design",
+    "source": "others",
+    "url": "https://color-muse.tbonesoft.com/",
+    "subcategory": "AI 生图与画布",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "色彩缪斯 (另一个域名)",
+    "author": "color-muse.apxpoi.com",
+    "description": "AI 色彩搭配工具",
+    "category": "design",
+    "source": "others",
+    "url": "https://color-muse.apxpoi.com/",
+    "subcategory": "AI 生图与画布",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "Trickle - AI应用生成器",
+    "author": "trickle.so",
+    "description": "利用 AI 将想法转化为实际应用和网站",
+    "category": "coding",
+    "source": "others",
+    "url": "https://trickle.so/",
+    "subcategory": "AI 应用生成平台",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "iMini AI - 超级AI智能体",
+    "author": "imini.com",
+    "description": "全能超级 AI 智能体工具",
+    "category": "agents",
+    "source": "others",
+    "url": "https://imini.com/zh/task",
+    "subcategory": "Agent 框架与工具",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "Krea",
+    "author": "krea.ai",
+    "description": "Krea - 实时 AI 生图，画布边画边渲染，支持摄像头/屏幕输入，Flux/Ideogram 模型",
+    "category": "design",
+    "source": "others",
+    "url": "https://krea.ai",
+    "subcategory": "AI 生图与画布",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "Raphael AI",
+    "author": "raphael.app",
+    "description": "AI 图像生成器",
+    "category": "design",
+    "source": "others",
+    "url": "https://raphael.app/zh",
+    "subcategory": "AI 生图与画布",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "AI卡通形象生成器",
+    "author": "aicartoongenerator.org",
+    "description": "免费在线 AI 卡通形象生成器",
+    "category": "design",
+    "source": "others",
+    "url": "https://aicartoongenerator.org/zh",
+    "subcategory": "AI 生图与画布",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "Bylo.ai - 免费AI图像生成器",
+    "author": "bylo.ai",
+    "description": "免费 AI 图像生成器",
+    "category": "design",
+    "source": "others",
+    "url": "https://bylo.ai/zh-CN",
+    "subcategory": "AI 生图与画布",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "ZColoring - AI着色页生成器",
+    "author": "zcoloring.com",
+    "description": "AI 着色页生成器，快速简单",
+    "category": "design",
+    "source": "others",
+    "url": "https://zcoloring.com/zh",
+    "subcategory": "AI 生图与画布",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "AI情侣照制作器",
+    "author": "aicouplephoto.net",
+    "description": "AI 情侣照制作器",
+    "category": "design",
+    "source": "others",
+    "url": "https://aicouplephoto.net/",
+    "subcategory": "AI 生图与画布",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "Photoroom - AI图像生成",
+    "author": "photoroom.com",
+    "description": "AI 图像生成和编辑工具",
+    "category": "design",
+    "source": "others",
+    "url": "https://www.photoroom.com/",
+    "subcategory": "AI 生图与画布",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "纳米香蕉免费",
+    "author": "nanobananafree.ai",
+    "description": "纳米香蕉免费 AI 图像生成",
+    "category": "design",
+    "source": "others",
+    "url": "https://nanobananafree.ai/",
+    "subcategory": "AI 生图与画布",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "Nano Banana由Gemini2.5提供",
+    "author": "familypro.io",
+    "description": "免费 Nano Banana AI 图像编辑器",
+    "category": "design",
+    "source": "others",
+    "url": "https://familypro.io/cn/nano-banana-ai-editor",
+    "subcategory": "AI 生图与画布",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "Nano Banana - AI图像生成",
+    "author": "nanobanana.dev",
+    "description": "Nano Banana 终极 AI 图像生成器",
+    "category": "design",
+    "source": "others",
+    "url": "https://nanobanana.dev/",
+    "subcategory": "AI 生图与画布",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "番茄酱 AI - 免费无限AI图片",
+    "author": "ketchup-ai.com",
+    "description": "AI 图片生成器",
+    "category": "design",
+    "source": "others",
+    "url": "https://ketchup-ai.com/",
+    "subcategory": "AI 生图与画布",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "Z-Image - 高效图像生成模型",
+    "author": "z-image.ai",
+    "description": "高效 AI 图像生成模型",
+    "category": "design",
+    "source": "others",
+    "url": "https://z-image.ai/zh",
+    "subcategory": "AI 生图与画布",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "Free Gemini Pro",
+    "author": "freebanana.pro",
+    "description": "免费 Gemini Pro 图像生成",
+    "category": "design",
+    "source": "others",
+    "url": "https://freebanana.pro/",
+    "subcategory": "AI 生图与画布",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "RyanVan Z-Image",
+    "author": "ryanai.org",
+    "description": "Z-Image AI 图像生成工具",
+    "category": "design",
+    "source": "others",
+    "url": "https://ryanai.org/",
+    "subcategory": "AI 生图与画布",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "GLM-Image - 智谱生图",
+    "author": "oimi.ai",
+    "description": "智谱最新 SOTA 多模态生图大模型",
+    "category": "design",
+    "source": "others",
+    "url": "https://oimi.ai/zh/glm-image",
+    "subcategory": "AI 生图与画布",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "w8nrind",
+    "author": "w8nrind.com",
+    "description": "AI 图像生成工具",
+    "category": "design",
+    "source": "others",
+    "url": "https://www.w8nrind.com/",
+    "subcategory": "AI 生图与画布",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "Nano Banana Pro - Oimi AI",
+    "author": "oimi.ai",
+    "description": "谷歌生图大模型，4K 高清文生图",
+    "category": "design",
+    "source": "others",
+    "url": "https://oimi.ai/zh/nano-banana-pro",
+    "subcategory": "AI 生图与画布",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "Liaobots UI",
+    "author": "liaobots.work",
+    "description": "AI 图像生成界面",
+    "category": "design",
+    "source": "others",
+    "url": "https://liaobots.work/draw",
+    "subcategory": "AI 生图与画布",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "图片生成",
+    "author": "pam-carrier-korean-chemicals.trycloudflare.com",
+    "description": "AI 图片生成工具",
+    "category": "design",
+    "source": "others",
+    "url": "https://pam-carrier-korean-chemicals.trycloudflare.com/",
+    "subcategory": "AI 生图与画布",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "Miora - AI图像生成",
+    "author": "miora.design",
+    "description": "Miora AI 图像创作平台",
+    "category": "design",
+    "source": "others",
+    "url": "https://miora.design/home",
+    "subcategory": "AI 生图与画布",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "MAI Playground - 微软生图",
+    "author": "playground.microsoft.ai",
+    "description": "微软 MAI Playground 图像生成",
+    "category": "design",
+    "source": "others",
+    "url": "https://playground.microsoft.ai/chat",
+    "subcategory": "AI 生图与画布",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "哆词网 - Midjourney中文版",
+    "author": "duociai.com",
+    "description": "一站式 AI 创作平台和图库分享",
+    "category": "design",
+    "source": "others",
+    "url": "https://duociai.com/midjourney",
+    "subcategory": "AI 生图与画布",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "LoRA AI Image Generator",
+    "author": "loraai.io",
+    "description": "Flux LoRA 图像生成平台",
+    "category": "design",
+    "source": "others",
+    "url": "https://loraai.io/",
+    "subcategory": "AI 生图与画布",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "Banana 2 – AI 图像生成",
+    "author": "banana.listenhub.ai",
+    "description": "Banana 2 AI 图像生成工具",
+    "category": "design",
+    "source": "others",
+    "url": "https://banana.listenhub.ai/",
+    "subcategory": "AI 生图与画布",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "AI绘画",
+    "author": "mj.bandeyu.com",
+    "description": "MJ 镜像充值/绘画服务",
+    "category": "design",
+    "source": "others",
+    "url": "https://mj.bandeyu.com/getAi/payMember",
+    "subcategory": "AI 生图与画布",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "RunningHub Explore",
+    "author": "runninghub.ai",
+    "description": "AI 创作灵感与热门作品社区",
+    "category": "design",
+    "source": "others",
+    "url": "https://www.runninghub.ai/explore",
+    "subcategory": "AI 生图与画布",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "ttmouse-豆爸UnImage | Visual Reverse Engineering",
+    "author": "unimage.vercel.app",
+    "description": "UnImage 视觉逆向工程工具，分析图像生成背后的技术细节",
+    "category": "design",
+    "source": "others",
+    "url": "https://unimage.vercel.app/",
+    "subcategory": "AI 生图与画布",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "Upscayl - 无损放大照片",
+    "author": "upscayl",
+    "description": "免费开源 AI 图像放大工具",
+    "category": "design",
+    "source": "others",
+    "url": "https://github.com/upscayl/upscayl",
+    "subcategory": "图像修复与处理",
+    "kinds": [
+      "repo"
+    ]
+  },
+  {
+    "name": "Gemini水印去除神器",
+    "author": "allenk",
+    "description": "谷歌 Gemini 水印去除工具",
+    "category": "design",
+    "source": "others",
+    "url": "https://github.com/allenk/GeminiWatermarkTool",
+    "subcategory": "图像修复与处理",
+    "kinds": [
+      "repo"
+    ]
+  },
+  {
+    "name": "banana-slides - AI PPT生成器",
+    "author": "Anionex",
+    "description": "基于 Nano Banana Pro 的 AI 原生 PPT 生成应用",
+    "category": "dataviz",
+    "source": "others",
+    "url": "https://github.com/Anionex/banana-slides",
+    "subcategory": "AI 演示文稿 / PPT",
+    "kinds": [
+      "repo"
+    ]
+  },
+  {
+    "name": "node-banana - Nano Banana编辑器",
+    "author": "shrimbly",
+    "description": "Nano Banana 的 Node 编辑器",
+    "category": "design",
+    "source": "others",
+    "url": "https://github.com/shrimbly/node-banana",
+    "subcategory": "图像生成与编辑",
+    "kinds": [
+      "repo"
+    ]
+  },
+  {
+    "name": "baoyu-design",
+    "author": "JimLiu",
+    "description": "宝玉AI设计工具集，提供多种AI辅助设计能力和组件库",
+    "category": "design",
+    "source": "others",
+    "url": "https://github.com/JimLiu/baoyu-design",
+    "subcategory": "海报与可编辑设计",
+    "kinds": [
+      "repo",
+      "skill"
+    ]
+  },
+  {
+    "name": "gemini-skill",
+    "author": "WJZ-P",
+    "description": "Gemini 画图 MCP 和 Skill，支持 OpenClaw 等 Agent 调用 Gemini 图像生成",
+    "category": "design",
+    "source": "others",
+    "url": "https://github.com/WJZ-P/gemini-skill",
+    "subcategory": "图像生成与编辑",
+    "kinds": [
+      "repo",
+      "skill",
+      "mcp"
+    ]
+  },
+  {
+    "name": "image2-studio",
+    "author": "chentianxiong123",
+    "description": "AI 图片生成与编辑桌面工具：文生图 + 图文生图（编辑），基于 CustomTkinter，兼容 OpenAI 格式 API",
+    "category": "design",
+    "source": "others",
+    "url": "https://github.com/chentianxiong123/image2-studio",
+    "subcategory": "图像生成与编辑",
+    "kinds": [
+      "repo",
+      "app"
+    ]
+  },
+  {
+    "name": "Editable-Design - 可编辑视觉设计",
+    "author": "yejy53",
+    "description": "Agent 驱动的可编辑视觉设计项目，用 Codex Skill 生成海报、信息图、论文流程图与 PPTX，文本与图层可编辑并支持设计重放。",
+    "category": "design",
+    "source": "others",
+    "url": "https://github.com/yejy53/Editable-Design",
+    "subcategory": "海报与可编辑设计",
+    "kinds": [
+      "repo",
+      "skill"
+    ]
+  },
+  {
+    "name": "openpencil",
+    "author": "ZSeven-W",
+    "description": "首个开源 AI 原生矢量设计工具，Design as Code 理念",
+    "category": "design",
+    "source": "others",
+    "url": "https://github.com/ZSeven-W/openpencil",
+    "subcategory": "矢量与界面设计",
+    "kinds": [
+      "repo"
+    ]
+  },
+  {
+    "name": "gemini-watermark-remover",
+    "author": "journey-ad",
+    "description": "纯浏览器端 Gemini 图像无损去水印：数学精确的反向 Alpha 混合算法",
+    "category": "design",
+    "source": "others",
+    "url": "https://github.com/journey-ad/gemini-watermark-remover",
+    "subcategory": "图像修复与处理",
+    "kinds": [
+      "repo"
+    ]
+  },
+  {
+    "name": "poster-studio",
+    "author": "joeseesun",
+    "description": "乔木画布：小红书封面、知识卡片、社媒海报设计工作台",
+    "category": "design",
+    "source": "others",
+    "url": "https://github.com/joeseesun/poster-studio",
+    "subcategory": "海报与可编辑设计",
+    "kinds": [
+      "repo"
+    ]
+  },
+  {
+    "name": "封面生成——一套封面制作和x、微信公众号排版工具",
+    "author": "eternityspring",
+    "description": "一套封面制作 + 公众号排版工具，生成文章封面、微信公众号排版",
+    "category": "design",
+    "source": "others",
+    "url": "https://github.com/eternityspring/article-tools",
+    "subcategory": "海报与可编辑设计",
+    "kinds": [
+      "repo"
+    ]
+  },
+  {
+    "name": "vane-gpt-image-skills",
+    "author": "VaneAi888",
+    "description": "韦恩Vane的GPT Image 2.6生图Skill合集：照片转动态表情包(12画风x6主题)+电影级海报设计(36版式)，Python/Codex，MIT",
+    "category": "design",
+    "source": "others",
+    "url": "https://github.com/VaneAi888/vane-gpt-image-skills",
+    "subcategory": "图像生成与编辑",
+    "kinds": [
+      "repo",
+      "skill"
+    ]
+  },
+  {
+    "name": "qiaomu-codex-imagegen",
+    "author": "joeseesun",
+    "description": "乔木Codex生图skill：让任何Agent调用Codex内置生图，MCP+CLI+Skill三种方式，24类场景模板/48预设/20位Mondo海报风格，小红书/视频封面技巧，防编造事实规则",
+    "category": "design",
+    "source": "others",
+    "url": "https://github.com/joeseesun/qiaomu-codex-imagegen",
+    "subcategory": "图像生成与编辑",
+    "kinds": [
+      "repo",
+      "skill",
+      "mcp"
+    ]
+  },
+  {
+    "name": "Stitch - Google AI设计",
+    "author": "stitch.withgoogle.com",
+    "description": "Google AI 设计工具 Stitch",
+    "category": "design",
+    "source": "others",
+    "url": "https://stitch.withgoogle.com/",
+    "subcategory": "海报·封面·视觉设计",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "Creao 电商产品视觉设计",
+    "author": "youmind.com",
+    "description": "Creao：电商产品视觉设计系统",
+    "category": "design",
+    "source": "others",
+    "url": "https://youmind.com/s/WMga3RDhTGtwaw",
+    "subcategory": "海报·封面·视觉设计",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "OpenPencil 官网",
+    "author": "op.zseven.tech",
+    "description": "OpenPencil 官方网站，Design as Code 在线版",
+    "category": "design",
+    "source": "others",
+    "url": "https://op.zseven.tech/",
+    "subcategory": "海报·封面·视觉设计",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "小红书封面生成器",
+    "author": "cover.qiaomu.ai",
+    "description": "乔木出品的小红书封面生成器，快速制作笔记封面",
+    "category": "design",
+    "source": "others",
+    "url": "https://cover.qiaomu.ai/",
+    "subcategory": "海报·封面·视觉设计",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "小红书封面生成器 - 3分钟搞定专业封面",
+    "author": "xhs.haha.ai",
+    "description": "小红书封面生成器，3 分钟搞定专业封面",
+    "category": "design",
+    "source": "others",
+    "url": "https://xhs.haha.ai/",
+    "subcategory": "海报·封面·视觉设计",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "Markdown海报生成器",
+    "author": "md.hi-dhl.com",
+    "description": "Markdown 海报生成器",
+    "category": "design",
+    "source": "others",
+    "url": "https://md.hi-dhl.com/",
+    "subcategory": "海报·封面·视觉设计",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "X CARD Image Generator",
+    "author": "youware.app",
+    "description": "X CARD 图像生成器，生成 X 风格卡片图",
+    "category": "design",
+    "source": "others",
+    "url": "https://youware.app/project/dv5x5gtyb3",
+    "subcategory": "海报·封面·视觉设计",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "MD2Card - Markdown 转知识卡片工具",
+    "author": "md2card.cn",
+    "description": "Markdown 转知识卡片工具",
+    "category": "design",
+    "source": "others",
+    "url": "https://md2card.cn/zh/editor",
+    "subcategory": "海报·封面·视觉设计",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "封面设计生成器 | 小红书与公众号",
+    "author": "share.wuwo.casa",
+    "description": "小红书/公众号封面设计",
+    "category": "design",
+    "source": "others",
+    "url": "https://share.wuwo.casa/p/526405a",
+    "subcategory": "海报·封面·视觉设计",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "天工设计智能体 - 国内版",
+    "author": "tiangong.cn",
+    "description": "昆仑万维天工设计智能体",
+    "category": "design",
+    "source": "others",
+    "url": "https://www.tiangong.cn/design",
+    "subcategory": "海报·封面·视觉设计",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "天工设计智能体 - 海外版",
+    "author": "skywork.ai",
+    "description": "昆仑万维天工设计海外版",
+    "category": "design",
+    "source": "others",
+    "url": "https://skywork.ai/design",
+    "subcategory": "海报·封面·视觉设计",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "MD2Card - Markdown转知识卡片",
+    "author": "md2card.com",
+    "description": "Markdown 转知识卡片工具",
+    "category": "design",
+    "source": "others",
+    "url": "https://md2card.com/zh",
+    "subcategory": "海报·封面·视觉设计",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "Logo API - 为开发者提供即时公司 Logo - Logo.dev",
+    "author": "logo.dev",
+    "description": "通过 API 自动生成品牌 Logo（Logo.dev）",
+    "category": "design",
+    "source": "others",
+    "url": "https://www.logo.dev/",
+    "subcategory": "海报·封面·视觉设计",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "SVG Workflow Editor - Fixed Style Rendering",
+    "author": "editsvg.pages.dev",
+    "description": "在线将文字/图形转换为 SVG 图标",
+    "category": "design",
+    "source": "others",
+    "url": "https://editsvg.pages.dev/",
+    "subcategory": "海报·封面·视觉设计",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "文字转SVG路径在线工具 | 免费Text to SVG生成器",
+    "author": "texttosvg.app",
+    "description": "文字转 SVG 路径在线工具",
+    "category": "design",
+    "source": "others",
+    "url": "https://texttosvg.app/zh",
+    "subcategory": "海报·封面·视觉设计",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "BgSub - 移除图片背景",
+    "author": "bgsub.com",
+    "description": "无需上传图片即可移除或替换图片背景",
+    "category": "design",
+    "source": "others",
+    "url": "https://bgsub.com/webapp/",
+    "subcategory": "抠图·背景·图像处理",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "GridSlice — 九宫格切图/朋友圈切图/小红书切图 | WeChat / ins / twitter 图片分割",
+    "author": "googlecloud.de5.net",
+    "description": "九宫格切图工具，支持微信朋友圈、小红书、ins、twitter 图片分割",
+    "category": "design",
+    "source": "others",
+    "url": "https://googlecloud.de5.net/",
+    "subcategory": "抠图·背景·图像处理",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "AI Image Background Generator",
+    "author": "aiimagebg.com",
+    "description": "AI 图像背景生成工具",
+    "category": "design",
+    "source": "others",
+    "url": "https://aiimagebg.com/zh",
+    "subcategory": "抠图·背景·图像处理",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "BgSub - 消除/替换图像背景",
+    "author": "zh.bgsub.com",
+    "description": "无需上传即可消除或替换图像背景",
+    "category": "design",
+    "source": "others",
+    "url": "https://zh.bgsub.com/",
+    "subcategory": "抠图·背景·图像处理",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "Pixian.AI - 去除图片背景",
+    "author": "pixian.ai",
+    "description": "免费去除图片背景，无需注册",
+    "category": "design",
+    "source": "others",
+    "url": "https://pixian.ai/",
+    "subcategory": "抠图·背景·图像处理",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "一键抠图 - ezremove.ai",
+    "author": "ezremove.ai",
+    "description": "免费一键抠图神器",
+    "category": "design",
+    "source": "others",
+    "url": "https://ezremove.ai/zh/",
+    "subcategory": "抠图·背景·图像处理",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "Pixelcut - 背景去除器",
+    "author": "pixelcut.ai",
+    "description": "AI 背景去除工具",
+    "category": "design",
+    "source": "others",
+    "url": "https://www.pixelcut.ai/t/background-remover",
+    "subcategory": "抠图·背景·图像处理",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "Remove.bg - 在线抠图",
+    "author": "remove.bg",
+    "description": "在线抠图软件，图片去除背景",
+    "category": "design",
+    "source": "others",
+    "url": "https://www.remove.bg/zh",
+    "subcategory": "抠图·背景·图像处理",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "ARC官网 - 腾讯人像修复",
+    "author": "arc.tencent.com",
+    "description": "腾讯 AI 人像修复工具",
+    "category": "design",
+    "source": "others",
+    "url": "https://arc.tencent.com/zh/login",
+    "subcategory": "抠图·背景·图像处理",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "GridMaker - 图片网格切割",
+    "author": "gridmaker.co",
+    "description": "Instagram 九宫格图片制作工具",
+    "category": "design",
+    "source": "others",
+    "url": "https://gridmaker.co/zh-CN",
+    "subcategory": "抠图·背景·图像处理",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "TinyPNG - 图片压缩",
+    "author": "tinypng.com",
+    "description": "压缩 AVIF/WebP/PNG/JPEG 图片",
+    "category": "design",
+    "source": "others",
+    "url": "https://tinypng.com/",
+    "subcategory": "抠图·背景·图像处理",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "图片切割工具 - 九宫格",
+    "author": "lanren.work",
+    "description": "免费在线切割图片九宫格",
+    "category": "design",
+    "source": "others",
+    "url": "https://www.lanren.work/image/split.html",
+    "subcategory": "抠图·背景·图像处理",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "红熊猫图片压缩",
+    "author": "flo.host",
+    "description": "图片和 GIF 在线压缩",
+    "category": "design",
+    "source": "others",
+    "url": "https://flo.host/30g0lXN/",
+    "subcategory": "抠图·背景·图像处理",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "红熊猫图片批量压缩",
+    "author": "flo.host",
+    "description": "批量图片和 GIF 压缩",
+    "category": "design",
+    "source": "others",
+    "url": "https://flo.host/O7CL9FM/",
+    "subcategory": "抠图·背景·图像处理",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "Adobe Photoshop",
+    "author": "photoshop.adobe.com",
+    "description": "Adobe 在线版 Photoshop",
+    "category": "design",
+    "source": "others",
+    "url": "https://photoshop.adobe.com/",
+    "subcategory": "AI 生图与画布",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "MarkCut - 快速去除Gemini水印",
+    "author": "markcut.com",
+    "description": "快速去除 Gemini 图片水印",
+    "category": "design",
+    "source": "others",
+    "url": "https://markcut.com/zh/gemini",
+    "subcategory": "去水印与画质处理",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "Unwatermark AI - 去视频水印",
+    "author": "unwatermark.ai",
+    "description": "免费在线去除视频水印，无需注册",
+    "category": "video",
+    "source": "others",
+    "url": "https://unwatermark.ai/video-watermark-remover/",
+    "subcategory": "视频剪辑与编辑",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "Magic Eraser - 图片去水印",
+    "author": "magiceraser.org",
+    "description": "图片去水印工具（Magic Eraser）",
+    "category": "design",
+    "source": "others",
+    "url": "https://magiceraser.org/",
+    "subcategory": "去水印与画质处理",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "cleanup.pictures",
+    "author": "cleanup.pictures",
+    "description": "cleanup.pictures - AI 擦除照片中的物体/人/水印并自动修补背景",
+    "category": "design",
+    "source": "others",
+    "url": "https://cleanup.pictures",
+    "subcategory": "去水印与画质处理",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "Gemini Watermark Remover",
+    "author": "banana.ovo.re",
+    "description": "Gemini 无损去水印工具",
+    "category": "design",
+    "source": "others",
+    "url": "https://banana.ovo.re/",
+    "subcategory": "去水印与画质处理",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "SlideDeckCleaner - 幻灯片去水印",
+    "author": "slidedeckcleaner.com",
+    "description": "从 NotebookLM 幻灯片中移除水印",
+    "category": "design",
+    "source": "others",
+    "url": "https://www.slidedeckcleaner.com/zh/",
+    "subcategory": "去水印与画质处理",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "SynthID去水印工具",
+    "author": "removemysynthid.com",
+    "description": "移除 AI 生成图片的 SynthID 水印",
+    "category": "design",
+    "source": "others",
+    "url": "https://removemysynthid.com/tools/images",
+    "subcategory": "去水印与画质处理",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "ClearCat - 灵猫去水印",
+    "author": "clearcat.lingxiangtools.top",
+    "description": "AI 智能水印去除工具，在线图片去水印",
+    "category": "design",
+    "source": "others",
+    "url": "https://clearcat.lingxiangtools.top/gemini-removal",
+    "subcategory": "去水印与画质处理",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "图片去水印ARKTHINKER",
+    "author": "arkthinker.com",
+    "description": "图片去水印在线工具",
+    "category": "design",
+    "source": "others",
+    "url": "https://www.arkthinker.com/zh/watermark-remover/editor/",
+    "subcategory": "去水印与画质处理",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "AIVA - AI作曲助手",
+    "author": "aiva.ai",
+    "description": "250+ 风格 AI 作曲，支持 MIDI/WAV 下载，可商用",
+    "category": "music",
+    "source": "others",
+    "url": "https://www.aiva.ai/",
+    "subcategory": "AI 音乐生成",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "Beatoven.ai - AI情绪音乐",
+    "author": "beatoven.ai",
+    "description": "AI 按情绪/场景生成免版税配乐",
+    "category": "music",
+    "source": "others",
+    "url": "https://www.beatoven.ai/",
+    "subcategory": "AI 音乐生成",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "Boomy - AI快速创作",
+    "author": "boomy.com",
+    "description": "30 秒生成歌曲，可发布到 Spotify/Apple Music 等流媒体",
+    "category": "music",
+    "source": "others",
+    "url": "https://boomy.com/",
+    "subcategory": "AI 音乐生成",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "Ecrett Music - AI背景乐",
+    "author": "ecretrmusic.com",
+    "description": "AI 背景乐生成，按情绪和场景选择",
+    "category": "music",
+    "source": "others",
+    "url": "https://ecretrmusic.com/",
+    "subcategory": "AI 音乐生成",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "Google MusicLM",
+    "author": "google-research.github.io",
+    "description": "谷歌 MusicLM 论文与示例",
+    "category": "music",
+    "source": "others",
+    "url": "https://google-research.github.io/seanet/musiclm/",
+    "subcategory": "AI 音乐生成",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "Mubert - AI背景音乐",
+    "author": "mubert.com",
+    "description": "AI 背景音乐生成，适用于视频/播客/游戏，免版税",
+    "category": "music",
+    "source": "others",
+    "url": "https://mubert.com/",
+    "subcategory": "AI 音乐生成",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "MusicGen - Meta开源",
+    "author": "facebookresearch",
+    "description": "Meta 开源 MusicGen 文本到音乐生成模型",
+    "category": "music",
+    "source": "others",
+    "url": "https://github.com/facebookresearch/audiocraft",
+    "subcategory": "AI 音乐生成",
+    "kinds": [
+      "repo"
+    ]
+  },
+  {
+    "name": "Riffusion - AI实时音乐",
+    "author": "riffusion.com",
+    "description": "AI 实时生成音乐视频，Stable Diffusion+声谱图",
+    "category": "music",
+    "source": "others",
+    "url": "https://www.riffusion.com/",
+    "subcategory": "AI 音乐生成",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "Soundraw - AI配乐生成",
+    "author": "soundraw.io",
+    "description": "AI 生成无版权配乐，支持混合风格，永久商业授权",
+    "category": "music",
+    "source": "others",
+    "url": "https://soundraw.io/",
+    "subcategory": "AI 音乐生成",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "Stable Audio - AI音乐音效",
+    "author": "stableaudio.com",
+    "description": "Stability AI 出品，生成音乐和音效",
+    "category": "music",
+    "source": "others",
+    "url": "https://www.stableaudio.com/",
+    "subcategory": "AI 音乐生成",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "Suno AI - 免费AI音乐生成器",
+    "author": "suno.com",
+    "description": "一键生成完整歌曲（人声+歌词+制作），，付费可商用",
+    "category": "music",
+    "source": "others",
+    "url": "https://suno.com/",
+    "subcategory": "AI 音乐生成",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "Tunee - AI音乐&MV生成器",
+    "author": "tunee.ai",
+    "description": "音乐智能体：对话式创作+MV 生成+声音克隆+音轨分离",
+    "category": "music",
+    "source": "others",
+    "url": "https://www.tunee.ai/",
+    "subcategory": "AI 音乐生成",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "Udio - AI音乐生成平台",
+    "author": "udio.com",
+    "description": "AI 音乐创作，高质量歌曲生成",
+    "category": "music",
+    "source": "others",
+    "url": "https://www.udio.com/",
+    "subcategory": "AI 音乐生成",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "百度爱音乐AI",
+    "author": "ai.music.baidu.com",
+    "description": "百度 AI 音乐创作平台",
+    "category": "music",
+    "source": "others",
+    "url": "https://ai.music.baidu.com/",
+    "subcategory": "AI 音乐生成",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "网易天音 - AI音乐创作",
+    "author": "tianyin.163.com",
+    "description": "网易一站式 AI 音乐创作工具",
+    "category": "music",
+    "source": "others",
+    "url": "https://tianyin.163.com/",
+    "subcategory": "AI 音乐生成",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "腾讯Xingye - AI音乐",
+    "author": "xingye.tencent.com",
+    "description": "腾讯 AI 音乐创作平台",
+    "category": "music",
+    "source": "others",
+    "url": "https://xingye.tencent.com/",
+    "subcategory": "AI 音乐生成",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "阿里通义天音",
+    "author": "tongyi.aliyun.com",
+    "description": "阿里云 AI 音乐生成",
+    "category": "music",
+    "source": "others",
+    "url": "https://tongyi.aliyun.com/tianyin",
+    "subcategory": "AI 音乐生成",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "ACE Studio - AI歌手",
+    "author": "ace-studio.tsinghua-singgroup.cn",
+    "description": "清华团队 AI 歌手，逼真歌声合成",
+    "category": "music",
+    "source": "others",
+    "url": "https://ace-studio.tsinghua-singgroup.cn/",
+    "subcategory": "歌声合成与 AI 歌手",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "Synthesizer V - AI歌手",
+    "author": "dreamtonics.com",
+    "description": "AI 虚拟歌手软件，高精度歌声合成",
+    "category": "music",
+    "source": "others",
+    "url": "https://dreamtonics.com/synthesizerv/",
+    "subcategory": "歌声合成与 AI 歌手",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "Vocaloid - AI歌手",
+    "author": "vocaloid.com.cn",
+    "description": "Yamaha 虚拟歌姬软件",
+    "category": "music",
+    "source": "others",
+    "url": "https://www.vocaloid.com.cn/",
+    "subcategory": "歌声合成与 AI 歌手",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "XStudio - AI歌声合成",
+    "author": "xstudio.music.thu.ai",
+    "description": "西安交大 AI 歌声合成",
+    "category": "music",
+    "source": "others",
+    "url": "https://xstudio.music.thu.ai/",
+    "subcategory": "歌声合成与 AI 歌手",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "ElevenLabs 语音隔离器",
+    "author": "elevenlabs.io",
+    "description": "免费语音隔离器和背景噪音消除器",
+    "category": "music",
+    "source": "others",
+    "url": "https://elevenlabs.io/voice-isolator",
+    "subcategory": "音频处理与音轨分离",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "TransPocket - 免费音频转文本",
+    "author": "transpocket.com",
+    "description": "免费音频转文本转录",
+    "category": "music",
+    "source": "others",
+    "url": "https://transpocket.com/",
+    "subcategory": "音频处理与音轨分离",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "Fadr - AI混音工具",
+    "author": "fadr.com",
+    "description": "AI 自动混音、采样识别、节拍匹配",
+    "category": "music",
+    "source": "others",
+    "url": "https://fadr.com/",
+    "subcategory": "音频处理与音轨分离",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "Kits.ai - AI歌声克隆",
+    "author": "kits.ai",
+    "description": "AI 歌声克隆、语音转换、歌手库",
+    "category": "music",
+    "source": "others",
+    "url": "https://kits.ai/",
+    "subcategory": "音频处理与音轨分离",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "Lalal.ai - AI人声分离",
+    "author": "lalal.ai",
+    "description": "AI 人声/伴奏分离、音轨分割、变声克隆、降噪清洗",
+    "category": "music",
+    "source": "others",
+    "url": "https://www.lalal.ai/",
+    "subcategory": "音频处理与音轨分离",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "Landr - AI母带处理",
+    "author": "landr.com",
+    "description": "AI 自动母带处理，提升音质",
+    "category": "music",
+    "source": "others",
+    "url": "https://landr.com/",
+    "subcategory": "音频处理与音轨分离",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "Moises - AI音乐工具",
+    "author": "moises.ai",
+    "description": "AI 音轨分离、变速变调、识别和弦",
+    "category": "music",
+    "source": "others",
+    "url": "https://moises.ai/",
+    "subcategory": "音频处理与音轨分离",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "iZotope - AI音频工具",
+    "author": "izotope.com",
+    "description": "AI 音频修复、母带、混音工具",
+    "category": "music",
+    "source": "others",
+    "url": "https://www.izotope.com/en/products.html",
+    "subcategory": "音频处理与音轨分离",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "Memo AI | AI 驱动的 All in One 本地音视频转文字，字幕翻译，语音合成以及 AI 总结思维导图生成工具",
+    "author": "memo.ac",
+    "description": "音视频转文字/字幕翻译/AI 总结",
+    "category": "music",
+    "source": "others",
+    "url": "https://memo.ac/zh/",
+    "subcategory": "音频处理与音轨分离",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "在线免费文字转语音 - TTSMaker官网",
+    "author": "ttsmaker.cn",
+    "description": "马克配音官网",
+    "category": "music",
+    "source": "others",
+    "url": "https://ttsmaker.cn/",
+    "subcategory": "文本转语音与配音",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "LazyTyper官网 - 免费精准的Whisper语音输入，支持中英日韩等多语言混输",
+    "author": "lazytyper.com",
+    "description": "免费精准的 Whisper 语音输入，支持中英日韩等多语言混输",
+    "category": "music",
+    "source": "others",
+    "url": "https://lazytyper.com/zh",
+    "subcategory": "文本转语音与配音",
+    "kinds": [
+      "web",
+      "app"
+    ]
+  },
+  {
+    "name": "讯飞智作",
+    "author": "peiyin.xunfei.cn",
+    "description": "文字转语音、语音合成、一站式配音服务",
+    "category": "music",
+    "source": "others",
+    "url": "https://peiyin.xunfei.cn/",
+    "subcategory": "文本转语音与配音",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "AI音箱 - 免费专业文字转语音",
+    "author": "ai-speaker.net",
+    "description": "免费专业 TTS 生成器",
+    "category": "music",
+    "source": "others",
+    "url": "https://ai-speaker.net/",
+    "subcategory": "文本转语音与配音",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "FlowSpeech - 免费AI播客生成器",
+    "author": "listenhub.ai",
+    "description": "免费 AI 播客生成器，说人话的 TTS",
+    "category": "music",
+    "source": "others",
+    "url": "https://listenhub.ai/zh",
+    "subcategory": "文本转语音与配音",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "Kokoro TTS",
+    "author": "kokorottsai.com",
+    "description": "8200 万参数先进 AI 文本转语音模型",
+    "category": "music",
+    "source": "others",
+    "url": "https://kokorottsai.com/zh",
+    "subcategory": "文本转语音与配音",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "Noiz AI - 免费AI配音",
+    "author": "noiz.ai",
+    "description": "免费 AI 配音神器，文本转语音&AI 声音生成",
+    "category": "music",
+    "source": "others",
+    "url": "https://noiz.ai/tts/creation",
+    "subcategory": "文本转语音与配音",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "TTS Online - 海豚AI",
+    "author": "ttson.cn",
+    "description": "海豚 AI 文本转语音",
+    "category": "music",
+    "source": "others",
+    "url": "https://www.ttson.cn/",
+    "subcategory": "文本转语音与配音",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "Text To Speech - TTSGPT",
+    "author": "ttsgpt.cn",
+    "description": "在线文本转语音",
+    "category": "music",
+    "source": "others",
+    "url": "http://www.ttsgpt.cn/",
+    "subcategory": "文本转语音与配音",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "Text To Speech - 在线文本转语音",
+    "author": "text-to-speech.cn",
+    "description": "中文在线文本转语音服务",
+    "category": "music",
+    "source": "others",
+    "url": "https://www.text-to-speech.cn/",
+    "subcategory": "文本转语音与配音",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "免费文本到语音在线转换器工具",
+    "author": "text-to-speech.online",
+    "description": "免费在线文本转语音工具",
+    "category": "music",
+    "source": "others",
+    "url": "https://www.text-to-speech.online/",
+    "subcategory": "文本转语音与配音",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "在线免费文字转语音 - TTSMaker",
+    "author": "ttsmaker.com",
+    "description": "马克配音，免费文字转语音",
+    "category": "music",
+    "source": "others",
+    "url": "https://ttsmaker.com/zh-cn",
+    "subcategory": "文本转语音与配音",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "在线文本朗读工具",
+    "author": "textreader.cn",
+    "description": "免费文字转语音平台",
+    "category": "music",
+    "source": "others",
+    "url": "https://textreader.cn/",
+    "subcategory": "文本转语音与配音",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "文本转语音 - TTS服务",
+    "author": "t.leftsite.cn",
+    "description": "TTS 文本转语音服务",
+    "category": "music",
+    "source": "others",
+    "url": "https://t.leftsite.cn/",
+    "subcategory": "文本转语音与配音",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "海螺语音",
+    "author": "hailuoai.com",
+    "description": "海螺语音，让文字栩栩如声",
+    "category": "music",
+    "source": "others",
+    "url": "https://hailuoai.com/audio",
+    "subcategory": "文本转语音与配音",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "讯飞配音",
+    "author": "peiyin.xunfei.cn",
+    "description": "在线制作配音：促销配音、叫卖录音、广告宣传片配音",
+    "category": "music",
+    "source": "others",
+    "url": "https://peiyin.xunfei.cn/make",
+    "subcategory": "文本转语音与配音",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "ElevenLabs",
+    "author": "elevenlabs.io",
+    "description": "免费 AI 语音生成器和语音代理平台",
+    "category": "music",
+    "source": "others",
+    "url": "https://elevenlabs.io/",
+    "subcategory": "声音克隆与语音平台",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "KikiVoice - 免费AI声音克隆",
+    "author": "kikivoice.ai",
+    "description": "免费在线 AI 声音克隆",
+    "category": "music",
+    "source": "others",
+    "url": "https://kikivoice.ai/ai-voice-cloning/zh-cn",
+    "subcategory": "声音克隆与语音平台",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "NiceVoice - 免费AI声音克隆",
+    "author": "nicevoice.org",
+    "description": "免费 AI 声音克隆工具",
+    "category": "music",
+    "source": "others",
+    "url": "https://nicevoice.org/zh",
+    "subcategory": "声音克隆与语音平台",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "Resemble AI",
+    "author": "resemble.ai",
+    "description": "企业级 AI 语音生成器和 Deepfake 检测",
+    "category": "music",
+    "source": "others",
+    "url": "https://www.resemble.ai/",
+    "subcategory": "声音克隆与语音平台",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "CosyVoice",
+    "author": "QwenAudio",
+    "description": "阿里通义千问开源多语言语音生成模型，23.3k star，支持零样本TTS、语音克隆、语音转换",
+    "category": "music",
+    "source": "others",
+    "url": "https://github.com/QwenAudio/CosyVoice",
+    "subcategory": "开源语音与音乐模型",
+    "kinds": [
+      "repo",
+      "skill"
+    ]
+  },
+  {
+    "name": "Ming-3.0 语音模型合集",
+    "author": "huggingface.co",
+    "description": "Ming-3.0 语音模型合集 - 含TTS/ASR/Audio",
+    "category": "music",
+    "source": "others",
+    "url": "https://huggingface.co/collections/inclusionAI/ming-30",
+    "subcategory": "开源语音与音乐模型",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "Google AI Studio",
+    "author": "aistudio.google.com",
+    "description": "Google AI Studio 开发平台",
+    "category": "chat",
+    "source": "others",
+    "url": "https://aistudio.google.com/",
+    "subcategory": "模型调试与开发",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "ACE-Step-1.5",
+    "author": "ace-step",
+    "description": "ACE-Step 1.5 - 最强开源本地音乐生成模型(text2music)，支持 Mac/AMD/Intel/CUDA，含 Gradio/API/训练/Docker，MIT协议",
+    "category": "music",
+    "source": "others",
+    "url": "https://github.com/ace-step/ACE-Step-1.5",
+    "subcategory": "开源语音与音乐模型",
+    "kinds": [
+      "repo"
+    ]
+  },
+  {
+    "name": "Confucius4-TTS",
+    "author": "netease-youdao",
+    "description": "网易有道 Confucius4 TTS 语音合成",
+    "category": "music",
+    "source": "others",
+    "url": "https://github.com/netease-youdao/Confucius4-TTS",
+    "subcategory": "开源语音与音乐模型",
+    "kinds": [
+      "repo"
+    ]
+  },
+  {
+    "name": "IndexTTS2 B站开源TTS语音",
+    "author": "index-tts",
+    "description": "IndexTTS2 B 站开源 TTS 语音",
+    "category": "music",
+    "source": "others",
+    "url": "https://github.com/index-tts/index-tts/blob/main/docs/README_zh.md",
+    "subcategory": "开源语音与音乐模型",
+    "kinds": [
+      "repo"
+    ]
+  },
+  {
+    "name": "MOSS-TTS-Nano",
+    "author": "OpenMOSS",
+    "description": "MOSS-TTS-Nano - OpenMOSS开源0.1B参数多语言TTS，支持CPU实时推理、语音克隆与48kHz立体声生成，适合轻量部署。",
+    "category": "music",
+    "source": "others",
+    "url": "https://github.com/OpenMOSS/MOSS-TTS-Nano",
+    "subcategory": "开源语音与音乐模型",
+    "kinds": [
+      "repo"
+    ]
+  },
+  {
+    "name": "OmniVoice",
+    "author": "k2-fsa",
+    "description": "OmniVoice - k2-fsa 开源高质量语音克隆TTS，支持600+语言、声音设计与细粒度控制，扩散语言模型架构，RTF低至0.025。",
+    "category": "music",
+    "source": "others",
+    "url": "https://github.com/k2-fsa/OmniVoice",
+    "subcategory": "开源语音与音乐模型",
+    "kinds": [
+      "repo"
+    ]
+  },
+  {
+    "name": "index-tts-lora",
+    "author": "asr-pub",
+    "description": "index-tts 的 LoRA 微调：增强韵律与自然度，支持单/多说话人",
+    "category": "music",
+    "source": "others",
+    "url": "https://github.com/asr-pub/index-tts-lora",
+    "subcategory": "开源语音与音乐模型",
+    "kinds": [
+      "repo"
+    ]
+  },
+  {
+    "name": "chatterbox,SoTA 开源 TTS,下载chatterbox的源码_GitHub_帮酷",
+    "author": "resemble-ai",
+    "description": "chatterbox SoTA 开源 TTS，含源码下载",
+    "category": "music",
+    "source": "others",
+    "url": "https://github.com/resemble-ai/chatterbox",
+    "subcategory": "开源语音与音乐模型",
+    "kinds": [
+      "repo"
+    ]
+  },
+  {
+    "name": "VoiceStudio",
+    "author": "debpalash",
+    "description": "VoiceStudio：本地开源语音工作台，主打替代ElevenLabs",
+    "category": "music",
+    "source": "others",
+    "url": "https://github.com/debpalash/VoiceStudio",
+    "subcategory": "开源语音与音乐模型",
+    "kinds": [
+      "repo"
+    ]
+  },
+  {
+    "name": "VoxCPM",
+    "author": "OpenBMB",
+    "description": "VoxCPM 文本转语音模型：Token-free 上下文感知语音生成与真实感语音克隆",
+    "category": "music",
+    "source": "others",
+    "url": "https://github.com/OpenBMB/VoxCPM",
+    "subcategory": "开源语音与音乐模型",
+    "kinds": [
+      "repo"
+    ]
+  },
+  {
+    "name": "简洁美观网页设计 | Qwen",
+    "author": "chat.qwen.ai",
+    "description": "Qwen 网页设计提示词示例",
+    "category": "prompts",
+    "source": "others",
+    "url": "https://chat.qwen.ai/s/d4a38cbd-2ab9-4fff-a953-80d66caada80",
+    "subcategory": "提示词库与社区",
+    "kinds": [
+      "web",
+      "resource"
+    ]
+  },
+  {
+    "name": "awesome-gpt-image-2-prompts",
+    "author": "EvoLinkAI",
+    "description": "GPT Image 2 精选提示词合集",
+    "category": "prompts",
+    "source": "others",
+    "url": "https://github.com/EvoLinkAI/awesome-gpt-image-2-prompts",
+    "subcategory": "提示词库与社区",
+    "kinds": [
+      "repo",
+      "resource"
+    ]
+  },
+  {
+    "name": "banana gpt-iamge-2提示词图鉴",
+    "author": "veosoragen.com",
+    "description": "GPT Image 2 提示词图鉴",
+    "category": "prompts",
+    "source": "others",
+    "url": "https://veosoragen.com/",
+    "subcategory": "提示词库与社区",
+    "kinds": [
+      "web",
+      "resource"
+    ]
+  },
+  {
+    "name": "image2prompt - 图像转提示词",
+    "author": "image2prompt.net",
+    "description": "免费图像转提示词工具",
+    "category": "prompts",
+    "source": "others",
+    "url": "https://image2prompt.net/zh/",
+    "subcategory": "提示词库与社区",
+    "kinds": [
+      "web",
+      "resource"
+    ]
+  },
+  {
+    "name": "图片提示词生成",
+    "author": "imageprompt.org",
+    "description": "将创意转化为完美 AI 艺术反向提示词",
+    "category": "prompts",
+    "source": "others",
+    "url": "https://imageprompt.org/zh",
+    "subcategory": "提示词库与社区",
+    "kinds": [
+      "web",
+      "resource"
+    ]
+  },
+  {
+    "name": "AIHub - AI提示词工具和网站集合",
+    "author": "aihub.cn",
+    "description": "AI 提示词/指令工具与网站集合",
+    "category": "prompts",
+    "source": "others",
+    "url": "https://www.aihub.cn/prompts/",
+    "subcategory": "提示词库与社区",
+    "kinds": [
+      "web",
+      "resource"
+    ]
+  },
+  {
+    "name": "DeepSeek Prompt Library",
+    "author": "api-docs.deepseek.com",
+    "description": "DeepSeek 官方提示词库",
+    "category": "prompts",
+    "source": "others",
+    "url": "https://api-docs.deepseek.com/zh-cn/prompt-library",
+    "subcategory": "提示词库与社区",
+    "kinds": [
+      "web",
+      "resource"
+    ]
+  },
+  {
+    "name": "AIART.PICS - AI图像生成提示词库",
+    "author": "aiart.pics",
+    "description": "AI 图像生成提示词库",
+    "category": "prompts",
+    "source": "others",
+    "url": "https://aiart.pics/",
+    "subcategory": "提示词库与社区",
+    "kinds": [
+      "web",
+      "resource"
+    ]
+  },
+  {
+    "name": "Awesome-Nano-Banana-images - PicoTrex",
+    "author": "PicoTrex",
+    "description": "Nano Banana 图片生成示例合集",
+    "category": "prompts",
+    "source": "others",
+    "url": "https://github.com/PicoTrex/Awesome-Nano-Banana-images",
+    "subcategory": "提示词库与社区",
+    "kinds": [
+      "repo",
+      "resource"
+    ]
+  },
+  {
+    "name": "BestPromptClub - AI Art Prompt Gallery",
+    "author": "bestpromptclub.com",
+    "description": "AI 艺术提示词图库",
+    "category": "prompts",
+    "source": "others",
+    "url": "https://www.bestpromptclub.com/",
+    "subcategory": "提示词库与社区",
+    "kinds": [
+      "web",
+      "resource"
+    ]
+  },
+  {
+    "name": "Catjourney - Amazing AI images and prompt",
+    "author": "catjourney.life",
+    "description": "AI 图片和提示词分享平台",
+    "category": "prompts",
+    "source": "others",
+    "url": "https://catjourney.life/",
+    "subcategory": "提示词库与社区",
+    "kinds": [
+      "web",
+      "resource"
+    ]
+  },
+  {
+    "name": "GPTs Leaked Prompts - linexjlin",
+    "author": "linexjlin",
+    "description": "GPTs 泄露提示词合集",
+    "category": "prompts",
+    "source": "others",
+    "url": "https://github.com/linexjlin/GPTs",
+    "subcategory": "提示词库与社区",
+    "kinds": [
+      "repo",
+      "resource"
+    ]
+  },
+  {
+    "name": "Nano Banana Pro Prompts Gallery",
+    "author": "nbpro.vercel.app",
+    "description": "Nano Banana Pro 提示词画廊",
+    "category": "prompts",
+    "source": "others",
+    "url": "https://nbpro.vercel.app/",
+    "subcategory": "提示词库与社区",
+    "kinds": [
+      "web",
+      "resource"
+    ]
+  },
+  {
+    "name": "Prompt Hunt",
+    "author": "prompthunt.com",
+    "description": "探索、创作和分享 AI 艺术的家园",
+    "category": "prompts",
+    "source": "others",
+    "url": "https://www.prompthunt.com/",
+    "subcategory": "提示词库与社区",
+    "kinds": [
+      "web",
+      "resource"
+    ]
+  },
+  {
+    "name": "Prompt Repo",
+    "author": "promptrepo.net",
+    "description": "Prompt Repo 提示词库",
+    "category": "prompts",
+    "source": "others",
+    "url": "https://www.promptrepo.net/prompts",
+    "subcategory": "提示词库与社区",
+    "kinds": [
+      "web",
+      "resource"
+    ]
+  },
+  {
+    "name": "PromptHero",
+    "author": "prompthero.com",
+    "description": "AI 图像和视频生成提示词搜索",
+    "category": "prompts",
+    "source": "others",
+    "url": "https://prompthero.com/",
+    "subcategory": "提示词库与社区",
+    "kinds": [
+      "web",
+      "resource"
+    ]
+  },
+  {
+    "name": "PromptHero中文官网",
+    "author": "promptheroes.cn",
+    "description": "AI 绘画 Prompt 提示词、关键描述词、参数指令大全",
+    "category": "prompts",
+    "source": "others",
+    "url": "https://promptheroes.cn/",
+    "subcategory": "提示词库与社区",
+    "kinds": [
+      "web",
+      "resource"
+    ]
+  },
+  {
+    "name": "Promptalot - 提示词AI绘画",
+    "author": "promptalot.com",
+    "description": "AI 绘画提示词平台",
+    "category": "prompts",
+    "source": "others",
+    "url": "https://promptalot.com/prompts",
+    "subcategory": "提示词库与社区",
+    "kinds": [
+      "web",
+      "resource"
+    ]
+  },
+  {
+    "name": "TiHUBB 时光栈 - AI Prompt",
+    "author": "tihubb.com",
+    "description": "AI 提示词分享社区",
+    "category": "prompts",
+    "source": "others",
+    "url": "https://tihubb.com/ai-prompt/",
+    "subcategory": "提示词库与社区",
+    "kinds": [
+      "web",
+      "resource"
+    ]
+  },
+  {
+    "name": "TipTip - 提示词社区",
+    "author": "tiptip.art",
+    "description": "国内 AI 提示词分享社区，支持画板展示和提示词发现",
+    "category": "prompts",
+    "source": "others",
+    "url": "https://tiptip.art/",
+    "subcategory": "提示词库与社区",
+    "kinds": [
+      "web",
+      "resource"
+    ]
+  },
+  {
+    "name": "YouMind - Nano Banana Pro Prompts",
+    "author": "youmind.com",
+    "description": "高质量 AI 提示词与图像生成",
+    "category": "prompts",
+    "source": "others",
+    "url": "https://youmind.com/zh-CN/nano-banana-pro-prompts",
+    "subcategory": "提示词库与社区",
+    "kinds": [
+      "web",
+      "resource"
+    ]
+  },
+  {
+    "name": "ai-tishici - 2025年最好的AI提示词合集",
+    "author": "holmquistc407",
+    "description": "ChatGPT、Claude、Gemini 提示词大全",
+    "category": "prompts",
+    "source": "others",
+    "url": "https://github.com/holmquistc407/ai-tishici",
+    "subcategory": "提示词库与社区",
+    "kinds": [
+      "repo",
+      "resource"
+    ]
+  },
+  {
+    "name": "arthub.ai",
+    "author": "arthub.ai",
+    "description": "AI 绘画、prompt 提示词、模型训练共享社区平台",
+    "category": "prompts",
+    "source": "others",
+    "url": "https://arthub.ai/",
+    "subcategory": "提示词库与社区",
+    "kinds": [
+      "web",
+      "resource"
+    ]
+  },
+  {
+    "name": "awesome-ai-system-prompts",
+    "author": "axtrur",
+    "description": "精选 AI 工具系统提示符集合，含 ChatGPT/Claude/Perplexity 等",
+    "category": "prompts",
+    "source": "others",
+    "url": "https://github.com/axtrur/awesome-ai-system-prompts",
+    "subcategory": "提示词库与社区",
+    "kinds": [
+      "repo",
+      "resource"
+    ]
+  },
+  {
+    "name": "awesome-prompts - songtianlun",
+    "author": "songtianlun",
+    "description": "Nano Banana 提示词合集",
+    "category": "prompts",
+    "source": "others",
+    "url": "https://github.com/songtianlun/awesome-prompts",
+    "subcategory": "提示词库与社区",
+    "kinds": [
+      "repo",
+      "resource"
+    ]
+  },
+  {
+    "name": "best-chinese-prompt",
+    "author": "K-Render",
+    "description": "K-Render 整理的 AI 提示中文秘籍，Prompt 圣经",
+    "category": "prompts",
+    "source": "others",
+    "url": "https://github.com/K-Render/best-chinese-prompt",
+    "subcategory": "提示词库与社区",
+    "kinds": [
+      "repo",
+      "resource"
+    ]
+  },
+  {
+    "name": "chatgptimage.art - Free AI Prompt Library",
+    "author": "chatgptimage.art",
+    "description": "ChatGPT/Midjourney/DALL-E 免费提示词库",
+    "category": "prompts",
+    "source": "others",
+    "url": "https://www.chatgptimage.art/",
+    "subcategory": "提示词库与社区",
+    "kinds": [
+      "web",
+      "resource"
+    ]
+  },
+  {
+    "name": "generrated.com - DALL-E 2关键词",
+    "author": "generrated.com",
+    "description": "DALL-E 2 关键词指令资源库",
+    "category": "prompts",
+    "source": "others",
+    "url": "https://generrated.com/",
+    "subcategory": "提示词库与社区",
+    "kinds": [
+      "web",
+      "resource"
+    ]
+  },
+  {
+    "name": "gpt4o-image-prompts - songguoxs",
+    "author": "songguoxs",
+    "description": "GPT-4o 图像提示词",
+    "category": "prompts",
+    "source": "others",
+    "url": "https://github.com/songguoxs/gpt4o-image-prompts",
+    "subcategory": "提示词库与社区",
+    "kinds": [
+      "repo",
+      "resource"
+    ]
+  },
+  {
+    "name": "localbanana.io - Nano Banana画廊",
+    "author": "localbanana.io",
+    "description": "免费 AI 图像提示词画廊",
+    "category": "prompts",
+    "source": "others",
+    "url": "https://www.localbanana.io/",
+    "subcategory": "提示词库与社区",
+    "kinds": [
+      "web",
+      "resource"
+    ]
+  },
+  {
+    "name": "nanobanana-showcase.com",
+    "author": "nanobanana-showcase.com",
+    "description": "Nano Banana 提示词展示库",
+    "category": "prompts",
+    "source": "others",
+    "url": "https://nanobanana-showcase.com/",
+    "subcategory": "提示词库与社区",
+    "kinds": [
+      "web",
+      "resource"
+    ]
+  },
+  {
+    "name": "nanobananaart.net",
+    "author": "nanobananaart.net",
+    "description": "Nano Banana 提示词示例",
+    "category": "prompts",
+    "source": "others",
+    "url": "https://nanobananaart.net/prompts",
+    "subcategory": "提示词库与社区",
+    "kinds": [
+      "web",
+      "resource"
+    ]
+  },
+  {
+    "name": "nanobananaprompt.org",
+    "author": "nanobananaprompt.org",
+    "description": "Nano Banana 终极 AI 提示词库",
+    "category": "prompts",
+    "source": "others",
+    "url": "https://nanobananaprompt.org/",
+    "subcategory": "提示词库与社区",
+    "kinds": [
+      "web",
+      "resource"
+    ]
+  },
+  {
+    "name": "openart.ai",
+    "author": "openart.ai",
+    "description": "AI 图像生成器、编辑器、提示词、模型训练",
+    "category": "prompts",
+    "source": "others",
+    "url": "https://openart.ai/",
+    "subcategory": "提示词库与社区",
+    "kinds": [
+      "web",
+      "resource"
+    ]
+  },
+  {
+    "name": "prompts.chat - AI Prompts Community",
+    "author": "prompts.chat",
+    "description": "AI 提示词社区",
+    "category": "prompts",
+    "source": "others",
+    "url": "https://prompts.chat/",
+    "subcategory": "提示词库与社区",
+    "kinds": [
+      "web",
+      "resource"
+    ]
+  },
+  {
+    "name": "publicprompts.art",
+    "author": "publicprompts.art",
+    "description": "公共提示词库",
+    "category": "prompts",
+    "source": "others",
+    "url": "https://www.publicprompts.art/",
+    "subcategory": "提示词库与社区",
+    "kinds": [
+      "web",
+      "resource"
+    ]
+  },
+  {
+    "name": "中文提示词秘籍 @k大说AI",
+    "author": "qddmercny4.feishu.cn",
+    "description": "Prompt 圣经，k大说AI整理的中文提示词合集",
+    "category": "prompts",
+    "source": "others",
+    "url": "https://qddmercny4.feishu.cn/sheets/shtcnMklYu0WsXEDUXXanrSEB2m",
+    "subcategory": "提示词库与社区",
+    "kinds": [
+      "web",
+      "resource"
+    ]
+  },
+  {
+    "name": "全网最热Nano Pro文生图提示词汇总",
+    "author": "lcn7iiucxqpv.feishu.cn",
+    "description": "Nano Pro 文生图提示词分类汇总",
+    "category": "prompts",
+    "source": "others",
+    "url": "https://lcn7iiucxqpv.feishu.cn/wiki/HUiEwSqQEiBihiku2FZc34NSnPc",
+    "subcategory": "提示词库与社区",
+    "kinds": [
+      "web",
+      "resource"
+    ]
+  },
+  {
+    "name": "发现 Prompt - Prompt Repo",
+    "author": "promptrepo.net",
+    "description": "Prompt Repo 提示词发现和浏览",
+    "category": "prompts",
+    "source": "others",
+    "url": "https://www.promptrepo.net/explore",
+    "subcategory": "提示词库与社区",
+    "kinds": [
+      "web",
+      "resource"
+    ]
+  },
+  {
+    "name": "各种AI工具的系统提示词",
+    "author": "x1xhlol",
+    "description": "各类 AI 工具系统提示词合集",
+    "category": "prompts",
+    "source": "others",
+    "url": "https://github.com/x1xhlol/system-prompts-and-models-of-ai-tools",
+    "subcategory": "提示词库与社区",
+    "kinds": [
+      "repo",
+      "resource"
+    ]
+  },
+  {
+    "name": "用AI解决100个问题【提示词合集】",
+    "author": "yaojingang.feishu.cn",
+    "description": "100 个常见问题对应的 AI 提示词合集",
+    "category": "prompts",
+    "source": "others",
+    "url": "https://yaojingang.feishu.cn/docx/ER4rdSlvcofCtQxttSac2Xc4nGd",
+    "subcategory": "提示词库与社区",
+    "kinds": [
+      "web",
+      "resource"
+    ]
+  },
+  {
+    "name": "精选提示词库 - Awesome Prompts",
+    "author": "prmbr.com",
+    "description": "精选 AI 提示词库",
+    "category": "prompts",
+    "source": "others",
+    "url": "https://prmbr.com/",
+    "subcategory": "提示词库与社区",
+    "kinds": [
+      "web",
+      "resource"
+    ]
+  },
+  {
+    "name": "香蕉提示 - Banana Prompts",
+    "author": "bananaprompts.fun",
+    "description": "高质量 AI 提示与创意想法分享",
+    "category": "prompts",
+    "source": "others",
+    "url": "https://bananaprompts.fun/",
+    "subcategory": "提示词库与社区",
+    "kinds": [
+      "web",
+      "resource"
+    ]
+  },
+  {
+    "name": "🍌Nano Banana 提示词案例库",
+    "author": "opennana.com",
+    "description": "Nano Banana/GPT4o/ChatGPT 提示词案例库",
+    "category": "prompts",
+    "source": "others",
+    "url": "https://opennana.com/awesome-prompt-gallery/",
+    "subcategory": "提示词库与社区",
+    "kinds": [
+      "web",
+      "resource"
+    ]
+  },
+  {
+    "name": "Nano Banana Pro 提示词大全汇总",
+    "author": "faxianai.com",
+    "description": "发现 AI - Nano Banana Pro 提示词文档下载",
+    "category": "prompts",
+    "source": "others",
+    "url": "https://www.faxianai.com/data/27624.html",
+    "subcategory": "提示词库与社区",
+    "kinds": [
+      "web",
+      "resource"
+    ]
+  },
+  {
+    "name": "通用高质量 Prompt 合集🔥",
+    "author": "xstongxue",
+    "description": "通用高质量 Prompt 合集",
+    "category": "prompts",
+    "source": "others",
+    "url": "https://github.com/xstongxue/best-prompts",
+    "subcategory": "提示词库与社区",
+    "kinds": [
+      "repo",
+      "resource"
+    ]
+  },
+  {
+    "name": "3D多层环形展示墙-完整提示词",
+    "author": "youmind.com",
+    "description": "3D 环形展示墙完整提示词",
+    "category": "prompts",
+    "source": "others",
+    "url": "https://youmind.com/s/o1CHpD3vyEfh8k",
+    "subcategory": "提示词库与社区",
+    "kinds": [
+      "web",
+      "resource"
+    ]
+  },
+  {
+    "name": "Nano Banana 50+案例包含完整提示词",
+    "author": "youmind.com",
+    "description": "Nano Banana 50+ 案例提示词",
+    "category": "prompts",
+    "source": "others",
+    "url": "https://youmind.com/s/dNnoLw4F25JWEL",
+    "subcategory": "提示词库与社区",
+    "kinds": [
+      "web",
+      "resource"
+    ]
+  },
+  {
+    "name": "30 个复制即用的系统提示词，让 Claude 在任何领域都像专家一样工作 - 飞书云文档",
+    "author": "waytoagi.feishu.cn",
+    "description": "30 个复制即用的系统提示词，让 Claude 在任何领域都像专家一样工作",
+    "category": "prompts",
+    "source": "others",
+    "url": "https://waytoagi.feishu.cn/wiki/IdwgweJfKijJR0kUnKhc6LG0noF",
+    "subcategory": "提示词库与社区",
+    "kinds": [
+      "web",
+      "resource"
+    ]
+  },
+  {
+    "name": "即梦图片4.1模型 提示词手册 - 飞书云文档",
+    "author": "bytedance.larkoffice.com",
+    "description": "即梦图片 4.1 模型提示词手册",
+    "category": "prompts",
+    "source": "others",
+    "url": "https://bytedance.larkoffice.com/wiki/MRB5wAL5gigQmWkjxmccTKYknVe",
+    "subcategory": "提示词库与社区",
+    "kinds": [
+      "web",
+      "resource"
+    ]
+  },
+  {
+    "name": "Prompt Optimizer",
+    "author": "prompt10-arz6.vercel.app",
+    "description": "Prompt Optimizer 提示词优化工具，改进 AI 提示词质量",
+    "category": "prompts",
+    "source": "others",
+    "url": "https://prompt10-arz6.vercel.app/",
+    "subcategory": "提示词生成与优化",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "AI图片提示词生成器",
+    "author": "amazing-cajeta-d26a62.netlify.app",
+    "description": "Midjourney 和 Nano Banana 提示词生成器",
+    "category": "prompts",
+    "source": "others",
+    "url": "https://amazing-cajeta-d26a62.netlify.app/",
+    "subcategory": "提示词生成与优化",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "AI Prompt Builder | Promptomania",
+    "author": "promptomania.com",
+    "description": "AI 提示词构建器",
+    "category": "prompts",
+    "source": "others",
+    "url": "https://promptomania.com/prompt-builder",
+    "subcategory": "提示词生成与优化",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "AI 提示生成器",
+    "author": "aipromptgenerator.net",
+    "description": "为 ChatGPT、Claude、Midjourney、Flux 生成和优化提示词",
+    "category": "prompts",
+    "source": "others",
+    "url": "https://www.aipromptgenerator.net/zh",
+    "subcategory": "提示词生成与优化",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "AiShort - 高效AI快捷指令平台",
+    "author": "aishort.top",
+    "description": "提示词管理与分享平台，生产力倍增工具",
+    "category": "prompts",
+    "source": "others",
+    "url": "https://www.aishort.top/",
+    "subcategory": "提示词生成与优化",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "MetaGeny - 创意随机抽取器",
+    "author": "metageny.vercel.app",
+    "description": "创意随机提示词抽取器",
+    "category": "prompts",
+    "source": "others",
+    "url": "https://metageny.vercel.app/",
+    "subcategory": "提示词生成与优化",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "PromptTree - Agent Skill 技能库",
+    "author": "prompttree.cn",
+    "description": "PromptTree 菩提树 AI 指南的 Agent Skill 技能库，聚合适配 Cursor、Codex、Claude Code、WorkBuddy 等工具的 Skill，支持分类浏览与搜索。",
+    "category": "prompts",
+    "source": "others",
+    "url": "https://www.prompttree.cn/skill",
+    "subcategory": "提示词生成与优化",
+    "kinds": [
+      "skill"
+    ]
+  },
+  {
+    "name": "Snack Prompt",
+    "author": "snackprompt.com",
+    "description": "AI 提示词交易市场",
+    "category": "prompts",
+    "source": "others",
+    "url": "https://www.snackprompt.com/",
+    "subcategory": "提示词生成与优化",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "promptbase.com",
+    "author": "promptbase.com",
+    "description": "Midjourney/ChatGPT/Stable Diffusion 提示词交易市场",
+    "category": "prompts",
+    "source": "others",
+    "url": "https://promptbase.com/",
+    "subcategory": "提示词生成与优化",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "skills.deeptoai",
+    "author": "skills.deeptoai.com",
+    "description": "AI 技能工具平台",
+    "category": "prompts",
+    "source": "others",
+    "url": "https://skills.deeptoai.com/zh",
+    "subcategory": "提示词生成与优化",
+    "kinds": [
+      "skill"
+    ]
+  },
+  {
+    "name": "多系列艺术化提示词生成器",
+    "author": "flo.host",
+    "description": "艺术化提示词生成工具",
+    "category": "prompts",
+    "source": "others",
+    "url": "https://flo.host/WuEYgtR/",
+    "subcategory": "提示词生成与优化",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "旅程中提示生成器",
+    "author": "promptfolder.com",
+    "description": "Midjourney 提示词辅助生成工具",
+    "category": "prompts",
+    "source": "others",
+    "url": "https://promptfolder.com/midjourney-prompt-helper/",
+    "subcategory": "提示词生成与优化",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "prompt-master（提示词优化 Skill）",
+    "author": "nidhinjs",
+    "description": "Claude 提示词优化 Skill：针对 Claude/ChatGPT/Cursor/Midjourney 等 30+ 工具自动路由，识别 35 种废 token 模式，带 Memory Block 与 12 套模板",
+    "category": "prompts",
+    "source": "others",
+    "url": "https://github.com/nidhinjs/prompt-master",
+    "subcategory": "提示词生成与优化",
+    "kinds": [
+      "repo",
+      "skill"
+    ]
+  },
+  {
+    "name": "Skywork AI",
+    "author": "skywork.ai",
+    "description": "Skywork AI PPT 创作平台",
+    "category": "writing",
+    "source": "others",
+    "url": "https://skywork.ai/",
+    "subcategory": "AI 写作与文案",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "YouMind AI创作",
+    "author": "youmind.com",
+    "description": "AI 创作智能体平台",
+    "category": "writing",
+    "source": "others",
+    "url": "https://youmind.com/zh-CN",
+    "subcategory": "AI 写作与文案",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "RunningHub - AI内容创作平台",
+    "author": "runninghub.ai",
+    "description": "原生AI智能体驱动的内容创作平台，支持ComfyUI工作流和模型API",
+    "category": "writing",
+    "source": "others",
+    "url": "https://www.runninghub.ai/",
+    "subcategory": "AI 写作与文案",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "flowith 2.0 - AI创作工作台",
+    "author": "flowith.net",
+    "description": "AI 创作工作台，支持知识管理",
+    "category": "writing",
+    "source": "others",
+    "url": "https://flowith.net/blank",
+    "subcategory": "AI 写作与文案",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "多种草AI - 小红书创作工具",
+    "author": "duozhongcao.com",
+    "description": "免费在线小红书 AI 创作工具",
+    "category": "writing",
+    "source": "others",
+    "url": "https://duozhongcao.com/",
+    "subcategory": "AI 写作与文案",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "遇之",
+    "author": "yuzhi.tech",
+    "description": "yuzhi.tech 创作平台",
+    "category": "writing",
+    "source": "others",
+    "url": "https://yuzhi.tech/",
+    "subcategory": "AI 写作与文案",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "公众号爆款AI写作指令 - FooFish",
+    "author": "foofish.net",
+    "description": "公众号爆款 AI 写作指令指南",
+    "category": "writing",
+    "source": "others",
+    "url": "https://foofish.net/writing-prompt.html",
+    "subcategory": "AI 写作与文案",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "爆款标题分析",
+    "author": "textimagecraft.com",
+    "description": "优化标题分析工具",
+    "category": "writing",
+    "source": "others",
+    "url": "https://www.textimagecraft.com/zh/title-analysis",
+    "subcategory": "AI 写作与文案",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "cangjie-skill（袋鼠帝出品）",
+    "author": "kangarooking",
+    "description": "专门用于蒸馏书籍的 Skill，将书籍精华提炼为结构化内容",
+    "category": "writing",
+    "source": "others",
+    "url": "https://github.com/kangarooking/cangjie-skill",
+    "subcategory": "AI 写作与文案",
+    "kinds": [
+      "repo",
+      "skill"
+    ]
+  },
+  {
+    "name": "ebook-maker-skill（阿真出品）",
+    "author": "irenerachel",
+    "description": "写电子书的 Skill：从调研、大纲到成书的全流程 AI 创作",
+    "category": "writing",
+    "source": "others",
+    "url": "https://github.com/irenerachel/ebook-maker-skill",
+    "subcategory": "AI 写作与文案",
+    "kinds": [
+      "repo",
+      "skill"
+    ]
+  },
+  {
+    "name": "nuwa-skill（花叔出品）",
+    "author": "alchaincyf",
+    "description": "女娲 Skill：花叔出品，可蒸馏任何人的思维/风格",
+    "category": "writing",
+    "source": "others",
+    "url": "https://github.com/alchaincyf/nuwa-skill",
+    "subcategory": "AI 写作与文案",
+    "kinds": [
+      "repo",
+      "skill"
+    ]
+  },
+  {
+    "name": "Spiral",
+    "author": "writewithspiral.com",
+    "description": "Spiral AI 写作平台",
+    "category": "writing",
+    "source": "others",
+    "url": "https://writewithspiral.com/",
+    "subcategory": "AI 写作与文案",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "烁皓的工具箱",
+    "author": "eternityspring.github.io",
+    "description": "烁皓（eternityspring）的工具箱，含封面制作、公众号排版等工具",
+    "category": "writing",
+    "source": "others",
+    "url": "https://eternityspring.github.io/article-tools/",
+    "subcategory": "公众号排版与合规",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "mp-preview",
+    "author": "Yeban8090",
+    "description": "将 Obsidian 笔记快速转换为微信公众号格式的 Obsidian 插件",
+    "category": "writing",
+    "source": "others",
+    "url": "https://github.com/Yeban8090/mp-preview",
+    "subcategory": "公众号排版与合规",
+    "kinds": [
+      "repo"
+    ]
+  },
+  {
+    "name": "md2wechat - Markdown转微信发布API",
+    "author": "md2wechat.com",
+    "description": "Markdown 转微信发布 API，程序化生成公众号文章",
+    "category": "writing",
+    "source": "others",
+    "url": "https://www.md2wechat.com/",
+    "subcategory": "公众号排版与合规",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "小红书敏感词检测",
+    "author": "zmthome.com",
+    "description": "小红书敏感词检测工具",
+    "category": "writing",
+    "source": "others",
+    "url": "https://www.zmthome.com/sitetag/%E5%B0%8F%E7%BA%A2%E4%B9%A6%E6%95%8F%E6%84%9F%E8%AF%8D%E6%A3%80%E6%B5%8B/",
+    "subcategory": "公众号排版与合规",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "WeChat Markdown Editor - 微信Markdown编辑器",
+    "author": "ahhhhfs.com",
+    "description": "简洁高效的微信Markdown编辑器，免费自定义排版工具",
+    "category": "writing",
+    "source": "others",
+    "url": "https://www.ahhhhfs.com/69322/",
+    "subcategory": "公众号排版与合规",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "去除AI味",
+    "author": "reduceai.pigshorts.com",
+    "description": "去除 AI 生成内容的痕迹",
+    "category": "writing",
+    "source": "others",
+    "url": "https://reduceai.pigshorts.com/",
+    "subcategory": "公众号排版与合规",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "小红书敏感词检测",
+    "author": "xhsplus.io",
+    "description": "小红书敏感词检测工具",
+    "category": "writing",
+    "source": "others",
+    "url": "https://xhsplus.io/cn/xiaohongshu-mingancijiance",
+    "subcategory": "公众号排版与合规",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "小红书违禁词检测 - UU工具",
+    "author": "uutool.cn",
+    "description": "小红书敏感词文案合规检测",
+    "category": "writing",
+    "source": "others",
+    "url": "https://uutool.cn/word-xhs/",
+    "subcategory": "公众号排版与合规",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "懒汉查词 - 违禁词查询",
+    "author": "lanxhan.com",
+    "description": "小红书抖音 B 站违禁词查询",
+    "category": "writing",
+    "source": "others",
+    "url": "https://www.lanxhan.com/ci/",
+    "subcategory": "公众号排版与合规",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "违禁词查询 - 新红",
+    "author": "xh.newrank.cn",
+    "description": "新红平台违禁词查询",
+    "category": "writing",
+    "source": "others",
+    "url": "https://xh.newrank.cn/analysis/forbiddenWords",
+    "subcategory": "公众号排版与合规",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "Humanizer-zh（藏师傅出品）",
+    "author": "op7418",
+    "description": "专门去除 AI 味的写作 Skill，让 AI 文本更像人类笔触",
+    "category": "writing",
+    "source": "others",
+    "url": "https://github.com/op7418/Humanizer-zh",
+    "subcategory": "公众号排版与合规",
+    "kinds": [
+      "repo",
+      "skill"
+    ]
+  },
+  {
+    "name": "Doocs微信Markdown编辑器",
+    "author": "md.doocs.org",
+    "description": "Doocs 微信 Markdown 编辑器",
+    "category": "writing",
+    "source": "others",
+    "url": "https://md.doocs.org/#6",
+    "subcategory": "公众号排版与合规",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "Doocs微信编辑器镜像",
+    "author": "doocs-md.pages.dev",
+    "description": "Doocs 微信 Markdown 编辑器的镜像站",
+    "category": "writing",
+    "source": "others",
+    "url": "https://doocs-md.pages.dev/",
+    "subcategory": "公众号排版与合规",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "NeuraPress排版工具",
+    "author": "md.leti.ltd",
+    "description": "NeuraPress 公众号排版工具",
+    "category": "writing",
+    "source": "others",
+    "url": "https://md.leti.ltd/wechat",
+    "subcategory": "公众号排版与合规",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "md",
+    "author": "doocs",
+    "description": "高度简洁的微信 Markdown 编辑器，支持自定义主题、内容管理、多图床、AI 助手",
+    "category": "writing",
+    "source": "others",
+    "url": "https://github.com/doocs/md",
+    "subcategory": "公众号排版与合规",
+    "kinds": [
+      "repo"
+    ]
+  },
+  {
+    "name": "mdnice Markdown 排版",
+    "author": "mdnice.com",
+    "description": "mdnice Markdown 排版工具，公众号排版美化",
+    "category": "writing",
+    "source": "others",
+    "url": "https://www.mdnice.com/",
+    "subcategory": "公众号排版与合规",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "墨滴软件-mdnice",
+    "author": "product.mdnice.com",
+    "description": "墨滴（mdnice）公众号排版工具",
+    "category": "writing",
+    "source": "others",
+    "url": "https://product.mdnice.com/",
+    "subcategory": "公众号排版与合规",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "微信公众号Markdown编辑器",
+    "author": "md2wechat.cn",
+    "description": "微信公众号 Markdown 编辑器",
+    "category": "writing",
+    "source": "others",
+    "url": "https://www.md2wechat.cn/",
+    "subcategory": "公众号排版与合规",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "微信公众号Markdown编辑器",
+    "author": "wangchujiang.com",
+    "description": "微信公众号 Markdown 编辑器",
+    "category": "writing",
+    "source": "others",
+    "url": "https://wangchujiang.com/wxmp/#/?theme=underscore",
+    "subcategory": "公众号排版与合规",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "文颜 - 公众号排版神器",
+    "author": "yuzhi.tech",
+    "description": "文颜公众号排版神器",
+    "category": "writing",
+    "source": "others",
+    "url": "https://yuzhi.tech/wenyan",
+    "subcategory": "公众号排版与合规",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "Markdown编辑器 - 即开即用的浏览器 Markdown 写作工具 | zybkpro",
+    "author": "zybkpro.top",
+    "description": "即开即用的浏览器 Markdown 写作工具",
+    "category": "writing",
+    "source": "others",
+    "url": "https://www.zybkpro.top/mdEditor/",
+    "subcategory": "内容创作辅助",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "Modern MD Editor",
+    "author": "mmdeditor.boxtech.icu",
+    "description": "现代 Markdown 编辑器",
+    "category": "writing",
+    "source": "others",
+    "url": "https://mmdeditor.boxtech.icu/",
+    "subcategory": "内容创作辅助",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "ColaMD - 开源 Markdown 编辑器（官网）",
+    "author": "colamd.com",
+    "description": "开源免费轻量优雅的 Markdown 编辑器，支持所见即所得、主题切换、PDF 导出、AI Agent 实时同步",
+    "category": "writing",
+    "source": "others",
+    "url": "https://colamd.com/",
+    "subcategory": "内容创作辅助",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "小红书排版助手 - 一键生成精美的小红书图文",
+    "author": "soft-pavlova-a78812.netlify.app",
+    "description": "一键生成精美的小红书图文排版",
+    "category": "writing",
+    "source": "others",
+    "url": "https://soft-pavlova-a78812.netlify.app/",
+    "subcategory": "内容创作辅助",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "ImgURL - 图片管理后台",
+    "author": "imgurl.org",
+    "description": "ImgURL 图片后台管理",
+    "category": "writing",
+    "source": "others",
+    "url": "https://www.imgurl.org/vip/manage/mypic",
+    "subcategory": "内容创作辅助",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "awesome-gpt-image-2 - YouMind",
+    "author": "YouMind-OpenLab",
+    "description": "全球最大的 GPT Image 2 提示词库，2000+ 精选提示词",
+    "category": "writing",
+    "source": "others",
+    "url": "https://github.com/YouMind-OpenLab/awesome-gpt-image-2",
+    "subcategory": "内容创作辅助",
+    "kinds": [
+      "repo"
+    ]
+  },
+  {
+    "name": "图片处理官方版 - 123云盘",
+    "author": "123pan.cn",
+    "description": "图片处理工具下载",
+    "category": "writing",
+    "source": "others",
+    "url": "https://www.123pan.cn/s/TbNSVv-h0bUh.html",
+    "subcategory": "内容创作辅助",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "前端设计 Skill 横评实验室",
+    "author": "designskill.qiaomu.ai",
+    "description": "8 个设计 Skill 变体 x 10 项任务的横向评测，量化对比前端设计技能表现",
+    "category": "writing",
+    "source": "others",
+    "url": "https://designskill.qiaomu.ai/",
+    "subcategory": "内容创作辅助",
+    "kinds": [
+      "skill"
+    ]
+  },
+  {
+    "name": "PicGo图床",
+    "author": "molunerfinn.com",
+    "description": "PicGo 图床客户端",
+    "category": "writing",
+    "source": "others",
+    "url": "https://molunerfinn.com/PicGo/",
+    "subcategory": "内容创作辅助",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "picgo-plugin-compression",
+    "author": "Redns",
+    "description": "PicGo 图片压缩插件",
+    "category": "writing",
+    "source": "others",
+    "url": "https://github.com/Redns/picgo-plugin-compression",
+    "subcategory": "内容创作辅助",
+    "kinds": [
+      "repo"
+    ]
+  },
+  {
+    "name": "创作罐头-管理后台",
+    "author": "czgts.cn",
+    "description": "自媒体内容创作辅助（创作罐头）",
+    "category": "writing",
+    "source": "others",
+    "url": "https://www.czgts.cn/v1/home",
+    "subcategory": "内容创作辅助",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "微信红包封面开放平台",
+    "author": "cover.weixin.qq.com",
+    "description": "微信公众平台红包封面开放设计工具，支持AI生成封面",
+    "category": "writing",
+    "source": "others",
+    "url": "https://cover.weixin.qq.com/cgi-bin/mmcover-bin/readtemplate?t=page%2Findex",
+    "subcategory": "内容创作辅助",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "总部图标",
+    "author": "icon.yukonga.top",
+    "description": "多图标素材搜索下载（总部图标）",
+    "category": "assets",
+    "source": "others",
+    "url": "https://icon.yukonga.top/",
+    "subcategory": "图标与矢量素材",
+    "kinds": [
+      "web",
+      "resource"
+    ]
+  },
+  {
+    "name": "Freepik 图标集",
+    "author": "zh.freepik.com",
+    "description": "Freepik中文站图标资源入口，海量免费矢量图和PNG",
+    "category": "assets",
+    "source": "others",
+    "url": "https://zh.freepik.com/%e5%9c%96%e6%a8%99%e9%9b%86",
+    "subcategory": "图标与矢量素材",
+    "kinds": [
+      "web",
+      "resource"
+    ]
+  },
+  {
+    "name": "Icon Icons - 免费图标",
+    "author": "icon-icons.com",
+    "description": "免费图标 SVG/PNG/ICO 下载",
+    "category": "assets",
+    "source": "others",
+    "url": "https://icon-icons.com/zh/",
+    "subcategory": "图标与矢量素材",
+    "kinds": [
+      "web",
+      "resource"
+    ]
+  },
+  {
+    "name": "igoutu - 免费矢量图标",
+    "author": "igoutu.cn",
+    "description": "免费下载 141 万+矢量图标",
+    "category": "assets",
+    "source": "others",
+    "url": "https://igoutu.cn/icons/",
+    "subcategory": "图标与矢量素材",
+    "kinds": [
+      "web",
+      "resource"
+    ]
+  },
+  {
+    "name": "QM icon — 专业级跨平台图标设计工作站",
+    "author": "icon.qiaomu.ai",
+    "description": "AI 辅助跨平台图标设计工作站（QM icon）",
+    "category": "assets",
+    "source": "others",
+    "url": "https://icon.qiaomu.ai/",
+    "subcategory": "图标与矢量素材",
+    "kinds": [
+      "web",
+      "resource"
+    ]
+  },
+  {
+    "name": "AI / LLM 模型图标集 · LobeHub大部分AI的icon",
+    "author": "lobehub.com",
+    "description": "AI/LLM 模型图标集",
+    "category": "assets",
+    "source": "others",
+    "url": "https://lobehub.com/zh/icons",
+    "subcategory": "图标与矢量素材",
+    "kinds": [
+      "web",
+      "resource"
+    ]
+  },
+  {
+    "name": "ByteDance IconPark",
+    "author": "iconpark.oceanengine.com",
+    "description": "ByteDance IconPark 图标库",
+    "category": "assets",
+    "source": "others",
+    "url": "https://iconpark.oceanengine.com/home",
+    "subcategory": "图标与矢量素材",
+    "kinds": [
+      "web",
+      "resource"
+    ]
+  },
+  {
+    "name": "Find the Perfect Icon for Your Project | Font Awesome",
+    "author": "fontawesome.com",
+    "description": "通用矢量图标库（Font Awesome）",
+    "category": "assets",
+    "source": "others",
+    "url": "https://fontawesome.com/search",
+    "subcategory": "图标与矢量素材",
+    "kinds": [
+      "web",
+      "resource"
+    ]
+  },
+  {
+    "name": "Free Icons to Download or Edit Online | PNG & SVG | Freepik",
+    "author": "freepik.com",
+    "description": "多图标素材搜索下载（Freepik）",
+    "category": "assets",
+    "source": "others",
+    "url": "https://www.freepik.com/icons",
+    "subcategory": "图标与矢量素材",
+    "kinds": [
+      "web",
+      "resource"
+    ]
+  },
+  {
+    "name": "Free Icons, Clipart Illustrations, Photos, and Music",
+    "author": "icons8.com",
+    "description": "通用矢量图标库（icons8）",
+    "category": "assets",
+    "source": "others",
+    "url": "https://icons8.com/",
+    "subcategory": "图标与矢量素材",
+    "kinds": [
+      "web",
+      "resource"
+    ]
+  },
+  {
+    "name": "HQ ICON",
+    "author": "c.subeiz.com",
+    "description": "多图标素材搜索下载（HQ ICON）",
+    "category": "assets",
+    "source": "others",
+    "url": "https://c.subeiz.com/?name=%E5%BE%AE%E4%BF%A1&country=cn&entity=software&limit=10&cut=1",
+    "subcategory": "图标与矢量素材",
+    "kinds": [
+      "web",
+      "resource"
+    ]
+  },
+  {
+    "name": "IconPark - 字节跳动图标库",
+    "author": "iconpark.oceanengine.com",
+    "description": "字节跳动IconPark开源图标库，覆盖多平台多风格图标",
+    "category": "assets",
+    "source": "others",
+    "url": "https://iconpark.oceanengine.com/official",
+    "subcategory": "图标与矢量素材",
+    "kinds": [
+      "web",
+      "resource"
+    ]
+  },
+  {
+    "name": "Iconoir | 免费图标",
+    "author": "iconoir.com",
+    "description": "开源图标库（Iconoir）",
+    "category": "assets",
+    "source": "others",
+    "url": "https://iconoir.com/",
+    "subcategory": "图标与矢量素材",
+    "kinds": [
+      "web",
+      "resource"
+    ]
+  },
+  {
+    "name": "Ikonate – fully customisable & accessible vector icons",
+    "author": "ikonate.com",
+    "description": "可定制矢量图标库（Ikonate 官网）",
+    "category": "assets",
+    "source": "others",
+    "url": "https://ikonate.com/",
+    "subcategory": "图标与矢量素材",
+    "kinds": [
+      "web",
+      "resource"
+    ]
+  },
+  {
+    "name": "Lucide",
+    "author": "lucide.dev",
+    "description": "通用矢量图标库（Lucide）",
+    "category": "assets",
+    "source": "others",
+    "url": "https://lucide.dev/",
+    "subcategory": "图标与矢量素材",
+    "kinds": [
+      "web",
+      "resource"
+    ]
+  },
+  {
+    "name": "Material 符号和图标 - Google Fonts",
+    "author": "fonts.google.com",
+    "description": "Material 符号和图标（Google Fonts）",
+    "category": "assets",
+    "source": "others",
+    "url": "https://fonts.google.com/icons",
+    "subcategory": "图标与矢量素材",
+    "kinds": [
+      "web",
+      "resource"
+    ]
+  },
+  {
+    "name": "MingCute animation icon - Lively and smooth animations for you",
+    "author": "mingcute.com",
+    "description": "动效图标集（MingCute animation）",
+    "category": "assets",
+    "source": "others",
+    "url": "https://www.mingcute.com/animation",
+    "subcategory": "图标与矢量素材",
+    "kinds": [
+      "web",
+      "resource"
+    ]
+  },
+  {
+    "name": "Remix Icon - Open source icon library",
+    "author": "remixicon.com",
+    "description": "开源图标库（Remix Icon）",
+    "category": "assets",
+    "source": "others",
+    "url": "https://remixicon.com/",
+    "subcategory": "图标与矢量素材",
+    "kinds": [
+      "web",
+      "resource"
+    ]
+  },
+  {
+    "name": "SVG Repo - Free SVG Vectors and Icons",
+    "author": "svgrepo.com",
+    "description": "SVG 矢量图标资源库（SVG Repo）",
+    "category": "assets",
+    "source": "others",
+    "url": "https://www.svgrepo.com/",
+    "subcategory": "图标与矢量素材",
+    "kinds": [
+      "web",
+      "resource"
+    ]
+  },
+  {
+    "name": "Yesicon - 精选全球高品质、开源、免费的矢量图标库",
+    "author": "yesicon.app",
+    "description": "精选开源免费矢量图标库（Yesicon）",
+    "category": "assets",
+    "source": "others",
+    "url": "https://yesicon.app/",
+    "subcategory": "图标与矢量素材",
+    "kinds": [
+      "web",
+      "resource"
+    ]
+  },
+  {
+    "name": "iconfont-阿里巴巴矢量图标库",
+    "author": "iconfont.cn",
+    "description": "阿里巴巴矢量图标库（iconfont）",
+    "category": "assets",
+    "source": "others",
+    "url": "https://www.iconfont.cn/",
+    "subcategory": "图标与矢量素材",
+    "kinds": [
+      "web",
+      "resource"
+    ]
+  },
+  {
+    "name": "igoutu - 视频动态图标下载",
+    "author": "igoutu.cn",
+    "description": "igoutu动态图标下载站，提供GIF JSON AEP格式图标素材",
+    "category": "assets",
+    "source": "others",
+    "url": "https://igoutu.cn/icons/set/视频--static--multi",
+    "subcategory": "图标与矢量素材",
+    "kinds": [
+      "web",
+      "resource"
+    ]
+  },
+  {
+    "name": "ikonate",
+    "author": "mikolajdobrucki",
+    "description": "Ikonate 图标库源码仓库",
+    "category": "assets",
+    "source": "others",
+    "url": "https://github.com/mikolajdobrucki/ikonate",
+    "subcategory": "图标与矢量素材",
+    "kinds": [
+      "repo",
+      "resource"
+    ]
+  },
+  {
+    "name": "免费 Emoji 表情符号 - 复制、粘贴和下载所有表情",
+    "author": "emojidir.com",
+    "description": "免费 Emoji 表情符号库",
+    "category": "assets",
+    "source": "others",
+    "url": "https://emojidir.com/zh-CN",
+    "subcategory": "图标与矢量素材",
+    "kinds": [
+      "web",
+      "resource"
+    ]
+  },
+  {
+    "name": "超过 5000 个适用于 macOS Monterey、Big Sur 和 iOS 的免费图标 - 海量应用程序图标包",
+    "author": "macosicons.com",
+    "description": "macOS/iOS 应用程序图标包",
+    "category": "assets",
+    "source": "others",
+    "url": "https://macosicons.com/#/",
+    "subcategory": "图标与矢量素材",
+    "kinds": [
+      "web",
+      "app",
+      "resource"
+    ]
+  },
+  {
+    "name": "超过 800 万个免费图标和图片素材 | SVG 和 PNG 格式 | 立即下载",
+    "author": "thenounproject.com",
+    "description": "免费图标/图片素材库（The Noun Project）",
+    "category": "assets",
+    "source": "others",
+    "url": "https://thenounproject.com/",
+    "subcategory": "图标与矢量素材",
+    "kinds": [
+      "web",
+      "resource"
+    ]
+  },
+  {
+    "name": "No More Copyright - 非版权图像",
+    "author": "nomorecopyright.com",
+    "description": "制作免费非版权图像供个人和商业使用",
+    "category": "assets",
+    "source": "others",
+    "url": "https://nomorecopyright.com/",
+    "subcategory": "图片与视觉素材库",
+    "kinds": [
+      "web",
+      "resource"
+    ]
+  },
+  {
+    "name": "Pixabay - 免费高清图片素材库",
+    "author": "pixabay.com",
+    "description": "540万+免费高清图片和视频素材",
+    "category": "assets",
+    "source": "others",
+    "url": "https://pixabay.com/zh/",
+    "subcategory": "图片与视觉素材库",
+    "kinds": [
+      "web",
+      "resource"
+    ]
+  },
+  {
+    "name": "Unsplash",
+    "author": "unsplash.com",
+    "description": "免费高清图片素材库",
+    "category": "assets",
+    "source": "others",
+    "url": "https://unsplash.com/",
+    "subcategory": "图片与视觉素材库",
+    "kinds": [
+      "web",
+      "resource"
+    ]
+  },
+  {
+    "name": "图精灵 - 卡通手绘素材",
+    "author": "616pic.com",
+    "description": "卡通手绘免抠素材图片免费下载",
+    "category": "assets",
+    "source": "others",
+    "url": "https://616pic.com/sucai/vgpi598de.html",
+    "subcategory": "图片与视觉素材库",
+    "kinds": [
+      "web",
+      "resource"
+    ]
+  },
+  {
+    "name": "POSEMANIACS - 人体动作姿态网",
+    "author": "posemaniacs.com",
+    "description": "人体动作姿态参考",
+    "category": "assets",
+    "source": "others",
+    "url": "https://www.posemaniacs.com/zh-Hans",
+    "subcategory": "图片与视觉素材库",
+    "kinds": [
+      "web",
+      "resource"
+    ]
+  },
+  {
+    "name": "免费4K高清壁纸-电脑背景图片-Mac壁纸网站「哲风壁纸」",
+    "author": "haowallpaper.com",
+    "description": "4K 高清壁纸下载",
+    "category": "assets",
+    "source": "others",
+    "url": "https://haowallpaper.com/homeView",
+    "subcategory": "图片与视觉素材库",
+    "kinds": [
+      "web",
+      "resource"
+    ]
+  },
+  {
+    "name": "GIPHY - Be Animated",
+    "author": "giphy.com",
+    "description": "搜索并下载海量 GIF 动态图素材",
+    "category": "assets",
+    "source": "others",
+    "url": "https://giphy.com/",
+    "subcategory": "图片与视觉素材库",
+    "kinds": [
+      "web",
+      "resource"
+    ]
+  },
+  {
+    "name": "360查字体-查版权，免纠纷",
+    "author": "fonts.safe.360.cn",
+    "description": "字体版权查询/合规检查",
+    "category": "assets",
+    "source": "others",
+    "url": "https://fonts.safe.360.cn/",
+    "subcategory": "字体与版权资源",
+    "kinds": [
+      "web",
+      "resource"
+    ]
+  },
+  {
+    "name": "Free Font - 收录商用免费字体(汉字英文字体,Google font)",
+    "author": "font.icu",
+    "description": "商用免费字体下载",
+    "category": "assets",
+    "source": "others",
+    "url": "https://font.icu/",
+    "subcategory": "字体与版权资源",
+    "kinds": [
+      "web",
+      "resource"
+    ]
+  },
+  {
+    "name": "MapleMono-NF-CN.zip字体下载",
+    "author": "subframe7536",
+    "description": "Maple 等宽字体",
+    "category": "assets",
+    "source": "others",
+    "url": "https://github.com/subframe7536/Maple-font/releases",
+    "subcategory": "字体与版权资源",
+    "kinds": [
+      "repo",
+      "resource"
+    ]
+  },
+  {
+    "name": "Sarasa Term SC (Nerd 版)字体下载",
+    "author": "laishulu",
+    "description": "更纱黑体 Nerd 终端字体（下载）",
+    "category": "assets",
+    "source": "others",
+    "url": "https://github.com/laishulu/Sarasa-Term-SC-Nerd/releases",
+    "subcategory": "字体与版权资源",
+    "kinds": [
+      "repo",
+      "resource"
+    ]
+  },
+  {
+    "name": "Sarasa-Term-SC-Nerd",
+    "author": "laishulu",
+    "description": "更纱黑体 Nerd 终端字体",
+    "category": "assets",
+    "source": "others",
+    "url": "https://github.com/laishulu/Sarasa-Term-SC-Nerd",
+    "subcategory": "字体与版权资源",
+    "kinds": [
+      "repo",
+      "resource"
+    ]
+  },
+  {
+    "name": "Dribbble - 设计师社区",
+    "author": "dribbble.com",
+    "description": "发现世界设计师和创意专业人士",
+    "category": "assets",
+    "source": "others",
+    "url": "https://dribbble.com/",
+    "subcategory": "UI/UX 灵感参考",
+    "kinds": [
+      "web",
+      "resource"
+    ]
+  },
+  {
+    "name": "站酷ZCOOL",
+    "author": "zcool.com.cn",
+    "description": "设计师互动平台",
+    "category": "assets",
+    "source": "others",
+    "url": "https://www.zcool.com.cn/",
+    "subcategory": "UI/UX 灵感参考",
+    "kinds": [
+      "web",
+      "resource"
+    ]
+  },
+  {
+    "name": "Best Designs On X.com",
+    "author": "bestdesignsonx.com",
+    "description": "X(Twitter) 优秀设计作品",
+    "category": "assets",
+    "source": "others",
+    "url": "https://bestdesignsonx.com/",
+    "subcategory": "UI/UX 灵感参考",
+    "kinds": [
+      "web",
+      "resource"
+    ]
+  },
+  {
+    "name": "Dark Themed Web Design Inspiration",
+    "author": "dark.design",
+    "description": "暗色主题网页设计灵感",
+    "category": "assets",
+    "source": "others",
+    "url": "https://www.dark.design/",
+    "subcategory": "UI/UX 灵感参考",
+    "kinds": [
+      "web",
+      "resource"
+    ]
+  },
+  {
+    "name": "Mobbin — UI & UX design inspiration",
+    "author": "mobbin.com",
+    "description": "UI & UX 设计灵感参考（Mobbin）",
+    "category": "assets",
+    "source": "others",
+    "url": "https://mobbin.com/",
+    "subcategory": "UI/UX 灵感参考",
+    "kinds": [
+      "web",
+      "resource"
+    ]
+  },
+  {
+    "name": "Supahero - 网站英雄栏目库",
+    "author": "supahero.io",
+    "description": "网站英雄栏目库（Supahero）",
+    "category": "assets",
+    "source": "others",
+    "url": "https://www.supahero.io/",
+    "subcategory": "UI/UX 灵感参考",
+    "kinds": [
+      "web",
+      "resource"
+    ]
+  },
+  {
+    "name": "UI Notes - 真实产品 UI 设计灵感库",
+    "author": "uinotes.com",
+    "description": "真实产品 UI 设计灵感库（UI Notes）",
+    "category": "assets",
+    "source": "others",
+    "url": "https://uinotes.com/",
+    "subcategory": "UI/UX 灵感参考",
+    "kinds": [
+      "web",
+      "resource"
+    ]
+  },
+  {
+    "name": "UI/UX Pro Max Skill",
+    "author": "nextlevelbuilder",
+    "description": "专业 UI/UX 设计 Skill，指导 AI 输出高质量界面设计",
+    "category": "design",
+    "source": "others",
+    "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+    "subcategory": "设计与图片工具",
+    "kinds": [
+      "repo",
+      "skill"
+    ]
+  },
+  {
+    "name": "archify",
+    "author": "tt-a1i",
+    "description": "画技术架构图的 Skill：Archify，输入描述生成架构图",
+    "category": "dataviz",
+    "source": "others",
+    "url": "https://github.com/tt-a1i/archify",
+    "subcategory": "数据图表与可视化",
+    "kinds": [
+      "repo",
+      "skill"
+    ]
+  },
+  {
+    "name": "emil-skills",
+    "author": "emilkowalski",
+    "description": "大神 Emil 的去 AI 味设计 Skill，产出更自然的设计",
+    "category": "design",
+    "source": "others",
+    "url": "https://github.com/emilkowalski/skills",
+    "subcategory": "设计与图片工具",
+    "kinds": [
+      "repo",
+      "skill"
+    ]
+  },
+  {
+    "name": "前端设计 Skill（Anthropic 官方）",
+    "author": "skills.sh",
+    "description": "Anthropic 官方 Claude Code 前端设计 Skill，教 AI 按实践生成高质量前端界面",
+    "category": "design",
+    "source": "others",
+    "url": "https://skills.sh/anthropics/claude-code/frontend-design",
+    "subcategory": "设计与图片工具",
+    "kinds": [
+      "skill"
+    ]
+  },
+  {
+    "name": "Rockshot 截图与录屏工具",
+    "author": "rockshot.qiaomu.ai",
+    "description": "免费开源的截图、录屏、标注与剪贴板工具，支持长截屏、表格 OCR、截图翻译与 Agent CLI",
+    "category": "video",
+    "source": "others",
+    "url": "https://rockshot.qiaomu.ai/#demo",
+    "subcategory": "录屏工具",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "qiaomu-design",
+    "author": "joeseesun",
+    "description": "偏执型设计顾问：反 AI 味设计 + 风格试衣间 + 58 站设计系统库",
+    "category": "design",
+    "source": "others",
+    "url": "https://github.com/joeseesun/qiaomu-design",
+    "subcategory": "设计与图片工具",
+    "kinds": [
+      "repo"
+    ]
+  },
+  {
+    "name": "GitMind思维导图",
+    "author": "gitmind.cn",
+    "description": "AI 思维导图流程图白板",
+    "category": "dataviz",
+    "source": "others",
+    "url": "https://gitmind.cn/",
+    "subcategory": "流程图与白板",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "Napkin AI",
+    "author": "app.napkin.ai",
+    "description": "AI 演示文稿创作工具",
+    "category": "dataviz",
+    "source": "others",
+    "url": "https://app.napkin.ai/",
+    "subcategory": "流程图与白板",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "fireworks-tech-graph",
+    "author": "yizhiyanhua-ai",
+    "description": "流程图/技术图谱生成工具",
+    "category": "dataviz",
+    "source": "others",
+    "url": "https://github.com/yizhiyanhua-ai/fireworks-tech-graph",
+    "subcategory": "流程图与白板",
+    "kinds": [
+      "repo"
+    ]
+  },
+  {
+    "name": "drawnix-seedream",
+    "author": "joeseesun",
+    "description": "开源协作白板：思维导图、流程图、自由绘制，集成 Seedream 能力",
+    "category": "dataviz",
+    "source": "others",
+    "url": "https://github.com/joeseesun/drawnix-seedream",
+    "subcategory": "流程图与白板",
+    "kinds": [
+      "repo"
+    ]
+  },
+  {
+    "name": "Graphify: Any input. One graph. Complete recall.",
+    "author": "graphifylabs.ai",
+    "description": "AI 知识图谱生成工具：任意输入生成图谱",
+    "category": "dataviz",
+    "source": "others",
+    "url": "https://graphifylabs.ai/",
+    "subcategory": "思维导图与知识图谱",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "graphify",
+    "author": "safishamsi",
+    "description": "Graphify 知识图谱生成",
+    "category": "dataviz",
+    "source": "others",
+    "url": "https://github.com/safishamsi/graphify",
+    "subcategory": "思维导图与知识图谱",
+    "kinds": [
+      "repo"
+    ]
+  },
+  {
+    "name": "anything-to-notebooklm",
+    "author": "joeseesun",
+    "description": "Claude Skill：多源内容处理器，支持微信文章/网页/YouTube/PDF/Markdown/搜索，输出 Podcast/PPT/MindMap/Quiz",
+    "category": "dataviz",
+    "source": "others",
+    "url": "https://github.com/joeseesun/anything-to-notebooklm",
+    "subcategory": "思维导图与知识图谱",
+    "kinds": [
+      "repo",
+      "skill"
+    ]
+  },
+  {
+    "name": "LandPPT 项目仪表板",
+    "author": "cloud.landppt.com",
+    "description": "LandPPT 在线项目管理仪表板，创建和管理演示文稿项目",
+    "category": "dataviz",
+    "source": "others",
+    "url": "https://cloud.landppt.com/dashboard",
+    "subcategory": "AI 演示文稿 / PPT",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "HTML PPT Designer v5.2 - 智能演示文稿设计器，将任何内容转化为精致的 HTML 演示文稿",
+    "author": "andyhuo520",
+    "description": "HTML PPT Designer v5.2 智能演示文稿设计器，将任何内容转化为精致的 HTML 演示文稿",
+    "category": "dataviz",
+    "source": "others",
+    "url": "https://github.com/andyhuo520/html-ppt-designer/tree/master",
+    "subcategory": "AI 演示文稿 / PPT",
+    "kinds": [
+      "repo"
+    ]
+  },
+  {
+    "name": "蕉幻 - AI原生PPT生成器",
+    "author": "bananaslides.online",
+    "description": "AI 原生 PPT 生成器",
+    "category": "dataviz",
+    "source": "others",
+    "url": "http://bananaslides.online/",
+    "subcategory": "AI 演示文稿 / PPT",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "Gamma PPT",
+    "author": "gamma.app",
+    "description": "AI 演示文稿生成工具",
+    "category": "dataviz",
+    "source": "others",
+    "url": "https://gamma.app/zh-cn/products/presentations",
+    "subcategory": "AI 演示文稿 / PPT",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "Skywork AI Slides",
+    "author": "skywork.ai",
+    "description": "AI 演示文稿生成超级智能体",
+    "category": "dataviz",
+    "source": "others",
+    "url": "https://skywork.ai/agent/en/slides/",
+    "subcategory": "AI 演示文稿 / PPT",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "frontend-slides（@zarazhangrui）",
+    "author": "zarazhangrui",
+    "description": "zarazhangrui 的 PPT Skill，用于演示文稿生成",
+    "category": "dataviz",
+    "source": "others",
+    "url": "https://github.com/zarazhangrui/frontend-slides",
+    "subcategory": "AI 演示文稿 / PPT",
+    "kinds": [
+      "repo",
+      "skill"
+    ]
+  },
+  {
+    "name": "guizang-ppt-skill（归藏出品）",
+    "author": "op7418",
+    "description": "归藏出品的 PPT 生成 Skill，输入主题自动产出演示文稿",
+    "category": "dataviz",
+    "source": "others",
+    "url": "https://github.com/op7418/guizang-ppt-skill",
+    "subcategory": "AI 演示文稿 / PPT",
+    "kinds": [
+      "repo",
+      "skill"
+    ]
+  },
+  {
+    "name": "ppt-agent",
+    "author": "zengwenliang416",
+    "description": "面向 Claude 插件生态的 PPT Agent 项目，以 .claude-plugin 形态分发",
+    "category": "dataviz",
+    "source": "others",
+    "url": "https://github.com/zengwenliang416/ppt-agent",
+    "subcategory": "AI 演示文稿 / PPT",
+    "kinds": [
+      "repo"
+    ]
+  },
+  {
+    "name": "LandPPT",
+    "author": "sligter",
+    "description": "基于 LLM 的演示文稿生成平台，支持多种 AI 模型",
+    "category": "dataviz",
+    "source": "others",
+    "url": "https://github.com/sligter/LandPPT",
+    "subcategory": "AI 演示文稿 / PPT",
+    "kinds": [
+      "repo"
+    ]
+  },
+  {
+    "name": "Minicharts",
+    "author": "april-zhu.com",
+    "description": "Minicharts - April Zhu开发的数据可视化Skill，输入数据和主题自动绘制主题化图表（如支出画成硬币、税单画成发票），MIT协议免费，Neon Diagrams风格",
+    "category": "dataviz",
+    "source": "others",
+    "url": "https://april-zhu.com/minicharts#how",
+    "subcategory": "数据图表与可视化",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "镝数图表-简单好用的免费在线可视化图表制作工具",
+    "author": "dycharts.com",
+    "description": "免费在线可视化图表制作工具，简单好用",
+    "category": "dataviz",
+    "source": "others",
+    "url": "https://dycharts.com/appv2/#/pages/home/index?dypos=navi-logo",
+    "subcategory": "数据图表与可视化",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "Base64 解码和编码 - 在线",
+    "author": "base64decode.org",
+    "description": "Base64 编解码",
+    "category": "coding",
+    "source": "others",
+    "url": "https://www.base64decode.org/zh/",
+    "subcategory": "开发与代码工具",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "EAN-13 条码生成器 | 免费创建零售产品条码 | 在线免费生成和下载 - - Barcode-Maker.com",
+    "author": "barcode-maker.com",
+    "description": "EAN-13 条码生成",
+    "category": "office",
+    "source": "others",
+    "url": "https://barcode-maker.com/zh/Ean13",
+    "subcategory": "实用小工具",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "HTML-Go | 分享 HTML 代码的简单方式",
+    "author": "32kw.com",
+    "description": "HTML-Go 分享 HTML 代码的简单方式",
+    "category": "coding",
+    "source": "others",
+    "url": "https://www.32kw.com/",
+    "subcategory": "开发与代码工具",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "HTMLShare - 快速代码分享平台",
+    "author": "htmlshare.vercel.app",
+    "description": "快速 HTML 代码分享平台，粘贴即分享",
+    "category": "coding",
+    "source": "others",
+    "url": "https://htmlshare.vercel.app/",
+    "subcategory": "开发与代码工具",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "IT 工具 - 开发人员便捷的在线工具",
+    "author": "oo.sloby.cn",
+    "description": "开发人员便捷的在线工具集合",
+    "category": "coding",
+    "source": "others",
+    "url": "https://oo.sloby.cn/",
+    "subcategory": "开发与代码工具",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "LZL在线工具——LZL TOOL",
+    "author": "lzltool.cn",
+    "description": "在线工具箱",
+    "category": "office",
+    "source": "others",
+    "url": "https://www.lzltool.cn/",
+    "subcategory": "实用小工具",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "Python下载",
+    "author": "python.org",
+    "description": "Python 官方下载",
+    "category": "coding",
+    "source": "others",
+    "url": "https://www.python.org/downloads/",
+    "subcategory": "开发与代码工具",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "Railway",
+    "author": "railway.com",
+    "description": "云应用部署平台，支持一键部署",
+    "category": "coding",
+    "source": "others",
+    "url": "https://railway.com/",
+    "subcategory": "开发与代码工具",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "Screen resolution detector - 屏幕分辨率检测",
+    "author": "infobyip.com",
+    "description": "屏幕分辨率检测",
+    "category": "coding",
+    "source": "others",
+    "url": "https://www.infobyip.com/detectscreenresolution.php",
+    "subcategory": "开发与代码工具",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "TinyWow 提供免费的 AI 写作、PDF、图像和其他在线工具",
+    "author": "tinywow.com",
+    "description": "提供免费的 AI 写作、PDF、图像等在线工具",
+    "category": "office",
+    "source": "others",
+    "url": "https://tinywow.com/",
+    "subcategory": "实用小工具",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "n8n AI工作流",
+    "author": "n8n.io",
+    "description": "n8n AI 工作流自动化平台",
+    "category": "agents",
+    "source": "others",
+    "url": "https://n8n.io/",
+    "subcategory": "自动化工作流",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "在线HTML代码预览 | HTML运行工具 | 即时HTML渲染 - UU在线工具",
+    "author": "uutool.cn",
+    "description": "在线 HTML 代码预览与即时渲染工具",
+    "category": "coding",
+    "source": "others",
+    "url": "https://uutool.cn/html/",
+    "subcategory": "开发与代码工具",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "在线工具大全",
+    "author": "lddgo.net",
+    "description": "在线工具箱导航",
+    "category": "office",
+    "source": "others",
+    "url": "https://www.lddgo.net/",
+    "subcategory": "实用小工具",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "ImgBB - 免费图片托管",
+    "author": "imgbb.com",
+    "description": "免费图片托管服务，上传后生成外链，并提供 API 接口。",
+    "category": "office",
+    "source": "others",
+    "url": "https://imgbb.com",
+    "subcategory": "短链与图床",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "PicSee短链接",
+    "author": "picsee.io",
+    "description": "免登入短链接",
+    "category": "office",
+    "source": "others",
+    "url": "https://picsee.io/",
+    "subcategory": "短链与图床",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "Postimages - 免费图片托管",
+    "author": "postimages.org",
+    "description": "老牌免费图片托管服务，支持原图上传与外链分享。",
+    "category": "office",
+    "source": "others",
+    "url": "https://postimages.org",
+    "subcategory": "短链与图床",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "URLdn 短网址工具",
+    "author": "urldn.com",
+    "description": "URLdn 短网址工具，缩短链接并支持跟踪",
+    "category": "office",
+    "source": "others",
+    "url": "https://www.urldn.com/",
+    "subcategory": "短链与图床",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "freeimage.host - 免费图床",
+    "author": "freeimage.host",
+    "description": "免费图床，支持图片上传与外链分享，无需注册。",
+    "category": "office",
+    "source": "others",
+    "url": "https://freeimage.host",
+    "subcategory": "短链与图床",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "imgchr.com - 免费图床",
+    "author": "imgchr.com",
+    "description": "imgchr.com 免费图床，提供图片上传与外链托管服务。",
+    "category": "office",
+    "source": "others",
+    "url": "https://imgchr.com",
+    "subcategory": "短链与图床",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "reurl短链接生成",
+    "author": "reurl.cc",
+    "description": "免费短链接在线生成",
+    "category": "office",
+    "source": "others",
+    "url": "https://reurl.cc/main/cn",
+    "subcategory": "短链与图床",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "vgy.me - 简易图片托管",
+    "author": "vgy.me",
+    "description": "简易图片托管服务",
+    "category": "office",
+    "source": "others",
+    "url": "https://vgy.me/",
+    "subcategory": "短链与图床",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "HTML转PDF",
+    "author": "html2pdf.com",
+    "description": "HTML 转 PDF 在线工具",
+    "category": "office",
+    "source": "others",
+    "url": "https://html2pdf.com/",
+    "subcategory": "格式转换与文档处理",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "PDF 拼接和加盖工具 - 合并和添加 PDF 文件",
+    "author": "nlm-2-img.vercel.app",
+    "description": "在线 PDF 合并与加盖工具，拼接并添加水印",
+    "category": "office",
+    "source": "others",
+    "url": "https://nlm-2-img.vercel.app/",
+    "subcategory": "格式转换与文档处理",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "PDF.is",
+    "author": "pdf.is",
+    "description": "PDF 在线处理工具",
+    "category": "office",
+    "source": "others",
+    "url": "https://pdf.is/?lang=zh_CN",
+    "subcategory": "格式转换与文档处理",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "Twitter存档工具",
+    "author": "x2pdf.vercel.app",
+    "description": "将 Twitter/X 内容导出存档并转为 PDF 保存",
+    "category": "office",
+    "source": "others",
+    "url": "https://x2pdf.vercel.app/",
+    "subcategory": "格式转换与文档处理",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "pdfcrowd",
+    "author": "pdfcrowd.com",
+    "description": "HTML 转 PDF 转换工具",
+    "category": "office",
+    "source": "others",
+    "url": "https://pdfcrowd.com/",
+    "subcategory": "格式转换与文档处理",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "文档转Markdown - To-Markdown",
+    "author": "to-markdown.com",
+    "description": "文档转 Markdown 工具",
+    "category": "office",
+    "source": "others",
+    "url": "https://to-markdown.com/",
+    "subcategory": "格式转换与文档处理",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "最佳PDF工具平台",
+    "author": "bestpdf.cn",
+    "description": "免费 PDF 在线工具平台",
+    "category": "office",
+    "source": "others",
+    "url": "https://bestpdf.cn/",
+    "subcategory": "格式转换与文档处理",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "Exa - AI搜索引擎",
+    "author": "exa.ai",
+    "description": "专为 AI 设计的语义搜索引擎，提供搜索结果 API",
+    "category": "research",
+    "source": "others",
+    "url": "https://exa.ai/",
+    "subcategory": "搜索与查询",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "IP查询",
+    "author": "ip.cn",
+    "description": "IP地址查询，地理位置，手机归属地，DNS查询",
+    "category": "research",
+    "source": "others",
+    "url": "https://www.ip.cn",
+    "subcategory": "搜索与查询",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "Perplexity",
+    "author": "perplexity.ai",
+    "description": "AI 搜索引擎与问答平台，结果带引用溯源",
+    "category": "research",
+    "source": "others",
+    "url": "https://www.perplexity.ai/",
+    "subcategory": "搜索与查询",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "Similarsites.com - Easily Explore alternative websites",
+    "author": "similarsites.com",
+    "description": "相似/替代网站探索",
+    "category": "research",
+    "source": "others",
+    "url": "https://www.similarsites.com/",
+    "subcategory": "搜索与查询",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "Twitter 影子封禁测试推特账号自查",
+    "author": "shadowban.yuzurisa.com",
+    "description": "Twitter 影子封禁检测",
+    "category": "research",
+    "source": "others",
+    "url": "https://shadowban.yuzurisa.com/",
+    "subcategory": "搜索与查询",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "全平台黑话",
+    "author": "search-sharp.com",
+    "description": "全平台黑话搜索工具，查询各平台网络用语含义",
+    "category": "research",
+    "source": "others",
+    "url": "https://search-sharp.com/",
+    "subcategory": "搜索与查询",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "BrowserAct",
+    "author": "browseract.com",
+    "description": "BrowserAct：赋予 AI Agent 使用浏览器网络的能力",
+    "category": "office",
+    "source": "others",
+    "url": "https://www.browseract.com/",
+    "subcategory": "浏览器扩展与自动化",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "Pot翻译插件列表",
+    "author": "pot-app.com",
+    "description": "Pot 翻译插件列表",
+    "category": "office",
+    "source": "others",
+    "url": "https://pot-app.com/plugin.html",
+    "subcategory": "浏览器扩展与自动化",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "X Data Scraper - Chrome 应用商店X插件推特",
+    "author": "chromewebstore.google.com",
+    "description": "X Data Scraper 推特数据抓取插件",
+    "category": "office",
+    "source": "others",
+    "url": "https://chromewebstore.google.com/detail/x-data-scraper/icnlkhdghnkbmcfcjjgbmndigmofnocn",
+    "subcategory": "浏览器扩展与自动化",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "神灯AI·灵感捕手(MuseCapture) - Chrome 应用商店",
+    "author": "chromewebstore.google.com",
+    "description": "神灯AI 灵感捕手 MuseCapture",
+    "category": "office",
+    "source": "others",
+    "url": "https://chromewebstore.google.com/detail/%E7%A5%9E%E7%81%AFai%C2%B7%E7%81%B5%E6%84%9F%E6%8D%95%E6%89%8Bmusecapture/jmcinidjnkclicfppbmffmdilnbcehif",
+    "subcategory": "浏览器扩展与自动化",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "EmojiClick - AI找表情",
+    "author": "emojis.click",
+    "description": "AI 辅助查找表情符号",
+    "category": "office",
+    "source": "others",
+    "url": "https://emojis.click/en",
+    "subcategory": "实用小工具",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "Emoji表情符号大全",
+    "author": "amz123.com",
+    "description": "跨境电商 Emoji 表情符号大全",
+    "category": "office",
+    "source": "others",
+    "url": "https://www.amz123.com/tools-emoji",
+    "subcategory": "实用小工具",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "NotebookLM Fixer",
+    "author": "notebooklmfix.vercel.app",
+    "description": "NotebookLM 修复工具",
+    "category": "office",
+    "source": "others",
+    "url": "https://notebooklmfix.vercel.app/",
+    "subcategory": "实用小工具",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "ReadPo - 10x加速阅读写作",
+    "author": "readpo.com",
+    "description": "加速阅读和写作的工具",
+    "category": "office",
+    "source": "others",
+    "url": "https://readpo.com/zh",
+    "subcategory": "实用小工具",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "证件数码相片质量检测中心",
+    "author": "rzzx.com.cn",
+    "description": "公安部证件照质量在线检测平台，上传数码照片检测是否符合证件标准，用于身份证、驾驶证等照片审核。",
+    "category": "office",
+    "source": "others",
+    "url": "https://rzzx.com.cn",
+    "subcategory": "实用小工具",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "Cross-browser bookmarks syncing - Floccus bookmarks sync",
+    "author": "floccus.org",
+    "description": "跨浏览器书签同步工具",
+    "category": "office",
+    "source": "others",
+    "url": "https://floccus.org/",
+    "subcategory": "文件传输与存储",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "InfiniCLOUD | All-In-One Cloud Storage | Get 20GB Free",
+    "author": "infini-cloud.net",
+    "description": "InfiniCLOUD All-In-One 云存储，免费 20GB",
+    "category": "office",
+    "source": "others",
+    "url": "https://infini-cloud.net/en/",
+    "subcategory": "文件传输与存储",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "PairDrop | 文件传输",
+    "author": "pairdrop.net",
+    "description": "跨设备文件传输工具，支持局域网与公网直传",
+    "category": "office",
+    "source": "others",
+    "url": "https://pairdrop.net/",
+    "subcategory": "文件传输与存储",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "城通网盘解析器",
+    "author": "ctfile.qinlili.bid",
+    "description": "城通网盘解析器，解析城通网盘资源",
+    "category": "office",
+    "source": "others",
+    "url": "https://ctfile.qinlili.bid/",
+    "subcategory": "文件传输与存储",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "钛盘-免费好用的临时文件分享服务  用钛盘分享文件，免费，不限速，无限空间。",
+    "author": "tmp.link",
+    "description": "临时文件分享（钛盘）",
+    "category": "office",
+    "source": "others",
+    "url": "https://www.tmp.link/",
+    "subcategory": "文件传输与存储",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "MatrixMedia 矩媒 - 多平台视频矩阵发布工具",
+    "author": "hanliang97",
+    "description": "Electron 视频矩阵发布工具，CLI/HTTP/MCP 三种接入，批量无头发布视频到抖音、快手、百家号、B站、头条、视频号、小红书等9个平台",
+    "category": "publishing",
+    "source": "others",
+    "url": "https://github.com/hanliang97/MatrixMedia",
+    "subcategory": "自媒体发布与素材",
+    "kinds": [
+      "repo",
+      "mcp"
+    ]
+  },
+  {
+    "name": "wechatDownload",
+    "author": "qiye45",
+    "description": "微信公众号文章批量下载",
+    "category": "publishing",
+    "source": "others",
+    "url": "https://github.com/qiye45/wechatDownload",
+    "subcategory": "自媒体发布与素材",
+    "kinds": [
+      "repo"
+    ]
+  },
+  {
+    "name": "公众号管理 | 公众号文章导出",
+    "author": "down.mptext.top",
+    "description": "公众号文章管理与导出工具",
+    "category": "publishing",
+    "source": "others",
+    "url": "https://down.mptext.top/dashboard/account",
+    "subcategory": "自媒体发布与素材",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "自媒体家园",
+    "author": "zmthome.com",
+    "description": "专业自媒体导航，专注效率、资源与技能提升",
+    "category": "publishing",
+    "source": "others",
+    "url": "https://www.zmthome.com/",
+    "subcategory": "自媒体发布与素材",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "ColaMD - 开源 Markdown 编辑器",
+    "author": "marswaveai",
+    "description": "开源免费轻量优雅的 Markdown 编辑器，支持所见即所得、主题切换、PDF 导出、AI Agent 实时同步",
+    "category": "office",
+    "source": "others",
+    "url": "https://github.com/marswaveai/ColaMD",
+    "subcategory": "笔记与知识管理",
+    "kinds": [
+      "repo"
+    ]
+  },
+  {
+    "name": "Notebook Navigator",
+    "author": "notebooknavigator.com",
+    "description": "Obsidian 现代文件管理器",
+    "category": "office",
+    "source": "others",
+    "url": "https://notebooknavigator.com/zh-cn/docs.html",
+    "subcategory": "笔记与知识管理",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "Obsidian - Sharpen your thinking",
+    "author": "obsidian.md",
+    "description": "本地笔记知识库软件",
+    "category": "office",
+    "source": "others",
+    "url": "https://obsidian.md/",
+    "subcategory": "笔记与知识管理",
+    "kinds": [
+      "web",
+      "app"
+    ]
+  },
+  {
+    "name": "Raycast",
+    "author": "raycast.com",
+    "description": "Raycast Mac 效率启动器，支持 AI 扩展",
+    "category": "office",
+    "source": "others",
+    "url": "https://www.raycast.com/",
+    "subcategory": "系统增强与桌面效率",
+    "kinds": [
+      "web",
+      "app"
+    ]
+  },
+  {
+    "name": "listary",
+    "author": "creakApp",
+    "description": "文件搜索/快捷启动工具",
+    "category": "office",
+    "source": "others",
+    "url": "https://github.com/creakApp/listary",
+    "subcategory": "系统增强与桌面效率",
+    "kinds": [
+      "repo"
+    ]
+  },
+  {
+    "name": "微软 PowerToys系统工具",
+    "author": "microsoft",
+    "description": "微软系统增强工具 PowerToys",
+    "category": "office",
+    "source": "others",
+    "url": "https://github.com/microsoft/PowerToys",
+    "subcategory": "系统增强与桌面效率",
+    "kinds": [
+      "repo",
+      "app"
+    ]
+  },
+  {
+    "name": "Argus",
+    "author": "Ray-lea",
+    "description": "现代 Windows 任务管理器：Rust+GPUI 打造，比系统任务管理器更快，含 MCP 只读查询",
+    "category": "office",
+    "source": "others",
+    "url": "https://github.com/Ray-lea/Argus",
+    "subcategory": "系统增强与桌面效率",
+    "kinds": [
+      "repo",
+      "mcp"
+    ]
+  },
+  {
+    "name": "Pot | 跨平台划词翻译和OCR",
+    "author": "pot-app.com",
+    "description": "跨平台划词翻译和 OCR 工具",
+    "category": "office",
+    "source": "others",
+    "url": "https://pot-app.com/",
+    "subcategory": "翻译与 OCR",
+    "kinds": [
+      "web",
+      "app"
+    ]
+  },
+  {
+    "name": "奇客在线文字识别",
+    "author": "zh.geekersoft.com",
+    "description": "在线文字识别（OCR）",
+    "category": "office",
+    "source": "others",
+    "url": "https://zh.geekersoft.com/ocr-online.html",
+    "subcategory": "翻译与 OCR",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "有道翻译_文本、文档、网页、在线即时翻译",
+    "author": "fanyi.youdao.com",
+    "description": "有道翻译，支持文本、文档、网页、在线即时翻译",
+    "category": "office",
+    "source": "others",
+    "url": "https://fanyi.youdao.com/#/TextTranslate",
+    "subcategory": "翻译与 OCR",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "Codeflicker AI IDE",
+    "author": "codeflicker.ai",
+    "description": "快手 AI IDE 代码编辑器",
+    "category": "coding",
+    "source": "others",
+    "url": "https://www.codeflicker.ai/",
+    "subcategory": "AI 编程 IDE 与助手",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "Devv AI编程助手",
+    "author": "devv.ai",
+    "description": "AI 编程智能体平台",
+    "category": "coding",
+    "source": "others",
+    "url": "https://devv.ai/",
+    "subcategory": "AI 编程 IDE 与助手",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "Pi 编码代理",
+    "author": "pi.dev",
+    "description": "Pi minimal coding agent harness，MIT协议开源多模型Coding Agent",
+    "category": "coding",
+    "source": "others",
+    "url": "https://pi.dev/",
+    "subcategory": "AI 编程 IDE 与助手",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "Google Antigravity Download",
+    "author": "antigravity.google",
+    "description": "Google Antigravity下载页面，探索AI新工具",
+    "category": "coding",
+    "source": "others",
+    "url": "https://antigravity.google/download",
+    "subcategory": "AI 编程 IDE 与助手",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "Ai Go Code",
+    "author": "aigocode.com",
+    "description": "AI 编程助手，接入 Claude 等大模型",
+    "category": "coding",
+    "source": "others",
+    "url": "https://www.aigocode.com/",
+    "subcategory": "AI 编程 IDE 与助手",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "Windsurf - AI编程",
+    "author": "windsurf.com",
+    "description": "AI 编程 IDE，Cascade 智能体辅助编码",
+    "category": "coding",
+    "source": "others",
+    "url": "https://windsurf.com/",
+    "subcategory": "AI 编程 IDE 与助手",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "Augment Code",
+    "author": "augmentcode.com",
+    "description": "Augment AI 编码平台（代码理解与生成）",
+    "category": "coding",
+    "source": "others",
+    "url": "https://www.augmentcode.com/",
+    "subcategory": "AI 编程 IDE 与助手",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "Blackbox AI",
+    "author": "blackbox.ai",
+    "description": "Blackbox AI 编程助手，代码搜索与生成",
+    "category": "coding",
+    "source": "others",
+    "url": "https://www.blackbox.ai/",
+    "subcategory": "AI 编程 IDE 与助手",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "CodePilot多模型客户端",
+    "author": "codepilot.sh",
+    "description": "CodePilot 多模型 AI Agent 桌面客户端",
+    "category": "coding",
+    "source": "others",
+    "url": "https://www.codepilot.sh/zh",
+    "subcategory": "AI 编程 IDE 与助手",
+    "kinds": [
+      "web",
+      "app"
+    ]
+  },
+  {
+    "name": "Grok CLI - SpaceXAI",
+    "author": "x.ai",
+    "description": "xAI Grok CLI 命令行构建工具",
+    "category": "coding",
+    "source": "others",
+    "url": "https://x.ai/cli",
+    "subcategory": "AI 编程 IDE 与助手",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "OpenCode",
+    "author": "opencode.ai",
+    "description": "OpenCode 开源 AI 编程助手",
+    "category": "coding",
+    "source": "others",
+    "url": "https://opencode.ai/workspace/wrk_01KT9J0DBBM705GCDYS67EKTK5",
+    "subcategory": "AI 编程 IDE 与助手",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "ZCode - 智谱代码编辑器",
+    "author": "zcode.z.ai",
+    "description": "智谱代码编辑器（ZCode）",
+    "category": "coding",
+    "source": "others",
+    "url": "https://zcode.z.ai/cn",
+    "subcategory": "AI 编程 IDE 与助手",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "TRAE IDE - 字节AI编程助手",
+    "author": "trae.ai",
+    "description": "字节 AI 编程助手 IDE（TRAE）",
+    "category": "coding",
+    "source": "others",
+    "url": "https://www.trae.ai/",
+    "subcategory": "AI 编程 IDE 与助手",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "Qoder - AI编程助手",
+    "author": "qoder.com",
+    "description": "AI 编程助手（Qoder）",
+    "category": "coding",
+    "source": "others",
+    "url": "https://qoder.com/en",
+    "subcategory": "AI 编程 IDE 与助手",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "Cursor AI 编辑器",
+    "author": "cursor.sh",
+    "description": "AI 编辑器（Cursor）",
+    "category": "coding",
+    "source": "others",
+    "url": "https://cursor.sh/",
+    "subcategory": "AI 编程 IDE 与助手",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "Bito AI 编程助手",
+    "author": "bito.ai",
+    "description": "AI 编程助手（Bito）",
+    "category": "coding",
+    "source": "others",
+    "url": "https://bito.ai/",
+    "subcategory": "AI 编程 IDE 与助手",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "Mentorbook - Your AI Mentor, Your Coding Journey",
+    "author": "mentorbook.ai",
+    "description": "Mentorbook AI 编程导师",
+    "category": "coding",
+    "source": "others",
+    "url": "https://www.mentorbook.ai/",
+    "subcategory": "AI 编程 IDE 与助手",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "Tencent Cloud Code Assistant CodeBuddy – AI Code Editor",
+    "author": "codebuddy.ai",
+    "description": "CodeBuddy AI 代码编辑器",
+    "category": "coding",
+    "source": "others",
+    "url": "https://www.codebuddy.ai/",
+    "subcategory": "AI 编程 IDE 与助手",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "Lovable",
+    "author": "lovable.dev",
+    "description": "Lovable AI 应用生成平台，用自然语言开发应用",
+    "category": "coding",
+    "source": "others",
+    "url": "https://lovable.dev/",
+    "subcategory": "AI 应用生成平台",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "Gemini Coder",
+    "author": "geminicoder.org",
+    "description": "AI 驱动的 Web 应用生成器（Gemini 生态）",
+    "category": "coding",
+    "source": "others",
+    "url": "https://geminicoder.org/",
+    "subcategory": "AI 应用生成平台",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "Bolt.new AI 编程",
+    "author": "bolt.new",
+    "description": "AI 编程（Bolt.new）",
+    "category": "coding",
+    "source": "others",
+    "url": "https://bolt.new/",
+    "subcategory": "AI 应用生成平台",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "V0.dev 前端生成",
+    "author": "v0.dev",
+    "description": "AI 前端生成（V0.dev）",
+    "category": "coding",
+    "source": "others",
+    "url": "https://v0.dev/",
+    "subcategory": "AI 应用生成平台",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "Devin AI 智能工程师",
+    "author": "cognition.ai",
+    "description": "AI 智能工程师（Devin）",
+    "category": "coding",
+    "source": "others",
+    "url": "https://www.cognition.ai/",
+    "subcategory": "AI 应用生成平台",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "Replit Agent",
+    "author": "replit.com",
+    "description": "Replit Agent 应用开发平台",
+    "category": "coding",
+    "source": "others",
+    "url": "https://replit.com/",
+    "subcategory": "AI 应用生成平台",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "Factory",
+    "author": "app.factory.ai",
+    "description": "Factory AI 应用开发平台",
+    "category": "coding",
+    "source": "others",
+    "url": "https://app.factory.ai/",
+    "subcategory": "AI 应用生成平台",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "Dify Studio",
+    "author": "cloud.dify.ai",
+    "description": "Dify 云工作台：AI 应用开发平台",
+    "category": "coding",
+    "source": "others",
+    "url": "https://cloud.dify.ai/apps",
+    "subcategory": "AI 应用生成平台",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "Cubic代码审查",
+    "author": "cubic.dev",
+    "description": "Cubic AI 代码审查工具",
+    "category": "coding",
+    "source": "others",
+    "url": "https://www.cubic.dev/",
+    "subcategory": "开发工具与代码审查",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "Mem0 - AI记忆层",
+    "author": "mem0.ai",
+    "description": "Mem0 AI 应用的记忆层，长期记忆管理",
+    "category": "coding",
+    "source": "others",
+    "url": "https://mem0.ai/",
+    "subcategory": "开发工具与代码审查",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "Cloudflare",
+    "author": "cloudflare.com",
+    "description": "全球网络/CDN/安全服务",
+    "category": "coding",
+    "source": "others",
+    "url": "https://www.cloudflare.com/zh-cn/",
+    "subcategory": "开发工具与代码审查",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "Context7",
+    "author": "context7.com",
+    "description": "Context7：最新 LLM 和 AI 代码编辑器文档查询工具",
+    "category": "coding",
+    "source": "others",
+    "url": "https://context7.com/dashboard",
+    "subcategory": "开发工具与代码审查",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "OpenCodex",
+    "author": "lidge-jun",
+    "description": "OpenCodex：随时切换非 OpenAI 模型",
+    "category": "coding",
+    "source": "others",
+    "url": "https://github.com/lidge-jun/opencodex",
+    "subcategory": "开发工具与代码审查",
+    "kinds": [
+      "repo"
+    ]
+  },
+  {
+    "name": "Spec Kit（GitHub 官方）",
+    "author": "github",
+    "description": "GitHub 官方 Spec-Driven Development 工具包：spec → plan → tasks → implement 六步流程，配合 Copilot/Claude Code/Cursor/Gemini CLI/Codex 等 30+ 编码 Agent 使用",
+    "category": "coding",
+    "source": "others",
+    "url": "https://github.com/github/spec-kit",
+    "subcategory": "开发工具与代码审查",
+    "kinds": [
+      "repo"
+    ]
+  },
+  {
+    "name": "Stringers",
+    "author": "komako-workshop",
+    "description": "Stringers：面向 AI 编程代理的移动应用开发资源栈，整合 iOS 界面与动效、付费墙和 ASO 素材、上架预检及应用市场 MCP 数据工具。",
+    "category": "coding",
+    "source": "others",
+    "url": "https://github.com/komako-workshop/stringers",
+    "subcategory": "开发工具与代码审查",
+    "kinds": [
+      "repo",
+      "mcp"
+    ]
+  },
+  {
+    "name": "snapdom",
+    "author": "zumerlab",
+    "description": "snapDOM 将 HTML 元素捕获为图像，极快极准",
+    "category": "coding",
+    "source": "others",
+    "url": "https://github.com/zumerlab/snapdom",
+    "subcategory": "开源开发资源",
+    "kinds": [
+      "repo"
+    ]
+  },
+  {
+    "name": "Open Props - CSS 设计令牌库",
+    "author": "argyleink",
+    "description": "开源 CSS 自定义属性与设计令牌库，提供颜色、渐变、阴影、比例、排版、动画、尺寸、边框、层级和媒体查询变量，可通过 CDN 或 npm 使用。",
+    "category": "coding",
+    "source": "others",
+    "url": "https://github.com/argyleink/open-props",
+    "subcategory": "开源开发资源",
+    "kinds": [
+      "repo"
+    ]
+  },
+  {
+    "name": "Awesome DESIGN.md - AI设计规范精选集",
+    "author": "VoltAgent",
+    "description": "精选品牌与网站的 DESIGN.md 设计规范文件，提炼设计令牌、视觉风格和布局规则，供 AI 编程 Agent 读取并生成风格一致的 UI。",
+    "category": "coding",
+    "source": "others",
+    "url": "https://github.com/VoltAgent/awesome-design-md",
+    "subcategory": "开源开发资源",
+    "kinds": [
+      "repo"
+    ]
+  },
+  {
+    "name": "shadcn/ui - 可定制 UI 组件集",
+    "author": "shadcn-ui",
+    "description": "可组合、无障碍的 UI 组件与构建工具；将组件源码加入项目后可自行修改扩展，并提供文档、模板和组件注册表。",
+    "category": "coding",
+    "source": "others",
+    "url": "https://github.com/shadcn-ui/ui",
+    "subcategory": "开源开发资源",
+    "kinds": [
+      "repo"
+    ]
+  },
+  {
+    "name": "chroma.js - JavaScript颜色处理与色阶库",
+    "author": "gka",
+    "description": "无依赖 JavaScript 颜色处理库，支持颜色格式转换、明暗调整、插值、渐变色阶及量化/分级，适用于数据可视化和界面配色。",
+    "category": "coding",
+    "source": "others",
+    "url": "https://github.com/gka/chroma.js",
+    "subcategory": "开源开发资源",
+    "kinds": [
+      "repo"
+    ]
+  },
+  {
+    "name": "Craft Anything - 网站/应用/游戏拆解复刻引擎",
+    "author": "storytold",
+    "description": "开源 Rust 复刻引擎：自动拆解任意网站/应用/游戏，由 AI 编程 Agent 构建复刻版并对比原版迭代",
+    "category": "coding",
+    "source": "others",
+    "url": "https://github.com/storytold/craft-anything",
+    "subcategory": "网站复刻与拆解",
+    "kinds": [
+      "repo"
+    ]
+  },
+  {
+    "name": "Open Lovable",
+    "author": "firecrawl",
+    "description": "Firecrawl 出品的开源 Lovable 替代：抓取任意网站并用 AI 聊天快速重建成 React 应用",
+    "category": "coding",
+    "source": "others",
+    "url": "https://github.com/firecrawl/open-lovable",
+    "subcategory": "网站复刻与拆解",
+    "kinds": [
+      "repo"
+    ]
+  },
+  {
+    "name": "ai-website-cloner-template",
+    "author": "JCodesMore",
+    "description": "给 AI 编程 Agent 一个网址即可复刻整站并重建为 Next.js 应用，支持 Claude Code/Codex/Cursor/OpenCode",
+    "category": "coding",
+    "source": "others",
+    "url": "https://github.com/JCodesMore/ai-website-cloner-template",
+    "subcategory": "网站复刻与拆解",
+    "kinds": [
+      "repo"
+    ]
+  },
+  {
+    "name": "claude-skill-web-clone（小耳）",
+    "author": "Jane-xiaoer",
+    "description": "AI 复刻/复制网站 Skill：输入网页即可生成相似站点",
+    "category": "coding",
+    "source": "others",
+    "url": "https://github.com/Jane-xiaoer/claude-skill-web-clone",
+    "subcategory": "网站复刻与拆解",
+    "kinds": [
+      "repo",
+      "skill"
+    ]
+  },
+  {
+    "name": "Dembrandt - 网站设计系统提取工具",
+    "author": "dembrandt",
+    "description": "通过 CLI/MCP 从网站渲染页面提取颜色、字体、间距、组件状态等设计系统信息，可导出 DESIGN.md、W3C 设计令牌、Tailwind/shadcn 主题，并在 CI 检测设计漂移。",
+    "category": "coding",
+    "source": "others",
+    "url": "https://github.com/dembrandt/dembrandt",
+    "subcategory": "网站复刻与拆解",
+    "kinds": [
+      "repo",
+      "mcp"
+    ]
+  },
+  {
+    "name": "CREAO对话",
+    "author": "agent.creao.ai",
+    "description": "CREAO AI 对话平台",
+    "category": "chat",
+    "source": "others",
+    "url": "https://agent.creao.ai/chat",
+    "subcategory": "AI 对话助手",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "Atomesus AI",
+    "author": "atomesus.com",
+    "description": "智能而简单的人工智能",
+    "category": "chat",
+    "source": "others",
+    "url": "https://www.atomesus.com/chat",
+    "subcategory": "AI 对话助手",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "Grok",
+    "author": "grok.com",
+    "description": "xAI 的 Grok AI 助手",
+    "category": "chat",
+    "source": "others",
+    "url": "https://grok.com/",
+    "subcategory": "AI 对话助手",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "Skybyte AI - 免费ChatGPT替代品",
+    "author": "cgs.skybyte.me",
+    "description": "免费 ChatGPT 替代品，无注册 AI 聊天助手",
+    "category": "chat",
+    "source": "others",
+    "url": "https://cgs.skybyte.me/",
+    "subcategory": "AI 对话助手",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "ChatoraX AI - 最快DeepSeek在线",
+    "author": "ai-chatbot.top",
+    "description": "DeepSeek Chat 在线，免费无需注册",
+    "category": "chat",
+    "source": "others",
+    "url": "https://ai-chatbot.top/",
+    "subcategory": "AI 对话助手",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "免费使用ChatGPT | 无需注册 | 中文支持",
+    "author": "heck.ai",
+    "description": "无需注册免费使用 ChatGPT，支持中文",
+    "category": "chat",
+    "source": "others",
+    "url": "https://heck.ai/zh",
+    "subcategory": "AI 对话助手",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "豆包 - 字节跳动AI助手",
+    "author": "doubao.com",
+    "description": "字节跳动豆包AI助手，支持多场景对话与内容生成",
+    "category": "chat",
+    "source": "others",
+    "url": "https://www.doubao.com/chat/bot/create",
+    "subcategory": "AI 对话助手",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "EasyChat - Claude官网镜像",
+    "author": "easychat.top",
+    "description": "Claude 官网镜像站",
+    "category": "chat",
+    "source": "others",
+    "url": "https://easychat.top/",
+    "subcategory": "AI 对话助手",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "Gemini",
+    "author": "gemini.google.com",
+    "description": "谷歌 Gemini AI 对话",
+    "category": "chat",
+    "source": "others",
+    "url": "https://gemini.google.com/app",
+    "subcategory": "AI 对话助手",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "飞书知识问答",
+    "author": "ask.feishu.cn",
+    "description": "飞书知识问答，企业专属 AI 问答服务",
+    "category": "chat",
+    "source": "others",
+    "url": "https://ask.feishu.cn/",
+    "subcategory": "AI 对话助手",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "快乐牡蛎",
+    "author": "happyoyster.cn",
+    "description": "国内 AI 聚合平台",
+    "category": "chat",
+    "source": "others",
+    "url": "https://www.happyoyster.cn/",
+    "subcategory": "AI 对话助手",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "Chat with Z.ai",
+    "author": "chat.z.ai",
+    "description": "Z.ai 免费 AI 聊天，基于 GLM-4.5",
+    "category": "chat",
+    "source": "others",
+    "url": "https://chat.z.ai/",
+    "subcategory": "AI 对话助手",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "loomi",
+    "author": "loomi.live",
+    "description": "loomi AI 对话平台",
+    "category": "chat",
+    "source": "others",
+    "url": "https://loomi.live/zh/start",
+    "subcategory": "AI 对话助手",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "Microsoft Copilot",
+    "author": "copilot.microsoft.com",
+    "description": "微软 AI 助手 Copilot 网页版",
+    "category": "chat",
+    "source": "others",
+    "url": "https://copilot.microsoft.com/",
+    "subcategory": "AI 对话助手",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "Agnes AI",
+    "author": "agnes-ai.com",
+    "description": "Agnes AI 平台（AI 对话与智能体）",
+    "category": "chat",
+    "source": "others",
+    "url": "https://agnes-ai.com/",
+    "subcategory": "AI 对话助手",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "XSimple-套壳聚合站",
+    "author": "xsimplechat.com",
+    "description": "XSimple 套壳聚合站，聚合多模型 AI 对话",
+    "category": "chat",
+    "source": "others",
+    "url": "https://xsimplechat.com/chat",
+    "subcategory": "AI 对话助手",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "Bloome",
+    "author": "bloome.im",
+    "description": "Bloome AI 聊天",
+    "category": "chat",
+    "source": "others",
+    "url": "https://bloome.im/chat",
+    "subcategory": "AI 对话助手",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "SillyTavern",
+    "author": "st.pixcora.com",
+    "description": "SillyTavern AI 聊天前端在线版",
+    "category": "chat",
+    "source": "others",
+    "url": "https://st.pixcora.com/app",
+    "subcategory": "AI 对话助手",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "SUFY AI大模型广场",
+    "author": "sufy.com",
+    "description": "SUFY AI 大模型广场，提供主流大模型推理服务",
+    "category": "chat",
+    "source": "others",
+    "url": "https://sufy.com/zh-CN/services/ai-inference/models",
+    "subcategory": "大模型平台与 API",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "千问-Qwen最新模型",
+    "author": "qianwen.com",
+    "description": "通义千问 Qwen 最新模型体验页",
+    "category": "chat",
+    "source": "others",
+    "url": "https://www.qianwen.com/",
+    "subcategory": "大模型平台与 API",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "LMArena Leaderboard",
+    "author": "lmarena.ai",
+    "description": "LMArena 大模型竞技场排行榜，对比各模型表现",
+    "category": "chat",
+    "source": "others",
+    "url": "https://lmarena.ai/leaderboard",
+    "subcategory": "大模型平台与 API",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "Nebius Token Factory",
+    "author": "tokenfactory.nebius.com",
+    "description": "Nebius 代币工厂，AI 算力与模型服务",
+    "category": "chat",
+    "source": "others",
+    "url": "https://tokenfactory.nebius.com/",
+    "subcategory": "大模型平台与 API",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "Can I Run AI",
+    "author": "canirun.ai",
+    "description": "检测电脑能否运行本地大模型",
+    "category": "chat",
+    "source": "others",
+    "url": "https://www.canirun.ai/",
+    "subcategory": "大模型平台与 API",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "Hugging Face",
+    "author": "huggingface.co",
+    "description": "AI 模型社区，托管模型/数据集/应用",
+    "category": "chat",
+    "source": "others",
+    "url": "https://huggingface.co/",
+    "subcategory": "大模型平台与 API",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "智谱AI开放平台",
+    "author": "bigmodel.cn",
+    "description": "智谱 AI 大模型开放平台（GLM 系列 API）",
+    "category": "chat",
+    "source": "others",
+    "url": "https://bigmodel.cn/",
+    "subcategory": "大模型平台与 API",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "MiniMax",
+    "author": "minimaxi.com",
+    "description": "MiniMax 大模型平台",
+    "category": "chat",
+    "source": "others",
+    "url": "https://www.minimaxi.com/",
+    "subcategory": "大模型平台与 API",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "Xiaomi MiMo 开放平台",
+    "author": "platform.xiaomimimo.com",
+    "description": "小米 MiMo 大模型开放平台控制台",
+    "category": "chat",
+    "source": "others",
+    "url": "https://platform.xiaomimimo.com/",
+    "subcategory": "大模型平台与 API",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "Lemon Slice AI",
+    "author": "aixzd.com",
+    "description": "让静态照片开口演绎生动影像的 AI 工具",
+    "category": "chat",
+    "source": "others",
+    "url": "https://aixzd.com/lemonslice",
+    "subcategory": "AI 应用与工具",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "天工超级智能体",
+    "author": "tiangong.cn",
+    "description": "昆仑万维天工超级智能体",
+    "category": "chat",
+    "source": "others",
+    "url": "https://www.tiangong.cn/",
+    "subcategory": "AI 应用与工具",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "PIAX AI平台",
+    "author": "piax.org",
+    "description": "一站式 AI 聊天图像视频平台",
+    "category": "chat",
+    "source": "others",
+    "url": "https://www.piax.org/zh",
+    "subcategory": "AI 应用与工具",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "智能体广场 - 腾讯元器",
+    "author": "yuanqi.tencent.com",
+    "description": "腾讯元器智能体广场，创建和管理AI智能体应用",
+    "category": "chat",
+    "source": "others",
+    "url": "https://yuanqi.tencent.com/agent-center/index",
+    "subcategory": "AI 应用与工具",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "归藏AI碎片",
+    "author": "fragments.guizang.ai",
+    "description": "AI 信息碎片管理工具",
+    "category": "chat",
+    "source": "others",
+    "url": "https://fragments.guizang.ai/",
+    "subcategory": "AI 应用与工具",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "速推AIGC",
+    "author": "51aigc.cc",
+    "description": "AIGC 内容生成平台",
+    "category": "chat",
+    "source": "others",
+    "url": "https://www.51aigc.cc/#/home",
+    "subcategory": "AI 应用与工具",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "BaziAI - 八字分析",
+    "author": "bazi-ai.com",
+    "description": "DeepSeek R1 AI 八字分析",
+    "category": "bazi",
+    "source": "others",
+    "url": "https://www.bazi-ai.com/zh",
+    "subcategory": "八字分析",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "Ai好记 - AI音视频转图文",
+    "author": "aihaoji.com",
+    "description": "AI 音视频转文字工具",
+    "category": "music",
+    "source": "others",
+    "url": "https://aihaoji.com/zh",
+    "subcategory": "转录与配音",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "ListenHub AI",
+    "author": "listenhub.app",
+    "description": "AI 解说万物，生成图片声音视频",
+    "category": "music",
+    "source": "others",
+    "url": "https://listenhub.app/zh",
+    "subcategory": "转录与配音",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "MinerU文档解析",
+    "author": "mineru.net",
+    "description": "面向 Agent 和 RAG 的智能文档解析",
+    "category": "office",
+    "source": "others",
+    "url": "https://mineru.net/",
+    "subcategory": "格式转换与文档处理",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "AI卡片3Min",
+    "author": "card.3min.top",
+    "description": "AI 生成知识卡片",
+    "category": "design",
+    "source": "others",
+    "url": "https://card.3min.top/",
+    "subcategory": "海报·封面·视觉设计",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "Hermes桌面 - Nous Research",
+    "author": "hermes-agent.nousresearch.com",
+    "description": "爱马仕桌面 AI 助手",
+    "category": "agents",
+    "source": "others",
+    "url": "https://hermes-agent.nousresearch.com/desktop",
+    "subcategory": "Agent 框架与工具",
+    "kinds": [
+      "web",
+      "app"
+    ]
+  },
+  {
+    "name": "Perplexity Comet浏览器",
+    "author": "perplexity.ai",
+    "description": "Perplexity AI 浏览器",
+    "category": "research",
+    "source": "others",
+    "url": "https://www.perplexity.ai/download-comet",
+    "subcategory": "浏览器与搜索",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "watermarks-remover",
+    "author": "guillaumemeyer",
+    "description": "多厂商AI水印清除：去除Claude/Gemini/OpenAI文字不可见水印与统计水印，清除图片/PDF/文档中的C2PA、EXIF、XMP等AI元数据",
+    "category": "chat",
+    "source": "others",
+    "url": "https://github.com/guillaumemeyer/watermarks-remover",
+    "subcategory": "AI 应用与工具",
+    "kinds": [
+      "repo"
+    ]
+  },
+  {
+    "name": "橘子AI",
+    "author": "juziaigc.com",
+    "description": "橘子AI：AI 内容生成平台",
+    "category": "chat",
+    "source": "others",
+    "url": "https://www.juziaigc.com/index/user/login",
+    "subcategory": "AI 应用与工具",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "AI工具集官网",
+    "author": "ai-bot.cn",
+    "description": "国内外 AI 工具集合导航",
+    "category": "chat",
+    "source": "others",
+    "url": "https://ai-bot.cn/",
+    "subcategory": "AI 工具导航",
+    "kinds": [
+      "web",
+      "resource"
+    ]
+  },
+  {
+    "name": "AI导航中心",
+    "author": "ainavhub.com",
+    "description": "AI 工具导航中心",
+    "category": "chat",
+    "source": "others",
+    "url": "https://ainavhub.com/cn",
+    "subcategory": "AI 工具导航",
+    "kinds": [
+      "web",
+      "resource"
+    ]
+  },
+  {
+    "name": "AI资讯 - AI导航网",
+    "author": "ainav.cn",
+    "description": "AI 资讯与动态导航",
+    "category": "chat",
+    "source": "others",
+    "url": "https://www.ainav.cn/favorites/ai%E8%B5%84%E8%AE%AF",
+    "subcategory": "AI 工具导航",
+    "kinds": [
+      "web",
+      "resource"
+    ]
+  },
+  {
+    "name": "AITOP100 - 人工智能工具导航",
+    "author": "aitop100.cn",
+    "description": "3000+ AI 工具/赛事资讯导航平台",
+    "category": "chat",
+    "source": "others",
+    "url": "https://www.aitop100.cn/",
+    "subcategory": "AI 工具导航",
+    "kinds": [
+      "web",
+      "resource"
+    ]
+  },
+  {
+    "name": "AILOOKME - AI工具箱",
+    "author": "ailookme.com",
+    "description": "人工智能领域工具导航网站",
+    "category": "chat",
+    "source": "others",
+    "url": "https://www.ailookme.com/",
+    "subcategory": "AI 工具导航",
+    "kinds": [
+      "web",
+      "resource"
+    ]
+  },
+  {
+    "name": "攻壳智能体",
+    "author": "gongke.net",
+    "description": "热门智能体与 AI 工具探索发现",
+    "category": "chat",
+    "source": "others",
+    "url": "https://gongke.net/",
+    "subcategory": "AI 工具导航",
+    "kinds": [
+      "web",
+      "resource"
+    ]
+  },
+  {
+    "name": "AI探索中心",
+    "author": "aitoolx.cn",
+    "description": "优质 AI 工具导航，国内外产品集合",
+    "category": "chat",
+    "source": "others",
+    "url": "https://aitoolx.cn/",
+    "subcategory": "AI 工具导航",
+    "kinds": [
+      "web",
+      "resource"
+    ]
+  },
+  {
+    "name": "发现AI",
+    "author": "faxianai.com",
+    "description": "专业一站式 AI 导航网站",
+    "category": "chat",
+    "source": "others",
+    "url": "https://www.faxianai.com/",
+    "subcategory": "AI 工具导航",
+    "kinds": [
+      "web",
+      "resource"
+    ]
+  },
+  {
+    "name": "智潮派 - 实用AI工具导航",
+    "author": "zccbox.com",
+    "description": "AI工具导航聚合页，收集各类AI工具分类入口",
+    "category": "chat",
+    "source": "others",
+    "url": "https://zccbox.com/",
+    "subcategory": "AI 工具导航",
+    "kinds": [
+      "web",
+      "resource"
+    ]
+  },
+  {
+    "name": "CocoLoop Skill 商店",
+    "author": "hub.cocoloop.cn",
+    "description": "OpenClaw 专用 Skill 下载市场，提供更安全的 Skill 分发渠道",
+    "category": "agents",
+    "source": "others",
+    "url": "https://hub.cocoloop.cn/",
+    "subcategory": "Skill 市场",
+    "kinds": [
+      "skill",
+      "resource"
+    ]
+  },
+  {
+    "name": "Skills.sh",
+    "author": "skills.sh",
+    "description": "Agent Skills 市场，可搜索和发现各厂商 AI Agent Skills",
+    "category": "agents",
+    "source": "others",
+    "url": "https://www.skills.sh/",
+    "subcategory": "Skill 市场",
+    "kinds": [
+      "skill",
+      "resource"
+    ]
+  },
+  {
+    "name": "LobeHub Skills Marketplace",
+    "author": "lobehub.com",
+    "description": "Agent Skills 市场，支持 Claude、Copilot 等主流 Agent 的技能分发",
+    "category": "agents",
+    "source": "others",
+    "url": "https://lobehub.com/zh/skills",
+    "subcategory": "Skill 市场",
+    "kinds": [
+      "skill",
+      "resource"
+    ]
+  },
+  {
+    "name": "ClawSkills Use Cases",
+    "author": "clawskills.sh",
+    "description": "按用途（Use Cases）分类浏览 OpenClaw Skills，快速找到场景化技能",
+    "category": "agents",
+    "source": "others",
+    "url": "https://clawskills.sh/openclaw/usecases",
+    "subcategory": "Skill 市场",
+    "kinds": [
+      "skill",
+      "resource"
+    ]
+  },
+  {
+    "name": "SkillsVote",
+    "author": "skills.vote",
+    "description": "AI Agent Skills 引擎，社区投票发现优质技能",
+    "category": "agents",
+    "source": "others",
+    "url": "https://skills.vote/",
+    "subcategory": "Skill 市场",
+    "kinds": [
+      "skill",
+      "resource"
+    ]
+  },
+  {
+    "name": "Agent Skills Hub",
+    "author": "agentskillshub.top",
+    "description": "Agent Skills Hub：Claude Skills、MCP Server与Agent工具聚合平台",
+    "category": "agents",
+    "source": "others",
+    "url": "https://agentskillshub.top",
+    "subcategory": "Skill 市场",
+    "kinds": [
+      "skill",
+      "resource"
+    ]
+  },
+  {
+    "name": "Modern Web Guidance",
+    "author": "GoogleChrome",
+    "description": "Chrome/Edge/Firefox/MDN官方维护,给AI Agent注入现代Web平台API实践()",
+    "category": "coding",
+    "source": "others",
+    "url": "https://github.com/GoogleChrome/modern-web-guidance",
+    "subcategory": "Web 开发指南",
+    "kinds": [
+      "repo",
+      "skill"
+    ]
+  },
+  {
+    "name": "小耳公众号SVG",
+    "author": "Jane-xiaoer",
+    "description": "公众号SVG动效长图Agent Skill,纯SVG让文章动起来,推草稿箱/粘贴台一键复制()",
+    "category": "writing",
+    "source": "others",
+    "url": "https://github.com/Jane-xiaoer/xiaoer-wx-svg",
+    "subcategory": "公众号排版与合规",
+    "kinds": [
+      "repo",
+      "skill"
+    ]
+  },
+  {
+    "name": "Web To Fim",
+    "author": "clawhub.ai",
+    "description": "将网页内容转换为 Fim 格式的 Skill，供 AI 从网页提取结构化信息",
+    "category": "agents",
+    "source": "others",
+    "url": "https://clawhub.ai/edwardwason/skills/web-to-fim",
+    "subcategory": "Agent Skill",
+    "kinds": [
+      "skill"
+    ]
+  },
+  {
+    "name": "EdgeOne ClawScan - ClawHub龙虾体检",
+    "author": "clawhub.ai",
+    "description": "ClawHub 上的技能安全体检工具（龙虾体检），检测技能合规与安全性",
+    "category": "agents",
+    "source": "others",
+    "url": "https://clawhub.ai/aigsec/edgeone-clawscan",
+    "subcategory": "Agent Skill",
+    "kinds": [
+      "skill"
+    ]
+  },
+  {
+    "name": "seedance-prompt-skill",
+    "author": "songguoxs",
+    "description": "Seedance 2.0 视频提示词生成 Skill，辅助生成高质量视频提示词",
+    "category": "video",
+    "source": "others",
+    "url": "https://github.com/songguoxs/seedance-prompt-skill",
+    "subcategory": "视频提示词",
+    "kinds": [
+      "repo",
+      "skill"
+    ]
+  },
+  {
+    "name": "wps-skills",
+    "author": "lc2panda",
+    "description": "WPS Office 智能助手 Skill，让 AI 操作 WPS 文档",
+    "category": "office",
+    "source": "others",
+    "url": "https://github.com/lc2panda/wps-skills/tree/main",
+    "subcategory": "文档与办公",
+    "kinds": [
+      "repo",
+      "skill"
+    ]
+  },
+  {
+    "name": "agent-browser",
+    "author": "skills.sh",
+    "description": "Vercel Labs 浏览器自动化 Skill，让 Agent 驱动真实浏览器",
+    "category": "agents",
+    "source": "others",
+    "url": "https://skills.sh/vercel-labs/agent-browser/agent-browser",
+    "subcategory": "Agent Skill",
+    "kinds": [
+      "skill"
+    ]
+  },
+  {
+    "name": "find-skills",
+    "author": "skills.sh",
+    "description": "Vercel Labs 技能发现工具 Skill，用于搜索可用 Agent 技能",
+    "category": "agents",
+    "source": "others",
+    "url": "https://skills.sh/vercel-labs/skills/find-skills",
+    "subcategory": "Agent Skill",
+    "kinds": [
+      "skill"
+    ]
+  },
+  {
+    "name": "gws-docs",
+    "author": "skills.sh",
+    "description": "Google Workspace CLI 文档 Skill，提供 Google 生态命令查询能力",
+    "category": "office",
+    "source": "others",
+    "url": "https://skills.sh/googleworkspace/cli/gws-docs",
+    "subcategory": "文档与办公",
+    "kinds": [
+      "skill"
+    ]
+  },
+  {
+    "name": "skill-creator",
+    "author": "skills.sh",
+    "description": "Anthropic 官方 Skill 创建工具，帮助生成新 Agent Skill",
+    "category": "agents",
+    "source": "others",
+    "url": "https://skills.sh/anthropics/skills/skill-creator",
+    "subcategory": "Agent Skill",
+    "kinds": [
+      "skill"
+    ]
+  },
+  {
+    "name": "summarize skill",
+    "author": "skills.sh",
+    "description": "steipete 的总结类 Skill，对内容做结构化摘要",
+    "category": "agents",
+    "source": "others",
+    "url": "https://skills.sh/steipete/clawdis/summarize",
+    "subcategory": "Agent Skill",
+    "kinds": [
+      "skill"
+    ]
+  },
+  {
+    "name": "supercent-io skills-template 测试策略",
+    "author": "skills.sh",
+    "description": "Supercent IO 的测试策略模板 Skill，规范 Agent 测试流程",
+    "category": "coding",
+    "source": "others",
+    "url": "https://skills.sh/supercent-io/skills-template/testing-strategies",
+    "subcategory": "开发工具与代码审查",
+    "kinds": [
+      "skill"
+    ]
+  },
+  {
+    "name": "PDF Compress (LobeHub)",
+    "author": "lobehub.com",
+    "description": "LobeHub Skills 市场中的 PDF 压缩 Skill 安装页",
+    "category": "office",
+    "source": "others",
+    "url": "https://lobehub.com/zh/skills/openclaw-skills-pdf-compress",
+    "subcategory": "文档与办公",
+    "kinds": [
+      "skill"
+    ]
+  },
+  {
+    "name": "webapp-testing by anthropics/skills",
+    "author": "skills.sh",
+    "description": "Anthropic官方webapp-testing Skill，Web应用测试技能",
+    "category": "coding",
+    "source": "others",
+    "url": "https://skills.sh/anthropics/skills/webapp-testing",
+    "subcategory": "开发工具与代码审查",
+    "kinds": [
+      "skill"
+    ]
+  },
+  {
+    "name": "ASu-skills",
+    "author": "Hisn00w",
+    "description": "求职工作流插件包：开源贡献、简历制作、经历酥化、面试准备、校招进度管理",
+    "category": "agents",
+    "source": "others",
+    "url": "https://github.com/Hisn00w/ASu-skills",
+    "subcategory": "Agent Skill",
+    "kinds": [
+      "repo",
+      "skill"
+    ]
+  },
+  {
+    "name": "code-brand-film",
+    "author": "nutllwhy",
+    "description": "code-brand-film（作者：栗噔噔）- 使用代码制作视频的 Agent Skill",
+    "category": "video",
+    "source": "others",
+    "url": "https://github.com/nutllwhy/code-brand-film",
+    "subcategory": "代码视频与动画",
+    "kinds": [
+      "repo",
+      "skill"
+    ]
+  },
+  {
+    "name": "browser-act / skills",
+    "author": "browser-act",
+    "description": "BrowserAct 技能集：浏览器控制系统，含反爬策略",
+    "category": "agents",
+    "source": "others",
+    "url": "https://github.com/browser-act/skills",
+    "subcategory": "Agent Skill",
+    "kinds": [
+      "repo",
+      "skill"
+    ]
+  },
+  {
+    "name": "DNASkill",
+    "author": "AIPMAndy",
+    "description": "企业知识库转Agent Skill的生成器工具仓库",
+    "category": "agents",
+    "source": "others",
+    "url": "https://github.com/AIPMAndy/DNASkill",
+    "subcategory": "Agent Skill",
+    "kinds": [
+      "repo",
+      "skill"
+    ]
+  },
+  {
+    "name": "draco-skills-collection",
+    "author": "dracohu2025-cloud",
+    "description": "Draco 出品的 Skill 合集，涵盖多类 Agent 技能",
+    "category": "agents",
+    "source": "others",
+    "url": "https://github.com/dracohu2025-cloud/draco-skills-collection",
+    "subcategory": "技能合集",
+    "kinds": [
+      "repo",
+      "skill",
+      "resource"
+    ]
+  },
+  {
+    "name": "khazix-skills",
+    "author": "KKKKhazix",
+    "description": "数字生命卡兹克开源的 AI Skills 合集",
+    "category": "agents",
+    "source": "others",
+    "url": "https://github.com/KKKKhazix/khazix-skills",
+    "subcategory": "技能合集",
+    "kinds": [
+      "repo",
+      "skill",
+      "resource"
+    ]
+  },
+  {
+    "name": "ClaudeSkills 合集",
+    "author": "staruhub",
+    "description": "StaruHub 分享的 Claude Skills 合集",
+    "category": "agents",
+    "source": "others",
+    "url": "https://github.com/staruhub/ClaudeSkills/tree/main",
+    "subcategory": "技能合集",
+    "kinds": [
+      "repo",
+      "skill",
+      "resource"
+    ]
+  },
+  {
+    "name": "宝玉老师 Skill 合集",
+    "author": "JimLiu",
+    "description": "宝玉老师（JimLiu）的 Skill 集合，含写作/编码等技能",
+    "category": "agents",
+    "source": "others",
+    "url": "https://github.com/JimLiu/baoyu-skills",
+    "subcategory": "技能合集",
+    "kinds": [
+      "repo",
+      "skill",
+      "resource"
+    ]
+  },
+  {
+    "name": "claudekit-skills：ClaudeKit.cc 的所有强大技能！",
+    "author": "mrgoonie",
+    "description": "ClaudeKit.cc 的所有强大技能集合",
+    "category": "agents",
+    "source": "others",
+    "url": "https://github.com/mrgoonie/claudekit-skills",
+    "subcategory": "技能合集",
+    "kinds": [
+      "repo",
+      "skill",
+      "resource"
+    ]
+  },
+  {
+    "name": "OpenClaw 优质资源大合集 —— 不求大而全，只求真有用。",
+    "author": "EthanYolo01",
+    "description": "OpenClaw 优质资源大合集，不求大而全，只求真有用",
+    "category": "agents",
+    "source": "others",
+    "url": "https://github.com/EthanYolo01/Awesome-OpenClaw/blob/main/README_CN.md",
+    "subcategory": "技能合集",
+    "kinds": [
+      "repo",
+      "skill",
+      "resource"
+    ]
+  },
+  {
+    "name": "MCP Servers 官方仓库",
+    "author": "modelcontextprotocol",
+    "description": "Model Context Protocol 官方 Servers 仓库， MCP 服务器集合",
+    "category": "agents",
+    "source": "others",
+    "url": "https://github.com/modelcontextprotocol/servers",
+    "subcategory": "MCP 服务器",
+    "kinds": [
+      "repo",
+      "mcp"
+    ]
+  },
+  {
+    "name": "MCP Memory Server",
+    "author": "modelcontextprotocol",
+    "description": "MCP 官方 Memory 服务器实现，为 Agent 提供持久化记忆能力",
+    "category": "agents",
+    "source": "others",
+    "url": "https://github.com/modelcontextprotocol/servers/tree/main/src/memory",
+    "subcategory": "MCP 服务器",
+    "kinds": [
+      "repo",
+      "mcp"
+    ]
+  },
+  {
+    "name": "飞书/Lark 官方 OpenAPI MCP",
+    "author": "larksuite",
+    "description": "飞书官方 OpenAPI MCP Server，让 AI 直接操作飞书文档/消息/表格",
+    "category": "agents",
+    "source": "others",
+    "url": "https://github.com/larksuite/lark-openapi-mcp",
+    "subcategory": "MCP 服务器",
+    "kinds": [
+      "repo",
+      "mcp"
+    ]
+  },
+  {
+    "name": "Chrome DevTools MCP",
+    "author": "ChromeDevTools",
+    "description": "Chrome DevTools MCP Server：让 AI agent 复刻/复制网站、驱动浏览器",
+    "category": "coding",
+    "source": "others",
+    "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+    "subcategory": "开发工具与代码审查",
+    "kinds": [
+      "repo",
+      "mcp"
+    ]
+  },
+  {
+    "name": "exa-pool-mcp",
+    "author": "TullyMonster",
+    "description": "Exa Pool API 的轻量级 MCP 服务器封装，让 AI agent 调用 Exa 搜索/抓取能力",
+    "category": "research",
+    "source": "others",
+    "url": "https://github.com/TullyMonster/exa-pool-mcp",
+    "subcategory": "搜索与查询",
+    "kinds": [
+      "repo",
+      "mcp"
+    ]
+  },
+  {
+    "name": "wenyan-mcp（文颜 MCP）",
+    "author": "caol64",
+    "description": "文颜 MCP 服务器：让 AI 自动将 Markdown 文章排版后发布至微信公众号",
+    "category": "writing",
+    "source": "others",
+    "url": "https://github.com/caol64/wenyan-mcp",
+    "subcategory": "公众号排版与合规",
+    "kinds": [
+      "repo",
+      "mcp"
+    ]
+  },
+  {
+    "name": "xiaohongshu-mcp",
+    "author": "xpzouying",
+    "description": "MCP for xiaohongshu.com，小红书平台接入 MCP",
+    "category": "publishing",
+    "source": "others",
+    "url": "https://github.com/xpzouying/xiaohongshu-mcp",
+    "subcategory": "内容抓取与整理",
+    "kinds": [
+      "repo",
+      "mcp"
+    ]
+  },
+  {
+    "name": "qiaomu-llm-mcp",
+    "author": "joeseesun",
+    "description": "乔木出品：多模型 Provider、本地密钥管理和 HeavySkill 的统一 MCP 网关",
+    "category": "agents",
+    "source": "others",
+    "url": "https://github.com/joeseesun/qiaomu-llm-mcp",
+    "subcategory": "MCP 服务器",
+    "kinds": [
+      "repo",
+      "mcp"
+    ]
+  },
+  {
+    "name": "DSH Game Studio",
+    "author": "ZSeven-W",
+    "description": "DSH Game Studio - 用一句话描述游戏,AI Agent自动生成可玩游戏,支持AI素材/自动试玩/导出单文件HTML或微信小程序",
+    "category": "coding",
+    "source": "others",
+    "url": "https://github.com/ZSeven-W/dsh-game-studio",
+    "subcategory": "开发工具与代码审查",
+    "kinds": [
+      "repo",
+      "skill"
+    ]
+  },
+  {
+    "name": "ALLY-Skill",
+    "author": "allyorfoe7-commits",
+    "description": "人格化 AI Skill 实验：别人垂直赛道，我垂直人格，打造有性格的 Agent",
+    "category": "agents",
+    "source": "others",
+    "url": "https://github.com/allyorfoe7-commits/ALLY-Skill",
+    "subcategory": "Agent 框架与工具",
+    "kinds": [
+      "repo",
+      "skill"
+    ]
+  },
+  {
+    "name": "ponytail",
+    "author": "DietrichGebert",
+    "description": "AI 编程 agent 的行为指导层，让 agent 表现得像最懒的资深开发——克制、简洁、懂取舍",
+    "category": "agents",
+    "source": "others",
+    "url": "https://github.com/DietrichGebert/ponytail",
+    "subcategory": "Agent 框架与工具",
+    "kinds": [
+      "repo"
+    ]
+  },
+  {
+    "name": "OpenWorkLabs - 团队版AI协作",
+    "author": "openworklabs.com",
+    "description": "面向团队的开源Claude Cowork替代方案，支持多角色协作",
+    "category": "agents",
+    "source": "others",
+    "url": "https://openworklabs.com/",
+    "subcategory": "Agent 框架与工具",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "loops",
+    "author": "loops.elorm.xyz",
+    "description": "loops：预构建的 AI Agent 循环框架",
+    "category": "agents",
+    "source": "others",
+    "url": "https://loops.elorm.xyz/",
+    "subcategory": "Agent 框架与工具",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "planning-with-files",
+    "author": "OthmanAdi",
+    "description": "持久化文件规划：适用于 AI 编程 Agent 和长时间运行的 Agentic 任务，崩溃安全",
+    "category": "agents",
+    "source": "others",
+    "url": "https://github.com/OthmanAdi/planning-with-files",
+    "subcategory": "Agent 框架与工具",
+    "kinds": [
+      "repo"
+    ]
+  },
+  {
+    "name": "Page Agent（阿里）",
+    "author": "alibaba",
+    "description": "阿里巴巴发布的网页自动化 AI Agent",
+    "category": "agents",
+    "source": "others",
+    "url": "https://github.com/alibaba/page-agent",
+    "subcategory": "Agent 框架与工具",
+    "kinds": [
+      "repo"
+    ]
+  },
+  {
+    "name": "UmaDev",
+    "author": "umacloud",
+    "description": "项目总监 Agent：驱动 Claude Code/Codex/OpenCode 像真实开发团队那样规划、编码、评审、治理、交付",
+    "category": "agents",
+    "source": "others",
+    "url": "https://github.com/umacloud/umadev",
+    "subcategory": "Agent 框架与工具",
+    "kinds": [
+      "repo"
+    ]
+  },
+  {
+    "name": "开源的浏览器原生单文件 AI 智能体工作台，只需打开一个 HTML 文件，就能进行 AI 操作。",
+    "author": "sligter",
+    "description": "开源的浏览器原生单文件 AI 智能体工作台，打开一个 HTML 文件即可进行 AI 操作",
+    "category": "agents",
+    "source": "others",
+    "url": "https://github.com/sligter/OnePagent/blob/main/README.zh.md",
+    "subcategory": "Agent 框架与工具",
+    "kinds": [
+      "repo"
+    ]
+  },
+  {
+    "name": "Tactus 首个支持 Agent Skills 的浏览器 AI Agent 扩展",
+    "author": "Castor6",
+    "description": "首个支持 Agent Skills 的浏览器 AI Agent 扩展",
+    "category": "agents",
+    "source": "others",
+    "url": "https://github.com/Castor6/tactus/blob/main/README_ch.md",
+    "subcategory": "Agent 框架与工具",
+    "kinds": [
+      "repo",
+      "skill"
+    ]
+  },
+  {
+    "name": "Agent-Reach",
+    "author": "Panniantong",
+    "description": "Agent-Reach - AI Agent 工具开源项目",
+    "category": "research",
+    "source": "others",
+    "url": "https://github.com/Panniantong/Agent-Reach",
+    "subcategory": "搜索与查询",
+    "kinds": [
+      "repo"
+    ]
+  },
+  {
+    "name": "头条号",
+    "author": "mp.toutiao.com",
+    "description": "内容发布/创作者后台（头条号）",
+    "category": "publishing",
+    "source": "others",
+    "url": "https://mp.toutiao.com/profile_v4/index",
+    "subcategory": "创作者发布后台",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "视频号助手",
+    "author": "channels.weixin.qq.com",
+    "description": "内容发布/创作者后台（视频号助手）",
+    "category": "publishing",
+    "source": "others",
+    "url": "https://channels.weixin.qq.com/platform",
+    "subcategory": "创作者发布后台",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "快手创作者服务平台",
+    "author": "cp.kuaishou.com",
+    "description": "内容发布/创作者后台（快手）",
+    "category": "publishing",
+    "source": "others",
+    "url": "https://cp.kuaishou.com/article/publish/video",
+    "subcategory": "创作者发布后台",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "创作中心 - 哔哩哔哩弹幕视频网",
+    "author": "member.bilibili.com",
+    "description": "内容发布/创作者后台（哔哩哔哩）",
+    "category": "publishing",
+    "source": "others",
+    "url": "https://member.bilibili.com/platform/upload-manager/article",
+    "subcategory": "创作者发布后台",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "小红书创作服务平台（默认入口）",
+    "author": "creator.xiaohongshu.com",
+    "description": "内容发布/创作者后台（小红书·默认入口）",
+    "category": "publishing",
+    "source": "others",
+    "url": "https://creator.xiaohongshu.com/new/note-manager",
+    "subcategory": "创作者发布后台",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "抖音创作者中心",
+    "author": "creator.douyin.com",
+    "description": "内容发布/创作者后台（抖音）",
+    "category": "publishing",
+    "source": "others",
+    "url": "https://creator.douyin.com/creator-micro/home",
+    "subcategory": "创作者发布后台",
+    "kinds": [
+      "web"
+    ]
+  },
+  {
+    "name": "微信公众号文章下载器",
+    "author": "Moore-developers",
+    "description": "微信公众号文章下载器",
+    "category": "publishing",
+    "source": "others",
+    "url": "https://github.com/Moore-developers/moore-wechat-article-downloader",
+    "subcategory": "内容抓取与整理",
+    "kinds": [
+      "repo"
+    ]
+  },
+  {
+    "name": "podwise-cli",
+    "author": "hardhackerlabs",
+    "description": "播客信息源工具：搜索播客、拉取结构化摘要、关键洞见、Mind Map",
+    "category": "publishing",
+    "source": "others",
+    "url": "https://github.com/hardhackerlabs/podwise-cli",
+    "subcategory": "内容抓取与整理",
+    "kinds": [
+      "repo"
+    ]
+  },
+  {
+    "name": "wx_channel（视频号下载）",
+    "author": "nobiyou",
+    "description": "微信视频号下载工具，可抓取视频号视频内容到本地",
+    "category": "publishing",
+    "source": "others",
+    "url": "https://github.com/nobiyou/wx_channel",
+    "subcategory": "内容抓取与整理",
+    "kinds": [
+      "repo"
+    ]
+  },
+  {
+    "name": "wechat-article-to-markdown",
+    "author": "jackwener",
+    "description": "微信公众号文章抓取 & Markdown 转换工具",
+    "category": "publishing",
+    "source": "others",
+    "url": "https://github.com/jackwener/wechat-article-to-markdown",
+    "subcategory": "内容抓取与整理",
+    "kinds": [
+      "repo"
+    ]
+  },
+  {
+    "name": "Hermes Skills Hub",
+    "author": "hermes-agent.nousresearch.com",
+    "description": "Hermes Agent Skills 中心文档，包含技能接入与使用说明",
+    "category": "agents",
+    "source": "others",
+    "url": "https://hermes-agent.nousresearch.com/docs/zh-Hans/skills",
+    "subcategory": "知识库与学习资源",
+    "kinds": [
+      "skill",
+      "resource"
+    ]
+  },
+  {
+    "name": "菜鸟教程 Agent Skills",
+    "author": "runoob.com",
+    "description": "菜鸟教程出品的 Claude Code Agent Skills 入门指南，中文教学",
+    "category": "agents",
+    "source": "others",
+    "url": "https://www.runoob.com/claude-code/claude-agent-skills.html",
+    "subcategory": "知识库与学习资源",
+    "kinds": [
+      "skill",
+      "resource"
+    ]
+  },
+  {
+    "name": "Hermes 开源实战指南",
+    "author": "docs.qq.com",
+    "description": "Hermes 开源实战指南，全网最全 300 页文档",
+    "category": "agents",
+    "source": "others",
+    "url": "https://docs.qq.com/markdown/DUVFDUm1PbEFubWN0",
+    "subcategory": "知识库与学习资源",
+    "kinds": [
+      "web",
+      "resource"
+    ]
+  },
+  {
+    "name": "please_answer_this_era_5.0",
+    "author": "LuodashiV5",
+    "description": "Luodashi 的 AI 时代问答知识库 v5.0",
+    "category": "research",
+    "source": "others",
+    "url": "https://github.com/LuodashiV5/please_answer_this_era_5.0",
+    "subcategory": "知识库与学习资源",
+    "kinds": [
+      "repo",
+      "resource"
+    ]
+  },
+  {
+    "name": "AI Spark 知识库",
+    "author": "aisparkedu",
+    "description": "一线 AI 实战者维护的开源知识库（AI 入门/工具/编程智能体/内容创作/效率提升/行业观察）",
+    "category": "research",
+    "source": "others",
+    "url": "https://github.com/aisparkedu/knowledge-base",
+    "subcategory": "知识库与学习资源",
+    "kinds": [
+      "repo",
+      "resource"
+    ]
+  },
+  {
+    "name": "AI Guide（程序员鱼皮）",
+    "author": "liyupi",
+    "description": "程序员鱼皮的 AI 知识库：汇总热门 AI 大模型和工具，DeepSeek/Claude/Gemini 使用指南、提示词技巧、应用场景",
+    "category": "research",
+    "source": "others",
+    "url": "https://github.com/liyupi/ai-guide",
+    "subcategory": "知识库与学习资源",
+    "kinds": [
+      "repo",
+      "resource"
+    ]
+  }
+]
