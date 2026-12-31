@@ -49,3 +49,7 @@ npx wrangler d1 time-travel info yangzhenblog-db --timestamp="$target"
 免费版按账号每天 500 万行读取，UTC 00:00（北京时间 08:00）重置。触及额度不等于数据丢失。请区分 D1 的最近 24 小时统计与 UTC 自然日。
 
 官方参考：[Time Travel](https://developers.cloudflare.com/d1/reference/time-travel/) · [配额](https://developers.cloudflare.com/d1/platform/limits/) · [计费](https://developers.cloudflare.com/d1/platform/pricing/) · [导入导出](https://developers.cloudflare.com/d1/best-practices/import-export-data/)
+
+## 精选文章
+
+文章编辑器勾选「设为精选文章」并保存后，该文会通过「精选」标签加入推荐。公开前台只展示已发布且到达发布时间的文章，首页和博客最多显示最新三篇。取消勾选并保存即可移出精选。精选标记随文章 JSON 中的标签一起导出和恢复，无需单独迁移数据库。

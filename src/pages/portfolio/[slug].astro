@@ -1,0 +1,41 @@
+---
+import PublicLayout from '@/layouts/PublicLayout.astro';
+import { workCases, caseUrl } from '@/lib/work-cases';
+export const prerender = true;
+export function getStaticPaths() {
+  return workCases.map(work => ({ params: { slug: work.slug }, props: { work } }));
+}
+const { work } = Astro.props;
+const related = workCases.filter(item => item.category === work.category && item.slug !== work.slug).slice(0, 3);
+---
+<PublicLayout title={work.title} description={work.summary} image={work.image ? new URL(work.image, Astro.site).href : undefined}>
+  <article class="container max-w-4xl py-6 lg:py-10">
+    <a href="/portfolio" class="inline-block py-3 text-sm text-primary hover:underline">← 返回作品集</a>
+    <header class="mt-4 border-b border-border pb-8">
+      <h1 class="text-3xl font-semibold tracking-tight sm:text-5xl">{work.title}</h1>
+      <p class="mt-5 text-lg leading-8 text-muted-foreground">{work.summary}</p>
+      <p class="mt-4 text-sm leading-7 text-muted-foreground">{work.role}</p>
+    </header>
+    {work.video && <figure class="my-8 rounded-xl border border-border bg-black p-2">
+      <video controls playsinline preload="none" poster={work.image} aria-label={work.title} class="mx-auto block max-h-[75dvh] max-w-full rounded-lg">
+        <source src={work.video} type="video/mp4" />你的浏览器暂时无法播放视频，可使用下方链接打开。
+      </video>
+    </figure>}
+    <div class="space-y-10 py-10">
+      {work.sections.map(section => <section>
+        <h2 class="text-2xl font-semibold tracking-tight">{section.title}</h2>
+        {section.paragraphs?.map(text => <p class="mt-4 text-base leading-8 text-muted-foreground">{text}</p>)}
+        {section.points && <ul class="mt-4 list-disc space-y-3 pl-5 text-base leading-8 text-muted-foreground">{section.points.map(text => <li>{text}</li>)}</ul>}
+        {section.example && <blockquote class="mt-4 rounded-xl border border-border bg-muted/40 p-5 text-base leading-8">{section.example}</blockquote>}
+      </section>)}
+    </div>
+    <section class="border-t border-border pt-8" aria-labelledby="work-links">
+      <h2 id="work-links" class="text-2xl font-semibold">查看作品与资料</h2>
+      <ul class="mt-4 divide-y divide-border">{work.links.map(link => <li><a href={link.url} target={link.url.startsWith('http') || /\.mp4$/.test(link.url) ? '_blank' : undefined} rel="noopener noreferrer" class="flex min-h-12 items-center justify-between gap-4 py-3 text-base leading-7 text-primary hover:underline"><span>{link.label}</span><span aria-hidden="true">↗</span></a></li>)}</ul>
+    </section>
+    {related.length > 0 && <section class="mt-10 border-t border-border pt-8" aria-labelledby="related-work">
+      <h2 id="related-work" class="mb-5 text-2xl font-semibold">更多{work.category === 'Skill' ? '使用示例' : '作品'}</h2>
+      <div class="grid gap-4 sm:grid-cols-3">{related.map(item => <a href={caseUrl(item.slug)} class="rounded-xl border border-border p-4 hover:border-primary"><h3 class="font-medium leading-7">{item.title}</h3><p class="mt-2 line-clamp-3 text-sm leading-6 text-muted-foreground">{item.summary}</p></a>)}</div>
+    </section>}
+  </article>
+</PublicLayout>

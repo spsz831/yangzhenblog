@@ -1,8 +1,12 @@
 ---
 import PublicLayout from "@/layouts/PublicLayout.astro";
 
+import { caseForSkill, caseUrl } from "@/lib/work-cases";
 import { skillCategories, skills, type SkillCategorySlug, type SkillSource } from "@/lib/skills";
 
+const query = (Astro.url.searchParams.get("q") ?? "").trim().slice(0, 120);
+const words = query.toLocaleLowerCase().split(/\s+/).filter(Boolean);
+const searchedSkills = skills.filter(skill => words.every(word => [skill.name, skill.description, skill.author, skillCategories.find(c => c.slug === skill.category)?.name].join(" ").toLocaleLowerCase().includes(word)));
 const requestedCategory = new URL(Astro.request.url).searchParams.get("category") ?? "all";
 const requestedSource = new URL(Astro.request.url).searchParams.get("source") ?? "all";
 const activeCategory: SkillCategorySlug | "all" =
@@ -15,18 +19,19 @@ const activeSource: SkillSource | "all" = requestedSource === "mine" || requeste
 
 const buildSkillsUrl = (category: SkillCategorySlug | "all", source: SkillSource | "all") => {
   const params = new URLSearchParams();
+  if (query) params.set("q", query);
   if (category !== "all") params.set("category", category);
   if (source !== "all") params.set("source", source);
-  const query = params.toString();
-  return query ? `/skills?${query}` : "/skills";
+  const search = params.toString();
+  return search ? `/skills?${search}` : "/skills";
 };
 
-const categorySkills = skills.filter((skill) => activeSource === "all" || skill.source === activeSource);
+const categorySkills = searchedSkills.filter((skill) => activeSource === "all" || skill.source === activeSource);
 const categoryCounts = skillCategories.map((category) => ({
   ...category,
   count: categorySkills.filter((skill) => skill.category === category.slug).length,
 }));
-const sourceFilteredSkills = skills.filter((skill) => activeCategory === "all" || skill.category === activeCategory);
+const sourceFilteredSkills = searchedSkills.filter((skill) => activeCategory === "all" || skill.category === activeCategory);
 const sourceCounts = {
   all: sourceFilteredSkills.length,
   mine: sourceFilteredSkills.filter((skill) => skill.source === "mine").length,
@@ -35,7 +40,7 @@ const sourceCounts = {
 const visibleSkills = sourceFilteredSkills.filter((skill) => activeSource === "all" || skill.source === activeSource);
 ---
 
-<PublicLayout title="Skill 工具箱" description="杨振常用、创建和精选的 AI Skills。">
+<PublicLayout title="Skill 工具箱" noIndex={!!query} description="杨振常用、创建和精选的 AI Skills。">
   <section class="container max-w-5xl py-10 lg:py-16">
     <div class="max-w-2xl">
       <h1 class="text-3xl font-semibold tracking-tight sm:text-5xl">好用的 Skill，值得留下</h1>
@@ -44,6 +49,14 @@ const visibleSkills = sourceFilteredSkills.filter((skill) => activeSource === "a
       </p>
     </div>
 
+    <form action="/skills" method="GET" role="search" class="mt-7 flex max-w-xl gap-2">
+      <label class="sr-only" for="skill-search">搜索 Skill 名称、作者或用途</label>
+      <input id="skill-search" name="q" type="search" maxlength="120" value={query} placeholder="搜索名称、作者或用途" class="min-h-11 min-w-0 flex-1 rounded-lg border border-input bg-background px-3 text-base" />
+      {activeCategory !== "all" && <input name="category" type="hidden" value={activeCategory} />}
+      {activeSource !== "all" && <input name="source" type="hidden" value={activeSource} />}
+      <button class="rounded-lg bg-primary px-4 text-sm font-medium text-primary-foreground">搜索</button>
+    </form>
+    {(query || activeCategory !== "all" || activeSource !== "all") && <div class="mt-3 flex flex-wrap items-center gap-4 text-sm text-muted-foreground">{query && <span>搜索“{query}”</span>}<a href="/skills" class="py-2 text-primary hover:underline">清空筛选</a></div>}
     <section class="mt-9" aria-labelledby="skill-categories-title">
       <h2 id="skill-categories-title" class="mb-3 text-sm font-medium text-muted-foreground">分类</h2>
       <nav aria-label="Skill 分类" class="flex flex-wrap gap-2">
@@ -93,11 +106,12 @@ const visibleSkills = sourceFilteredSkills.filter((skill) => activeSource === "a
     {visibleSkills.length > 0 ? (
       <div class="grid gap-4 md:grid-cols-2">
         {visibleSkills.map((skill) => (
+          <article class="flex flex-col rounded-xl border border-border transition-colors hover:border-primary/50">
           <a
             href={skill.url}
             target="_blank"
             rel="noopener noreferrer"
-            class="group rounded-2xl border border-border p-6 transition-colors hover:border-primary/50 hover:bg-muted/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:p-7"
+            class="group block flex-1 rounded-xl p-6 transition-colors hover:bg-muted/20 sm:p-7"
           >
             <div class="flex flex-wrap items-start justify-between gap-3">
               <div class="min-w-0">
@@ -111,6 +125,8 @@ const visibleSkills = sourceFilteredSkills.filter((skill) => activeSource === "a
             <p class="mt-4 text-base leading-7 text-muted-foreground">{skill.description}</p>
             <span class="mt-5 inline-flex text-sm font-medium text-primary">{skill.linkLabel ?? "查看 GitHub 项目 ↗"}</span>
           </a>
+          {caseForSkill[skill.name] && <a href={caseUrl(caseForSkill[skill.name])} class="mx-6 mb-5 block border-t border-border pt-4 text-sm font-medium text-primary hover:underline sm:mx-7">看使用示例 →</a>}
+          </article>
         ))}
       </div>
     ) : (

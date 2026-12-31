@@ -4,6 +4,7 @@ import { publishDueScheduledPosts } from "@/lib/publishing";
 import { publicCache, publicCacheKey, cacheableResponse } from "@/lib/public-cache";
 
 export const onRequest = defineMiddleware(async (context, next) => {
+    if (context.isPrerendered) return next();
     const { url, cookies, redirect } = context;
     const isAdminRoute = url.pathname.startsWith("/admin");
     const isSafeReadMethod = context.request.method === "GET" || context.request.method === "HEAD";

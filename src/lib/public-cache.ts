@@ -3,13 +3,13 @@ export function publicCacheKey(request: Request): Request | null {
   if (request.method !== "GET" || request.headers.has("authorization") ||
       /(?:^|;\s*)admin_session=/.test(request.headers.get("cookie") ?? "")) return null;
   const url = new URL(request.url);
-  if (!["/", "/posts", "/rss.xml", "/sitemap-0.xml"].includes(url.pathname) && !/^\/posts\/[^/]+\/?$/.test(url.pathname)) return null;
+  if (!["/", "/posts", "/posts/archive", "/rss.xml", "/sitemap-0.xml"].includes(url.pathname) && !/^\/posts\/[^/]+\/?$/.test(url.pathname)) return null;
   for (const key of url.searchParams.keys()) {
     if (url.pathname !== "/posts" || (key !== "page" && key !== "category")) return null;
   }
   if (url.search.length > 100) return null;
   url.searchParams.sort();
-  url.searchParams.set("_cache", "public-v2");
+  url.searchParams.set("_cache", "public-v3");
   return new Request(url.toString(), { method: "GET" });
 }
 

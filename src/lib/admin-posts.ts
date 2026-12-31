@@ -4,6 +4,7 @@ import { and, desc, eq, ne } from "drizzle-orm";
 import { getDb } from "@/db";
 import { categories, posts, postsToCategories, tags, postsToTags } from "@/db/schema";
 import { isPostCategorySlug, postCategories, type PostCategorySlug } from "@/lib/post-categories";
+import { featuredTag } from "@/lib/featured-posts";
 import { requireAuthenticatedUser } from "@/lib/auth";
 
 type PostStatus = "draft" | "published" | "scheduled";
@@ -162,6 +163,11 @@ export const parsePostForm = async (
         if (!tagMap.has(tagSlug)) {
             tagMap.set(tagSlug, { name, slug: tagSlug });
         }
+    }
+
+    if (formData.get("featuredControl") === "1") {
+        tagMap.delete(featuredTag);
+        if (formData.get("featured") === "on") tagMap.set(featuredTag, { name: featuredTag, slug: featuredTag });
     }
 
     const db = getDb(context.locals.runtime.env.DB);

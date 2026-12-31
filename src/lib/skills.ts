@@ -29,7 +29,7 @@ export const skills: Array<{
     description: "从预设 RSS 信息源收集、筛选和摘要 AI 新闻，生成 Markdown 日报或周报，并记录信息源状态。",
     category: "research",
     source: "mine",
-    url: "https://github.com/spsz831/yz-skills/tree/main/ai-daily-digest",
+    url: "https://github.com/spsz831/yz-skills/tree/main/skills/yang-ai-daily-digest",
   },
   {
     name: "ai-people-tracker",
@@ -37,7 +37,7 @@ export const skills: Array<{
     description: "为个人 AI 人物追踪表整理新增人物的录入、生成和校验流程，依赖作者的追踪表与项目脚本。",
     category: "office",
     source: "mine",
-    url: "https://github.com/spsz831/yz-skills/tree/main/ai-people-tracker",
+    url: "https://github.com/spsz831/yz-skills/tree/main/skills/yang-ai-people-tracker",
   },
   {
     name: "anti-boring",
@@ -45,7 +45,7 @@ export const skills: Array<{
     description: "检查文章和社交文案中重复、啰嗦或节奏拖沓的地方，针对影响阅读的内容做克制修改。",
     category: "writing",
     source: "mine",
-    url: "https://github.com/spsz831/yz-skills/tree/main/anti-boring",
+    url: "https://github.com/spsz831/yz-skills/tree/main/skills/yang-anti-boring",
   },
   {
     name: "douban-movie-collector",
@@ -53,7 +53,7 @@ export const skills: Array<{
     description: "根据豆瓣条目补全电影、电视剧的资料，查重并维护影视收藏表；当前流程依赖指定的个人表格。",
     category: "office",
     source: "mine",
-    url: "https://github.com/spsz831/yz-skills/tree/main/douban-movie-collector",
+    url: "https://github.com/spsz831/yz-skills/tree/main/skills/yang-douban-movie-collector",
   },
   {
     name: "fable",
@@ -61,7 +61,7 @@ export const skills: Array<{
     description: "把抽象概念写成寓言故事，并在结尾解释故事细节与原概念之间的对应关系。",
     category: "writing",
     source: "mine",
-    url: "https://github.com/spsz831/yz-skills/tree/main/fable",
+    url: "https://github.com/spsz831/yz-skills/tree/main/skills/yang-fable",
   },
   {
     name: "maintain-bookmark-tables",
@@ -69,7 +69,7 @@ export const skills: Array<{
     description: "整理 Excel 书签表，支持分类、查重、校验、浏览器书签导入和链接健康检查。",
     category: "office",
     source: "mine",
-    url: "https://github.com/spsz831/yz-skills/tree/main/maintain-bookmark-tables",
+    url: "https://github.com/spsz831/yz-skills/tree/main/skills/yang-maintain-bookmark-tables",
   },
   {
     name: "product-research",
@@ -77,7 +77,7 @@ export const skills: Array<{
     description: "按结构化流程开展产品调研，整理来源与证据，产出产品报告、评测文章和竞品分析。",
     category: "research",
     source: "mine",
-    url: "https://github.com/spsz831/yz-skills/tree/main/product-research",
+    url: "https://github.com/spsz831/yz-skills/tree/main/skills/yang-product-research",
   },
   {
     name: "szxs-gzh",
@@ -85,7 +85,7 @@ export const skills: Array<{
     description: "服务「四知先生」公众号日更，协助生成黄历文章初稿、人工校对后的定稿和双人播客逐字稿。",
     category: "writing",
     source: "mine",
-    url: "https://github.com/spsz831/yz-skills/tree/main/szxs-gzh",
+    url: "https://github.com/spsz831/yz-skills/tree/main/skills/yang-szxs-gzh",
   },
   {
     name: "x-spsz",
@@ -93,7 +93,7 @@ export const skills: Array<{
     description: "围绕 HomeServer、NAS 和本地 AI，策划 X 与 Threads 系列选题、双平台文案及配图方案。",
     category: "writing",
     source: "mine",
-    url: "https://github.com/spsz831/yz-skills/tree/main/x-spsz",
+    url: "https://github.com/spsz831/yz-skills/tree/main/skills/yang-x-spsz",
   },
   {
     name: "yang-cover",
@@ -101,7 +101,7 @@ export const skills: Array<{
     description: "结合 AI杨侦探的卡通角色素材，为公众号文章设计横版与方形封面，需要配合图像生成工具。",
     category: "design",
     source: "mine",
-    url: "https://github.com/spsz831/yz-skills/tree/main/yang-cover",
+    url: "https://github.com/spsz831/yz-skills/tree/main/skills/yang-cover",
   },
   {
     name: "zhen-fmt",
@@ -109,7 +109,7 @@ export const skills: Array<{
     description: "围绕固定人物参考图生成日系氛围插画或生图提示词，支持调整场景、服装和情绪；默认依赖个人参考图。",
     category: "design",
     source: "mine",
-    url: "https://github.com/spsz831/yz-skills/tree/main/zhen-fmt",
+    url: "https://github.com/spsz831/yz-skills/tree/main/skills/yang-zhen-fmt",
   },
   {
     name: "Archify",

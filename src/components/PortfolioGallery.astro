@@ -1,0 +1,32 @@
+---
+import { galleryImages, caseUrl } from '@/lib/work-cases';
+---
+<div class="grid items-start gap-6 sm:grid-cols-2 lg:grid-cols-3">
+  {galleryImages.map((item, index) => <figure class="min-w-0">
+    <button type="button" class="group flex h-80 w-full cursor-zoom-in items-center justify-center overflow-hidden rounded-xl border border-border bg-muted/30 p-3" data-gallery-image={index} data-src={item.src} data-title={item.title} aria-label={'放大查看 ' + item.title}>
+      <img src={item.src} alt={item.title} width={item.width} height={item.height} loading="lazy" decoding="async" class="max-h-full max-w-full object-contain transition-transform group-hover:scale-[1.02]" />
+    </button>
+    <figcaption class="mt-3"><a href={caseUrl(item.caseSlug)} class="font-medium leading-7 hover:text-primary">{item.title} →</a><p class="mt-1 text-sm text-muted-foreground">{item.caption}</p></figcaption>
+  </figure>)}
+</div>
+<dialog data-gallery-viewer aria-label="图片预览" class="fixed m-auto max-h-[100dvh] max-w-full bg-transparent p-0 text-white backdrop:bg-black/90">
+  <button type="button" class="fixed right-4 top-4 z-10 h-11 w-11 rounded-full bg-black/80 text-2xl" aria-label="关闭图片预览">×</button>
+</dialog>
+<script>
+  const viewer = document.querySelector<HTMLDialogElement>('[data-gallery-viewer]');
+  if (viewer) {
+    const full = new Image();
+    full.className = 'max-h-[90dvh] max-w-[96vw] object-contain';
+    let opener: HTMLButtonElement | undefined;
+    document.querySelectorAll<HTMLButtonElement>('[data-gallery-image]').forEach(button => button.addEventListener('click', () => {
+      opener = button;
+      full.src = button.dataset.src!;
+      full.alt = button.dataset.title!;
+      viewer.appendChild(full);
+      viewer.showModal();
+    }));
+    viewer.addEventListener('click', () => viewer.close());
+    viewer.addEventListener('close', () => { full.remove(); full.removeAttribute('src'); opener?.focus({ preventScroll: true }); });
+  }
+</script>
+<style>:global(html:has(dialog[data-gallery-viewer][open])) { overflow: hidden; }</style>

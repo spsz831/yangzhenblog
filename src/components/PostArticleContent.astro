@@ -45,28 +45,47 @@ const estimatedReadingMinutes = Math.max(1, Math.ceil(readingText.length / 400))
           />
         )}
     </div>
-    {toc.length >= 3 && (
-      <details class="my-8 rounded-xl border border-border bg-muted/20 px-4 py-3">
-        <summary class="cursor-pointer font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
-          文章目录 <span class="ml-1 text-sm font-normal text-muted-foreground">{toc.length} 个章节</span>
-        </summary>
-        <nav aria-label="文章目录" class="pt-3">
-          <ol class="space-y-2 text-sm">
-            {toc.map((item) => (
-              <li class={item.level === 3 ? "pl-4" : ""}>
-                <a class="text-muted-foreground transition-colors hover:text-foreground" href={`#${item.id}`}>{item.title}</a>
-              </li>
-            ))}
-          </ol>
+    {toc.length >= 3 && <aside class="article-toc" aria-label="文章章节导航" data-article-toc>
+      <details class="toc-panel rounded-xl border border-border bg-background px-4 py-3">
+        <summary class="cursor-pointer font-medium">文章目录 <span class="ml-1 text-sm font-normal text-muted-foreground">{toc.length} 个章节</span></summary>
+        <nav aria-label="文章目录" class="toc-links pt-3">
+          <ol class="space-y-2 text-sm">{toc.map(item => <li class={item.level === 3 ? "pl-3" : ""}>
+            <a href={'#' + encodeURIComponent(item.id)} class="block rounded px-1 py-1 leading-6 text-muted-foreground hover:text-primary" data-toc-link>{item.title}</a>
+          </li>)}</ol>
         </nav>
       </details>
-    )}
+    </aside>}
     <div class="post-content prose prose-stone dark:prose-invert max-w-none py-10" set:html={content} />
     
   <dialog data-viewer aria-label="查看大图" class="fixed m-auto max-h-[100dvh] max-w-full bg-transparent p-0 backdrop:bg-black/90">
     <button aria-label="关闭大图" type="button" class="fixed right-4 top-4 z-10 h-11 w-11 rounded-full bg-black/80 text-2xl text-white">×</button>
   </dialog>
   <script>
+    const toc = document.querySelector<HTMLElement>('[data-article-toc]');
+    if (toc) {
+      const panel = toc.querySelector('details')!;
+      const wide = window.matchMedia('(min-width: 1280px)');
+      const adapt = () => { panel.open = wide.matches; };
+      adapt();
+      wide.addEventListener('change', adapt);
+      const links = [...toc.querySelectorAll<HTMLAnchorElement>('[data-toc-link]')];
+      const headings = links.map(link => document.getElementById(decodeURIComponent(link.hash.slice(1))));
+      let scheduled = false;
+      const update = () => {
+        scheduled = false;
+        let active = 0;
+        const offset = wide.matches ? 112 : 176;
+        headings.forEach((heading, i) => { if (heading && heading.getBoundingClientRect().top <= offset) active = i; });
+        links.forEach((link, i) => {
+          if (i === active) link.setAttribute('aria-current', 'location');
+          else link.removeAttribute('aria-current');
+        });
+      };
+      window.addEventListener('scroll', () => { if (!scheduled) { scheduled = true; requestAnimationFrame(update); } }, { passive: true });
+      window.addEventListener('resize', update);
+      update();
+      links.forEach(link => link.addEventListener('click', () => { if (!wide.matches) panel.open = false; }));
+    }
     const viewer = document.querySelector<HTMLDialogElement>('dialog[data-viewer]');
     if (viewer) {
       const full = new Image();
@@ -101,9 +120,20 @@ const estimatedReadingMinutes = Math.max(1, Math.ceil(readingText.length / 400))
     }
   </script>
   <style>
+    .article-toc { position: sticky; top: 76px; z-index: 30; margin-top: 24px; }
+    .toc-links { max-height: min(55dvh, 500px); overflow-y: auto; overscroll-behavior: contain; }
+    .toc-links :global([aria-current]) { color: hsl(var(--primary)); font-weight: 650; background: hsl(var(--accent)); }
+    @media (min-width: 1280px) {
+      .article-toc { position: fixed; width: min(230px, calc((100vw - 800px) / 2 - 28px)); right: 20px; top: 96px; margin: 0; }
+      .toc-links { max-height: calc(100dvh - 200px); }
+      .post-content :global(:is(h2,h3)) { scroll-margin-top: 6rem; }
+    }
+
     .post-content :global(img) { max-width: 100%; height: auto; }
     .post-content :global([data-zoom]) { cursor: zoom-in; }
-    .post-content :global(:is(h2,h3)) { scroll-margin-top: 6rem; }
+    @media (max-width: 1279px) {
+      .post-content :global(:is(h2,h3)) { scroll-margin-top: 10rem; }
+    }
     :global(html:has(dialog[data-viewer][open])) { overflow: hidden; }
     @media (max-width: 639px) {
       .post-content {

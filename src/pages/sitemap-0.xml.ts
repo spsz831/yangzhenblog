@@ -2,13 +2,14 @@ import type { APIRoute } from 'astro';
 import { getDb } from '@/db';
 import { posts } from '@/db/schema';
 import { createPublicPostVisibilityFilter } from '@/lib/publishing';
+import { workCases, caseUrl } from '@/lib/work-cases';
 import { navItems } from '@/lib/site';
 
 export const GET: APIRoute = async ({ locals, site }) => {
   try {
     const rows = await getDb(locals.runtime.env.DB).select({ slug: posts.slug }).from(posts)
       .where(createPublicPostVisibilityFilter()).all();
-    const paths = [...navItems.map(item => item.href), ...rows.map(post => '/posts/' + encodeURIComponent(post.slug))];
+    const paths = [...navItems.map(item => item.href), "/posts/archive", ...workCases.map(work => caseUrl(work.slug)), ...rows.map(post => '/posts/' + encodeURIComponent(post.slug))];
     const urls = paths.map(path => '<url><loc>' + new URL(path, site).href.replaceAll('&', '&amp;') + '</loc></url>');
     return new Response([
       '<?xml version="1.0" encoding="UTF-8"?>',

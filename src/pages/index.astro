@@ -7,15 +7,19 @@ import { createPublicPostVisibilityFilter } from '@/lib/publishing';
 import { projects } from '@/lib/projects';
 import { skills } from '@/lib/skills';
 import { portfolioVideos } from '@/lib/portfolio-videos';
+import { caseForSkill, caseUrl } from "@/lib/work-cases";
+import { getFeaturedPosts } from '@/lib/featured-posts';
 import { ArrowRight, ArrowUpRight, Play } from 'lucide-react';
 
-async function getRecentPosts() {
+async function getReadingPosts() {
   let timer: ReturnType<typeof setTimeout> | undefined;
   try {
-    const query = getDb(Astro.locals.runtime.env.DB)
+    const db = getDb(Astro.locals.runtime.env.DB);
+    const latest = db
       .select({ title: posts.title, slug: posts.slug, date: posts.publishedAt })
       .from(posts).where(createPublicPostVisibilityFilter())
       .orderBy(desc(posts.publishedAt), desc(posts.id)).limit(5).all();
+    const query = Promise.all([latest, getFeaturedPosts(db)]);
     return await Promise.race([query, new Promise<null>(resolve => {
       timer = setTimeout(() => resolve(null), 1500);
     })]);
@@ -25,7 +29,8 @@ async function getRecentPosts() {
     clearTimeout(timer);
   }
 }
-const recent = await getRecentPosts();
+const reading = await getReadingPosts();
+const [recent, featuredPosts] = reading ?? [null, []];
 if (!recent) Astro.response.headers.set('Cache-Control', 'no-store');
 const dateLabel = new Intl.DateTimeFormat('zh-CN', { timeZone: 'Asia/Shanghai', month: '2-digit', day: '2-digit' });
 const featured = projects.filter(p => ['AgentDock', 'yangzhenblog'].includes(p.title));
@@ -60,11 +65,15 @@ const contact = [
         <h2>最近在做</h2>
         <ul>
           <li><a href="/portfolio?category=video">用 AI 做短片</a>，从产品概念片到第一部漫剧。</li>
-          <li>用 <a href="/projects">AgentDock</a> 整理和迁移 AI 编程环境。</li>
+          <li>用 <a href="/portfolio/agentdock">AgentDock</a> 整理和迁移 AI 编程环境。</li>
           <li>宝宝成长记录网站已上线，正在开发一款八字命理 App。</li>
         </ul>
       </section>
     </div>
+    {featuredPosts.length > 0 && <section class="border-b border-border py-8" aria-labelledby="home-picks">
+      <div class="heading"><h2 id="home-picks">推荐先看</h2><a href="/posts">浏览博客 <ArrowRight size={15} /></a></div>
+      <div class="grid gap-3 md:grid-cols-3">{featuredPosts.map(post => <a href={'/posts/' + encodeURIComponent(post.slug)} class="tool border-b border-border md:border-b-0 md:pr-5"><h3>{post.title}</h3>{post.excerpt && <p class="line-clamp-2">{post.excerpt}</p>}</a>)}</div>
+    </section>}
     <div class="spread work">
       <section>
         <div class="heading"><h2>最新文章</h2><a href="/posts">全部文章 <ArrowRight size={15} /></a></div>
@@ -78,7 +87,7 @@ const contact = [
       <section>
         <div class="heading"><h2>精选短片</h2><a href="/portfolio?category=video">全部视频 <ArrowRight size={15} /></a></div>
         <ul class="films">{portfolioVideos.map(video => (
-          <li><a class="film" href={'/portfolio?category=video#' + video.id}>
+          <li><a class="film" href={'/portfolio/' + video.id}>
             <div class="still"><img loading="lazy" src={video.poster} width="160" height="90" alt="" /></div>
             <div><h3>{video.title}</h3><p><Play size={12} fill="currentColor" />{video.duration} · {video.kind}</p></div>
           </a></li>
@@ -89,7 +98,7 @@ const contact = [
       <section>
         <div class="heading"><h2>代表项目</h2><a href="/projects">全部项目 <ArrowRight size={15} /></a></div>
         {featured.map(project => (
-          <a class="tool" href={project.homepage || project.url} target="_blank" rel="noopener noreferrer">
+          <a class="tool" href={project.title === "AgentDock" ? "/portfolio/agentdock" : "/portfolio/blog-system"} rel="noopener noreferrer">
             <h3>{project.title} <ArrowUpRight size={16} /></h3><p>{project.description}</p>
           </a>
         ))}
@@ -98,7 +107,7 @@ const contact = [
         <div class="heading"><h2>原创 Skill</h2><a href="/skills?source=mine">全部原创 <ArrowRight size={15} /></a></div>
         {picks.map(pick => {
           const skill = skills.find(item => item.name === pick.name && item.source === 'mine');
-          return skill && <a class="tool" href={skill.url} target="_blank" rel="noopener noreferrer">
+          return skill && <a class="tool" href={caseForSkill[skill.name] ? caseUrl(caseForSkill[skill.name]) : skill.url} target="_blank" rel="noopener noreferrer">
             <h3>{pick.title} <ArrowUpRight size={16} /></h3><p>{pick.detail}</p>
           </a>;
         })}

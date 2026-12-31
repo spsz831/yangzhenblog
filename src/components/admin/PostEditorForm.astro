@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent } from "@/components/ui/card";
+import { featuredTag } from "@/lib/featured-posts";
 import SlugFieldHint from "@/components/admin/SlugFieldHint.astro";
 import { getSuggestedPostCategorySlug, postCategories } from "@/lib/post-categories";
 
@@ -40,6 +41,8 @@ const {
   values = {},
 } = Astro.props;
 
+const isFeatured = tags.split(/[,，]/).some(tag => tag.trim() === featuredTag);
+const visibleTags = tags.split(/[,，]/).filter(tag => tag.trim() !== featuredTag).join(",");
 const title = values.title ?? "";
 const slug = values.slug ?? suggestedSlug;
 const excerpt = values.excerpt ?? "";
@@ -215,9 +218,14 @@ const slugPostId = values.id;
               <p class="text-xs text-muted-foreground">每篇文章选择一个最主要的分类；标签可继续用于补充主题。</p>
             </div>
 
+            <input type="hidden" name="featuredControl" value="1" />
+            <label class="flex cursor-pointer items-start gap-3 rounded-lg border border-slate-200 px-3 py-3 text-sm text-slate-700">
+              <input type="checkbox" name="featured" checked={isFeatured} class="mt-1 h-4 w-4 accent-[#294e6b]" />
+              <span>设为精选文章<span class="mt-1 block text-xs text-slate-500">已发布后展示在首页和博客，最多显示最新的三篇精选。</span></span>
+            </label>
             <div class="space-y-2">
               <Label htmlFor="tags">标签 (用逗号分隔)</Label>
-              <Input id="tags" name="tags" placeholder="AI, Git, Web" defaultValue={tags} />
+              <Input id="tags" name="tags" placeholder="AI, Git, Web" defaultValue={visibleTags} />
             </div>
 
             <div class="space-y-2">
@@ -1057,6 +1065,10 @@ const slugPostId = values.id;
     };
 
     const writeValue = (field: EditorField, value: unknown) => {
+      if (field instanceof HTMLInputElement && field.type === "checkbox") {
+        if (typeof value === "boolean") field.checked = value;
+        return;
+      }
       if (typeof value !== "string") return;
       if (field instanceof HTMLInputElement || field instanceof HTMLTextAreaElement || field instanceof HTMLSelectElement) {
         field.value = value;
@@ -1088,7 +1100,7 @@ const slugPostId = values.id;
         if (parsed?.fields && typeof parsed.fields === "object") {
           for (const field of fields) {
             const value = parsed.fields[field.name];
-            if (typeof value === "string") {
+            if (typeof value === "string" || typeof value === "boolean") {
               writeValue(field, value);
             }
           }

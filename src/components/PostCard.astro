@@ -1,0 +1,28 @@
+---
+interface Props {
+  post: { title: string; slug: string; excerpt: string | null; publishedAt: Date | null; coverImage?: string | null };
+  category?: string;
+  tags?: { name: string }[];
+}
+const { post, category, tags = [] } = Astro.props;
+const date = post.publishedAt?.toLocaleDateString('zh-CN', { timeZone: 'Asia/Shanghai', year: 'numeric', month: '2-digit', day: '2-digit' });
+---
+<a href={'/posts/' + encodeURIComponent(post.slug)} class="post-card group flex h-full min-w-0 flex-col overflow-hidden rounded-xl border border-border bg-card transition-colors hover:border-primary/60">
+  <div class="flex flex-1 flex-col gap-3 p-5 sm:p-6">
+    <div class="flex items-start gap-4">
+    <div class="min-w-0 flex-1">
+    <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted-foreground">
+      {date && <time datetime={post.publishedAt?.toISOString()}>{date}</time>}
+      {category && <span class="text-primary">{category}</span>}
+    </div>
+    <h3 class="mt-3 break-words text-xl font-semibold leading-relaxed group-hover:text-primary">{post.title}</h3>
+    </div>
+    {post.coverImage && <img src={post.coverImage} alt="" loading="lazy" decoding="async" width="112" height="112" class="h-20 w-20 shrink-0 rounded-lg object-cover sm:h-24 sm:w-24" />}
+    </div>
+    {post.excerpt && <p class="line-clamp-3 text-base leading-7 text-muted-foreground">{post.excerpt}</p>}
+    <div class="mt-auto flex flex-wrap items-center gap-2 pt-2 text-sm text-muted-foreground">
+      {tags.filter(tag => tag.name !== '精选').slice(0, 3).map(tag => <span>#{tag.name}</span>)}
+      <span class="ml-auto shrink-0 text-primary">阅读文章 →</span>
+    </div>
+  </div>
+</a>
