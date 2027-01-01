@@ -1,0 +1,51 @@
+---
+import { Video, AudioLines, Code2, Palette, Shapes, ChartNoAxesCombined, PenLine, MessageSquareText, BriefcaseBusiness, Search, Bot, Share2, Sparkles, ExternalLink } from "lucide-react";
+import { caseForSkill, caseUrl } from "@/lib/work-cases";
+import { skillKinds, type Skill, type SkillCategorySlug } from "@/lib/skills";
+interface Props { skill: Skill }
+const { skill } = Astro.props;
+const icons = { video: Video, music: AudioLines, coding: Code2, design: Palette, assets: Shapes, dataviz: ChartNoAxesCombined,
+  writing: PenLine, prompts: MessageSquareText, office: BriefcaseBusiness, research: Search, chat: MessageSquareText,
+  agents: Bot, publishing: Share2, bazi: Sparkles, other: Shapes } satisfies Record<SkillCategorySlug, typeof Video>;
+const Icon = icons[skill.category];
+const example = caseForSkill[skill.name];
+---
+<article class="tool-card">
+  <a href={skill.url} target="_blank" rel="noopener noreferrer" class="tool-main" aria-label={skill.name + "，" + skill.subcategory + "，在新标签页打开"}>
+    <div class="tool-heading">
+      <span class="tool-icon" aria-hidden="true"><Icon size={21} strokeWidth={1.7} /></span>
+      <div class="tool-identity">
+        <h3 title={skill.name}>{skill.name}</h3>
+        <p class="tool-author" title={skill.author}>{skill.author}</p>
+      </div>
+      <ExternalLink size={14} className="tool-external" aria-hidden="true" />
+    </div>
+    <p class="tool-description" title={skill.description}>{skill.description}</p>
+    <div class="tool-tags"><span>{skill.subcategory}</span>{skill.source === "mine" && <span class="tool-original">我创建的</span>}</div>
+  </a>
+  <div class="tool-footer">
+    <p>{skill.kinds.map(k => skillKinds.find(t => t.slug === k)?.name).join(" · ")}</p>
+    {example && <a href={caseUrl(example)}>使用示例<span aria-hidden="true"> →</span></a>}
+  </div>
+</article>
+<style>
+  .tool-card { display: flex; min-width: 0; flex-direction: column; border: 1px solid hsl(var(--border)); border-radius: 12px; background: hsl(var(--background)); transition: border-color 160ms, background-color 160ms; }
+  .tool-card:hover, .tool-card:focus-within { border-color: hsl(var(--primary) / .65); background: hsl(var(--accent) / .25); }
+  .tool-main { display: flex; flex: 1; flex-direction: column; min-width: 0; padding: 20px 20px 12px; border-radius: 12px; }
+  .tool-heading { display: flex; align-items: flex-start; gap: 12px; }
+  .tool-icon { display: grid; width: 42px; height: 42px; flex-shrink: 0; place-items: center; border-radius: 8px; color: hsl(var(--primary)); background: hsl(var(--accent)); }
+  .tool-identity { flex: 1; min-width: 0; }
+  h3 { display: -webkit-box; overflow: hidden; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow-wrap: anywhere; font-size: 1rem; font-weight: 650; line-height: 1.5; }
+  .tool-main:hover h3 { color: hsl(var(--primary)); }
+  .tool-author { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin-top: 2px; font-size: .75rem; line-height: 1.5; color: hsl(var(--muted-foreground)); }
+  .tool-heading :global(.tool-external) { flex-shrink: 0; margin-top: 4px; color: hsl(var(--muted-foreground)); }
+  .tool-description { display: -webkit-box; overflow: hidden; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow-wrap: anywhere; margin: 14px 0; color: hsl(var(--muted-foreground)); font-size: .875rem; line-height: 1.75; }
+  .tool-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; }
+  .tool-tags span { border-radius: 4px; padding: 3px 7px; font-size: .75rem; line-height: 1.5; color: hsl(var(--primary)); background: hsl(var(--accent)); overflow-wrap: anywhere; }
+  .tool-tags .tool-original { color: hsl(var(--primary-foreground)); background: hsl(var(--primary)); }
+  .tool-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 10px; min-height: 44px; margin: 0 20px; border-top: 1px solid hsl(var(--border) / .7); color: hsl(var(--muted-foreground)); font-size: .75rem; }
+  .tool-footer p { padding: 10px 0; }
+  .tool-footer a { display: inline-flex; min-height: 44px; align-items: center; color: hsl(var(--primary)); font-weight: 500; }
+  .tool-footer a:hover { text-decoration: underline; text-underline-offset: 4px; }
+  @media (prefers-reduced-motion: reduce) { .tool-card { transition: none; } }
+</style>
