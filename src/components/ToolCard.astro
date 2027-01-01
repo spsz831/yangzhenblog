@@ -10,45 +10,52 @@ const icons = { video: Video, music: AudioLines, coding: Code2, design: Palette,
 const Icon = icons[skill.category];
 const example = caseForSkill[skill.name];
 const displayName = skill.displayName ?? skill.name;
+const categoryHue = { video: 265, music: 325, coding: 215, design: 280, assets: 30, dataviz: 200,
+  writing: 25, prompts: 260, office: 170, research: 205, chat: 220, agents: 245, publishing: 340, bazi: 35, other: 175 };
 ---
-<article class="tool-card">
+<article class="tool-card" style={"--tool-hue:" + categoryHue[skill.category]}>
   <a href={skill.url} target="_blank" rel="noopener noreferrer" class="tool-main" aria-label={displayName + (displayName !== skill.name ? "，" + skill.name : "") + "，" + skill.subcategory + "，在新标签页打开"}>
     <div class="tool-heading">
       <span class="tool-icon" aria-hidden="true"><Icon size={21} strokeWidth={1.7} /></span>
       <div class="tool-identity">
         <h3 title={displayName}>{displayName}</h3>
         {displayName !== skill.name && <p class="tool-original-name" title={skill.name}>{skill.name}</p>}
-        <p class="tool-author" title={skill.author}>{skill.author}</p>
       </div>
       <ExternalLink size={14} className="tool-external" aria-hidden="true" />
     </div>
     <p class="tool-description" title={skill.description}>{skill.description}</p>
-    <div class="tool-tags"><span>{skill.subcategory}</span>{skill.source === "mine" && <span class="tool-original">我创建的</span>}</div>
+    <div class="tool-tags"><span>{skill.subcategory}</span>{skill.source === "mine" && <span class="tool-original">原创</span>}</div>
   </a>
   <div class="tool-footer">
-    <p>{skill.kinds.map(k => skillKinds.find(t => t.slug === k)?.name).join(" · ")}</p>
+    <div class="tool-meta">
+      <p class="tool-author" title={skill.author}>{skill.author}</p>
+      <p class="tool-kinds" title={skill.kinds.map(k => skillKinds.find(t => t.slug === k)?.name).join(" · ")}>{skill.kinds.map(k => skillKinds.find(t => t.slug === k)?.name).join(" · ")}</p>
+    </div>
     {example && <a href={caseUrl(example)}>使用示例<span aria-hidden="true"> →</span></a>}
   </div>
 </article>
 <style>
-  .tool-card { display: flex; min-width: 0; flex-direction: column; border: 1px solid hsl(var(--border)); border-radius: 12px; background: hsl(var(--background)); transition: border-color 160ms, background-color 160ms; }
-  .tool-card:hover, .tool-card:focus-within { border-color: hsl(var(--primary) / .65); background: hsl(var(--accent) / .25); }
-  .tool-main { display: flex; flex: 1; flex-direction: column; min-width: 0; padding: 20px 20px 12px; border-radius: 12px; }
-  .tool-heading { display: flex; align-items: flex-start; gap: 12px; }
-  .tool-icon { display: grid; width: 42px; height: 42px; flex-shrink: 0; place-items: center; border-radius: 8px; color: hsl(var(--primary)); background: hsl(var(--accent)); }
+  .tool-card { --tool-ink: hsl(var(--tool-hue) 55% 36%); --tool-tint: hsl(var(--tool-hue) 50% 95%); display: flex; min-width: 0; flex-direction: column; border: 1px solid hsl(var(--border) / .8); border-radius: 12px; background: hsl(var(--card)); transition: border-color 160ms; }
+  :global(.dark) .tool-card { --tool-ink: hsl(var(--tool-hue) 65% 78%); --tool-tint: hsl(var(--tool-hue) 22% 19%); }
+  .tool-card:hover, .tool-card:focus-within { border-color: hsl(var(--primary) / .65); }
+  .tool-main { display: flex; flex: 1; flex-direction: column; min-width: 0; padding: 18px 18px 0; border-radius: 12px; }
+  .tool-heading { display: flex; align-items: flex-start; gap: 10px; }
+  .tool-icon { display: grid; width: 36px; height: 36px; flex-shrink: 0; place-items: center; border-radius: 8px; color: var(--tool-ink); background: var(--tool-tint); }
   .tool-identity { flex: 1; min-width: 0; }
   h3 { display: -webkit-box; overflow: hidden; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow-wrap: anywhere; font-size: 1rem; font-weight: 650; line-height: 1.5; }
   .tool-main:hover h3 { color: hsl(var(--primary)); }
   .tool-original-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin-top: 2px; color: hsl(var(--muted-foreground)); font-size: .75rem; line-height: 1.5; }
-  .tool-author { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin-top: 2px; font-size: .75rem; line-height: 1.5; color: hsl(var(--muted-foreground)); }
-  .tool-heading :global(.tool-external) { flex-shrink: 0; margin-top: 4px; color: hsl(var(--muted-foreground)); }
-  .tool-description { display: -webkit-box; overflow: hidden; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow-wrap: anywhere; margin: 14px 0; color: hsl(var(--muted-foreground)); font-size: .875rem; line-height: 1.75; }
-  .tool-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; }
-  .tool-tags span { border-radius: 4px; padding: 3px 7px; font-size: .75rem; line-height: 1.5; color: hsl(var(--primary)); background: hsl(var(--accent)); overflow-wrap: anywhere; }
-  .tool-tags .tool-original { color: hsl(var(--primary-foreground)); background: hsl(var(--primary)); }
-  .tool-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 10px; min-height: 44px; margin: 0 20px; border-top: 1px solid hsl(var(--border) / .7); color: hsl(var(--muted-foreground)); font-size: .75rem; }
-  .tool-footer p { padding: 10px 0; }
-  .tool-footer a { display: inline-flex; min-height: 44px; align-items: center; color: hsl(var(--primary)); font-weight: 500; }
+  .tool-heading :global(.tool-external) { flex-shrink: 0; margin-top: 5px; color: hsl(var(--muted-foreground)); }
+  .tool-description { display: -webkit-box; overflow: hidden; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow-wrap: anywhere; margin: 12px 0; color: hsl(var(--muted-foreground)); font-size: .875rem; line-height: 1.65; }
+  .tool-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 2px; }
+  .tool-tags span { border-radius: 4px; padding: 3px 7px; font-size: .75rem; line-height: 1.5; color: var(--tool-ink); background: var(--tool-tint); overflow-wrap: anywhere; }
+  .tool-tags .tool-original { color: hsl(var(--primary)); background: hsl(var(--accent)); }
+  .tool-footer { display: flex; min-width: 0; flex-shrink: 0; align-items: center; justify-content: space-between; gap: 10px; height: 60px; padding: 6px 18px 10px; color: hsl(var(--muted-foreground)); font-size: .75rem; }
+  .tool-meta { display: flex; min-width: 0; flex: 1; gap: 8px; align-items: center; }
+  .tool-author { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .tool-kinds { max-width: 60%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .tool-footer a { display: inline-flex; flex-shrink: 0; min-height: 44px; align-items: center; color: hsl(var(--primary)); font-weight: 500; }
+  .tool-footer:has(a) .tool-kinds { display: none; }
   .tool-footer a:hover { text-decoration: underline; text-underline-offset: 4px; }
   @media (prefers-reduced-motion: reduce) { .tool-card { transition: none; } }
 </style>
