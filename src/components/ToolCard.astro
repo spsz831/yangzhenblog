@@ -39,7 +39,7 @@ const displayName = skill.displayName ?? skill.name;
   .tool-identity { flex: 1; min-width: 0; }
   h3 { display: -webkit-box; overflow: hidden; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow-wrap: anywhere; font-size: 1rem; font-weight: 650; line-height: 1.5; }
   .tool-main:hover h3 { color: hsl(var(--primary)); }
-  .tool-original-name { overflow-wrap: anywhere; margin-top: 2px; color: hsl(var(--muted-foreground)); font-size: .75rem; line-height: 1.5; }
+  .tool-original-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin-top: 2px; color: hsl(var(--muted-foreground)); font-size: .75rem; line-height: 1.5; }
   .tool-author { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin-top: 2px; font-size: .75rem; line-height: 1.5; color: hsl(var(--muted-foreground)); }
   .tool-heading :global(.tool-external) { flex-shrink: 0; margin-top: 4px; color: hsl(var(--muted-foreground)); }
   .tool-description { display: -webkit-box; overflow: hidden; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow-wrap: anywhere; margin: 14px 0; color: hsl(var(--muted-foreground)); font-size: .875rem; line-height: 1.75; }

@@ -1,4 +1,5 @@
 import bookmarkTools from "@/data/bookmark-tools.json";
+import toolDisplayNames from "@/data/tool-display-names.json";
 
 export const skillCategories = [
   { slug: "video", name: "视频创作" },
@@ -324,40 +325,8 @@ const defaultSubcategories: Record<SkillCategorySlug, string> = {
   publishing: "内容抓取与整理", bazi: "八字分析", other: "其他工具",
 };
 
-// 展示名称与项目原名分开，保留案例关联和仓库搜索的稳定性。
-const displayNames: Record<string, string> = {
-  "ai-daily-digest": "AI 日报与周报整理",
-  "ai-people-tracker": "AI 人物追踪表管理",
-  "anti-boring": "文章精简与节奏优化",
-  "douban-movie-collector": "豆瓣影视收藏整理",
-  fable: "寓言故事创作",
-  "maintain-bookmark-tables": "书签分类与查重",
-  "product-research": "产品调研与竞品分析",
-  "szxs-gzh": "四知先生公众号写作",
-  "x-spsz": "X 与 Threads 内容策划",
-  "yang-cover": "AI 杨侦探公众号封面",
-  "zhen-fmt": "人物日系氛围插画",
-  Archify: "代码架构与流程可视化",
-  "Modern Web Guidance": "现代 Web 开发指南",
-  Dembrandt: "网站设计规范提取",
-  "Craft Anything": "应用界面与交互重建",
-  "AI Website Cloner Template": "网站复刻开发模板",
-  "Open Lovable": "对话式网站生成",
-  "editable-design": "可编辑海报与版式设计",
-  "handraw-style": "手绘风格提示词库",
-  "Motion Skill": "文稿与录音转视频",
-  "Lemo-Opuscar": "多风格代码动画短片",
-  "code-brand-film": "品牌宣传片代码制作",
-  "rea-video": "视频镜头拆解与分析",
-  "ACE-Step 1.5": "ACE-Step 开源音乐生成",
-  VoiceStudio: "AI 语音与配音工作室",
-  "baoyu-design": "宝玉网页与原型设计",
-  Impeccable: "网页设计评审与打磨",
-  "qiaomu-codex-imagegen": "乔木 Codex 生图与改图",
-  "vane-gpt-image-skills": "韦恩 GPT Image 创意生图",
-  "Agent-Reach": "Agent 多平台搜索与阅读",
-  Minicharts: "手绘插画风数据图表",
-};
+// 中文展示名按链接维护，不改变原名、案例关联或书签导入数据。
+const displayNames: Record<string, string> = toolDisplayNames;
 
 // Keep separate skills within a repository, while merging root and README entry pages.
 export function toolIdentity(raw: string): string {
@@ -397,4 +366,4 @@ const curated: Skill[] = curatedSkills.map((tool) => {
 });
 const curatedUrls = new Set(curated.map((tool) => toolIdentity(tool.url)));
 export const skills: Skill[] = [...curated, ...importedSkills.filter((tool) => !curatedUrls.has(toolIdentity(tool.url)))]
-  .map(tool => ({ ...tool, displayName: displayNames[tool.name] }));
+  .map(tool => ({ ...tool, displayName: displayNames[tool.url] }));
