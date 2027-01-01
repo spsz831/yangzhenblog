@@ -13,7 +13,7 @@ const activeKind: SkillKind | "all" = skillKinds.find(k => k.slug === params.get
 const availableSubcategories = new Set(skills.filter(s => activeCategory === "all" || s.category === activeCategory).map(s => s.subcategory));
 const requestedSubcategory = params.get("use") ?? "all";
 const activeSubcategory = availableSubcategories.has(requestedSubcategory) ? requestedSubcategory : "all";
-const searched = skills.filter(s => words.every(word => [s.name, s.author, s.description, s.subcategory, s.toolType,
+const searched = skills.filter(s => words.every(word => [s.name, s.displayName, s.author, s.description, s.subcategory, s.toolType,
   skillCategories.find(c => c.slug === s.category)?.name, ...s.kinds.map(k => skillKinds.find(t => t.slug === k)?.name)]
   .join(" ").toLocaleLowerCase().includes(word)));
 const matchesCategory = (s: typeof skills[number]) => activeCategory === "all" || s.category === activeCategory;
@@ -49,7 +49,14 @@ function buildUrl(changes: Partial<{ category: string; source: string; type: str
   if (values.page > 1) next.set("page", String(values.page));
   return "/skills" + (next.size ? "?" + next : "") + anchor;
 }
-const pagination = [...new Set([1, currentPage - 1, currentPage, currentPage + 1, totalPages])].filter(p => p > 0 && p <= totalPages).sort((a,b) => a-b);
+function pageWindow(size: number) {
+  const start = Math.max(1, Math.min(currentPage - Math.floor(size / 2), totalPages - size + 1));
+  return [...new Set([1, ...Array.from({ length: Math.min(size, totalPages) }, (_, i) => start + i), totalPages])].sort((a,b) => a-b);
+}
+const paginationVariants = [
+  { className: "pages-desktop", pages: pageWindow(5) },
+  { className: "pages-mobile", pages: pageWindow(3) },
+];
 const activeCategoryName = skillCategories.find(c => c.slug === activeCategory)?.name;
 const pillClass = (active: boolean) => active
   ? "filter-link border-primary bg-primary text-primary-foreground"
@@ -106,9 +113,15 @@ const pillClass = (active: boolean) => active
     </nav>
 
     <div id="tool-results" class="mb-4 mt-6 scroll-mt-24">
-      <div class="flex flex-wrap items-baseline justify-between gap-2">
+      <div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
         <h2 class="text-lg font-medium">{activeCategoryName ?? "全部工具"} <span class="ml-2 text-sm font-normal text-muted-foreground">{filtered.length} 项</span></h2>
-        {filtered.length > 0 && <p class="text-sm text-muted-foreground">{(currentPage - 1) * pageSize + 1}–{Math.min(currentPage * pageSize, filtered.length)} / {filtered.length}</p>}
+        {filtered.length > 0 && <div class="results-actions">
+          <p class="text-sm text-muted-foreground">{(currentPage - 1) * pageSize + 1}–{Math.min(currentPage * pageSize, filtered.length)} / {filtered.length}</p>
+          {totalPages > 1 && <nav aria-label="快速翻页" class="quick-pages">
+            {currentPage > 1 ? <a class="page-link" rel="prev" href={buildUrl({ page: currentPage - 1 }, "#tool-results")}>上一页</a> : <span class="page-link" aria-disabled="true">上一页</span>}
+            {currentPage < totalPages ? <a class="page-link" rel="next" href={buildUrl({ page: currentPage + 1 }, "#tool-results")}>下一页</a> : <span class="page-link" aria-disabled="true">下一页</span>}
+          </nav>}
+        </div>}
       </div>
       {query && <p class="mt-2 break-words text-sm text-muted-foreground">搜索“{query}”</p>}
     </div>
@@ -120,14 +133,31 @@ const pillClass = (active: boolean) => active
       <p class="mt-3 text-sm text-muted-foreground">试试其他关键词，或<a href="/skills" class="text-primary underline underline-offset-4">清空筛选</a>。</p>
     </div>}
 
-    {totalPages > 1 && <nav aria-label="工具分页" class="mt-8 flex flex-wrap items-center justify-center gap-2">
-      {currentPage > 1 && <a rel="prev" class="page-link" href={buildUrl({ page: currentPage - 1 }, "#tool-results")}>上一页</a>}
-      {pagination.map((page, i) => <>
-        {i > 0 && page - pagination[i - 1] > 1 && <span class="px-1 text-muted-foreground">…</span>}
-        <a href={buildUrl({ page }, "#tool-results")} class:list={["page-link", { "bg-primary text-primary-foreground border-primary": page === currentPage }]} aria-current={page === currentPage ? "page" : undefined} aria-label={"第 " + page + " 页"}>{page}</a>
-      </>)}
-      {currentPage < totalPages && <a rel="next" class="page-link" href={buildUrl({ page: currentPage + 1 }, "#tool-results")}>下一页</a>}
-    </nav>}
+    {totalPages > 1 && <div class="pagination-section">
+      <nav aria-label="工具分页" class="pagination-nav">
+        <div class="previous-page">{currentPage > 1 && <a rel="prev" class="page-link" href={buildUrl({ page: currentPage - 1 }, "#tool-results")}>上一页</a>}</div>
+        {paginationVariants.map(variant => <div class:list={["page-numbers", variant.className]}>
+          {variant.pages.map((page, i) => <>
+            {i > 0 && page - variant.pages[i - 1] > 1 && <span class="page-gap" aria-hidden="true">…</span>}
+            <a href={buildUrl({ page }, "#tool-results")} class:list={["page-link", { "bg-primary text-primary-foreground border-primary": page === currentPage }]} aria-current={page === currentPage ? "page" : undefined} aria-label={"第 " + page + " 页"}>{page}</a>
+          </>)}
+        </div>)}
+        <div class="next-page">{currentPage < totalPages && <a rel="next" class="page-link" href={buildUrl({ page: currentPage + 1 }, "#tool-results")}>下一页</a>}</div>
+      </nav>
+      <div class="pagination-details">
+        <p>共 {filtered.length} 项 · 第 {currentPage} / {totalPages} 页</p>
+        <form action="/skills#tool-results" method="GET" class="page-jump">
+          {query && <input type="hidden" name="q" value={query} />}
+          {activeCategory !== "all" && <input type="hidden" name="category" value={activeCategory} />}
+          {activeSource !== "all" && <input type="hidden" name="source" value={activeSource} />}
+          {activeKind !== "all" && <input type="hidden" name="type" value={activeKind} />}
+          {activeSubcategory !== "all" && <input type="hidden" name="use" value={activeSubcategory} />}
+          <label for="jump-page">跳至</label>
+          <input id="jump-page" type="number" name="page" min="1" max={totalPages} step="1" required inputmode="numeric" value={currentPage} aria-label={"跳至页码，1 至 " + totalPages + " 页"} />
+          <span>页</span><button class="page-link" type="submit">跳转</button>
+        </form>
+      </div>
+    </div>}
     <p class="mt-8 text-sm leading-6 text-muted-foreground">收藏资料仅供参考，功能、价格和可用性以项目当前说明为准。</p>
   </section>
 </PublicLayout>
@@ -167,7 +197,26 @@ const pillClass = (active: boolean) => active
   .page-link { display: inline-flex; min-height: 44px; min-width: 44px; align-items: center; justify-content: center; border: 1px solid hsl(var(--border)); border-radius: 8px; padding: 0.5rem 0.75rem; font-size: 0.875rem; }
   .page-link[aria-current="page"] { border-color: hsl(var(--primary)); }
   .page-link:hover:not([aria-current="page"]) { background: hsl(var(--accent)); }
+  .results-actions, .quick-pages { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .results-actions { column-gap: 16px; }
+  .page-link[aria-disabled] { color: hsl(var(--muted-foreground)); border-color: transparent; }
+  .page-link[aria-disabled]:hover { background: transparent; }
+  .pagination-section { margin-top: 32px; }
+  .pagination-nav { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 12px 8px; max-width: 100%; }
+  .page-numbers { align-items: center; justify-content: center; gap: 4px; font-variant-numeric: tabular-nums; }
+  .pages-desktop { display: none; }
+  .pages-mobile { display: flex; grid-column: 1 / -1; grid-row: 1; }
+  .previous-page { justify-self: start; }
+  .next-page { justify-self: end; }
+  .page-gap { color: hsl(var(--muted-foreground)); }
+  .pagination-details { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px 24px; margin-top: 16px; color: hsl(var(--muted-foreground)); font-size: .875rem; }
+  .page-jump { display: flex; align-items: center; gap: 8px; }
+  .page-jump input { width: 64px; min-height: 44px; padding: 8px; border: 1px solid hsl(var(--input)); border-radius: 8px; background: hsl(var(--background)); color: hsl(var(--foreground)); }
+  .page-jump button { color: hsl(var(--foreground)); }
   @media (min-width: 640px) {
+    .pagination-nav { display: flex; flex-wrap: wrap; justify-content: center; }
+    .pages-desktop { display: flex; gap: 8px; }
+    .pages-mobile { display: none; }
     .tool-directory { width: calc(100% - 64px); padding-top: 8px; }
     .directory-filters { display: flex; flex-wrap: wrap; align-items: end; }
     .filter-field { max-width: 20rem; flex-direction: row; align-items: center; }
